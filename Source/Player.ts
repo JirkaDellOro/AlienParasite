@@ -6,8 +6,8 @@ class Player {
   public infected: boolean = false;
   public source: boolean = false;
 
-  public probInfection: Map<number, number> = new Map<number, number>();
-  public probSource: Map<number, number> = new Map<number, number>();
+  public probInfection: { [id: number]: number } = {};
+  public probSource: { [id: number]: number } = {};
 
   constructor(_id: number, _right: Player | null, _left: Player | null) {
     this.id = _id;
