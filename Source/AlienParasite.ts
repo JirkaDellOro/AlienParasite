@@ -49,45 +49,15 @@ function initializeMemory(_patientZero: Player): void {
 }
 
 
-function infect(_source: Player, _target: Player): void {
-  if (_source === _target)
-    throw new Error("A player cannot infect themself.");
-
+function infect(_source: Player): Player {
   if (!_source.source)
     throw new Error("The source player is not currently infectious.");
 
-  if (_target.source)
-    throw new Error("The target player is already the active source.");
+  const target: Player = Math.random() < 0.5 ? _source.left : _source.right;
 
   _source.source = false;
-  _target.infected = true;
-  _target.source = true;
+  target.infected = true;
+  target.source = true;
 
-  for (const player of players) {
-    if (player === _source) {
-      for (const otherPlayer of players) {
-        player.probInfection[otherPlayer.id] =
-          otherPlayer === _source || otherPlayer === _target ? 1 : 0;
-        player.probSource[otherPlayer.id] = otherPlayer === _target ? 1 : 0;
-      }
-      continue;
-    }
-
-    if (player === _target) {
-      for (const otherPlayer of players) {
-        player.probInfection[otherPlayer.id] =
-          otherPlayer === _target ? 1 :
-          otherPlayer === _target.left || otherPlayer === _target.right ? 0.5 : 0;
-        player.probSource[otherPlayer.id] = otherPlayer === _target ? 1 : 0;
-      }
-      continue;
-    }
-
-    for (const otherPlayer of players) {
-      player.probInfection[otherPlayer.id] =
-        otherPlayer === player ? 0 : 2 / (nPlayers - 1);
-      player.probSource[otherPlayer.id] =
-        otherPlayer === player ? 0 : 1 / (nPlayers - 1);
-    }
-  }
+  return target;
 }
