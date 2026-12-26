@@ -65,6 +65,8 @@ function infect(_source: Player, _target: Player): void {
   _source.sourceProbability.set(_source.id, 0);
   _source.sourceProbability.set(_target.id, 1);
 
+  _target.infectionProbability.set(_source.id, 1);
   _target.infectionProbability.set(_target.id, 1);
+  _target.sourceProbability.set(_target.id, 0);
   _target.sourceProbability.set(_target.id, 1);
 }
