@@ -9,10 +9,11 @@ let playerFirst: Player = new Player(0, null, null);
 let playerLast: Player = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
 playerLast.left = playerFirst;
-console.log(playerFirst);
+console.log(players);
 
 
 function createNextPlayer(_right: Player): Player {
+  players.push(_right);
   if (_right.id >= nPlayers - 1)
     return _right;
 

@@ -8,8 +8,9 @@ let playerFirst = new Player(0, null, null);
 let playerLast = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
 playerLast.left = playerFirst;
-console.log(playerFirst);
+console.log(players);
 function createNextPlayer(_right) {
+    players.push(_right);
     if (_right.id >= nPlayers - 1)
         return _right;
     const player = new Player(_right.id + 1, _right, null);
