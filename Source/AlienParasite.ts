@@ -1,3 +1,5 @@
+type Probability = number;
+
 let nPlayers: number;
 const players: Player[] = [];
 
@@ -39,7 +41,7 @@ function initializeMemory(_patientZero: Player): void {
       if (player == otherPlayer)
         continue;
 
-      const prob: number = isPatientZero ? 0 : 1 / (nPlayers - 1);
+      const prob: Probability = isPatientZero ? 0 : 1 / (nPlayers - 1);
       player.probInfection[otherPlayer.id] = prob;
       player.probSource[otherPlayer.id] = prob;
     }

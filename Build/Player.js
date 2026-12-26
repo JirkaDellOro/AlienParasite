@@ -5,8 +5,8 @@ class Player {
     id;
     infected = false;
     source = false;
-    probInfection = new Map();
-    probSource = new Map();
+    probInfection = {};
+    probSource = {};
     constructor(_id, _right, _left) {
         this.id = _id;
         this.right = _right;
