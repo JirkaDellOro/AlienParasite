@@ -24,32 +24,25 @@ function createNextPlayer(_right: Player): Player {
 
 
 function initializeMemory(_patientZero: Player): void {
-  let player = playerFirst;
+  for (const player of players) {
+    player.infected = false;
+    player.source = false;
 
-  do {
-    player.infected = player === _patientZero;
-    player.source = player === _patientZero;
+    for (const otherPlayer of players) {
+      player.probInfection.set(otherPlayer.id, 1 / nPlayers);
+      player.probSource.set(otherPlayer.id, 1 / nPlayers);
+    }
+  }
 
-    let otherPlayer = playerFirst;
-    do {
-      const isPatientZero = player === _patientZero;
-      const isSelf = player === otherPlayer;
+  for (const player of players) {
+    player.probInfection.set(player.id, 0);
+    player.probSource.set(player.id, 0);
+  }
 
-      player.probInfection.set(
-        otherPlayer.id,
-        isPatientZero ? Number(isSelf) : isSelf ? 0 : 1 / (nPlayers - 1)
-      );
-
-      player.probSource.set(
-        otherPlayer.id,
-        isPatientZero ? Number(isSelf) : isSelf ? 0 : 1 / (nPlayers - 1)
-      );
-
-      otherPlayer = otherPlayer.left;
-    } while (otherPlayer !== playerFirst);
-
-    player = player.left;
-  } while (player !== playerFirst);
+  _patientZero.infected = true;
+  _patientZero.source = true;
+  _patientZero.probInfection.set(_patientZero.id, 1);
+  _patientZero.probSource.set(_patientZero.id, 1);
 }
 
 
