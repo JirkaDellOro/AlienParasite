@@ -1,11 +1,11 @@
 let nPlayers: number;
 
 do
-  nPlayers = Math.round(Number(prompt("Enter the number of players betweem6 and 20", "10")));
+  nPlayers = Math.floor(Number(prompt("Enter the number of players betweem6 and 20", "10")));
 while (nPlayers < 6 || nPlayers > 20)
 
 let playerFirst: Player = new Player(1, null, null);
-let playerLast: Player = createNextPlayer(playerFirst)
+let playerLast: Player = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
 playerLast.left = playerFirst!;
 console.log(playerFirst);
@@ -16,7 +16,7 @@ function createNextPlayer(_right: Player): Player {
     return _right;
 
   const player = new Player(_right.id + 1, _right, null);
-  _right.left = player
+  _right.left = player;
   return createNextPlayer(player);
 }
 
