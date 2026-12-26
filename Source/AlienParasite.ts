@@ -1,10 +1,11 @@
 let nPlayers: number;
+const players: Player[] = [];
 
 do
   nPlayers = Math.floor(Number(prompt("Enter the number of players between 6 and 20", "10")));
 while (isNaN(nPlayers) || nPlayers < 6 || nPlayers > 20);
 
-let playerFirst: Player = new Player(1, null, null);
+let playerFirst: Player = new Player(0, null, null);
 let playerLast: Player = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
 playerLast.left = playerFirst;
@@ -12,7 +13,7 @@ console.log(playerFirst);
 
 
 function createNextPlayer(_right: Player): Player {
-  if (_right.id >= nPlayers)
+  if (_right.id >= nPlayers - 1)
     return _right;
 
   const player = new Player(_right.id + 1, _right, null);
@@ -26,19 +27,19 @@ function initializeMemory(_patientZero: Player): void {
 
   do {
     player.infected = player === _patientZero;
-    player.infectious = player === _patientZero;
+    player.source = player === _patientZero;
 
     let otherPlayer = playerFirst;
     do {
       const isPatientZero = player === _patientZero;
       const isSelf = player === otherPlayer;
 
-      player.infectionProbability.set(
+      player.probInfection.set(
         otherPlayer.id,
         isPatientZero ? Number(isSelf) : isSelf ? 0 : 1 / (nPlayers - 1)
       );
 
-      player.sourceProbability.set(
+      player.probSource.set(
         otherPlayer.id,
         isPatientZero ? Number(isSelf) : isSelf ? 0 : 1 / (nPlayers - 1)
       );
@@ -52,21 +53,21 @@ function initializeMemory(_patientZero: Player): void {
 
 
 function infect(_source: Player, _target: Player): void {
-  if (!_source.infectious)
+  if (!_source.source)
     throw new Error("The source player is not currently infectious.");
 
-  _source.infectious = false;
+  _source.source = false;
   _target.infected = true;
-  _target.infectious = true;
+  _target.source = true;
 
   // Only the source and the newly infectious player learn this information.
-  _source.infectionProbability.set(_source.id, 1);
-  _source.infectionProbability.set(_target.id, 1);
-  _source.sourceProbability.set(_source.id, 0);
-  _source.sourceProbability.set(_target.id, 1);
+  _source.probInfection.set(_source.id, 1);
+  _source.probInfection.set(_target.id, 1);
+  _source.probSource.set(_source.id, 0);
+  _source.probSource.set(_target.id, 1);
 
-  _target.infectionProbability.set(_source.id, 1);
-  _target.infectionProbability.set(_target.id, 1);
-  _target.sourceProbability.set(_target.id, 0);
-  _target.sourceProbability.set(_target.id, 1);
+  _target.probInfection.set(_source.id, 1);
+  _target.probInfection.set(_target.id, 1);
+  _target.probSource.set(_target.id, 0);
+  _target.probSource.set(_target.id, 1);
 }

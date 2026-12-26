@@ -4,10 +4,10 @@ class Player {
 
   public id: number;
   public infected: boolean = false;
-  public infectious: boolean = false;
+  public source: boolean = false;
 
-  public infectionProbability: Map<number, number> = new Map<number, number>();
-  public sourceProbability: Map<number, number> = new Map<number, number>();
+  public probInfection: Map<number, number> = new Map<number, number>();
+  public probSource: Map<number, number> = new Map<number, number>();
 
   constructor(_id: number, _right: Player | null, _left: Player | null) {
     this.id = _id;
