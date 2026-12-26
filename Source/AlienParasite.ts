@@ -50,14 +50,20 @@ function initializeMemory(_patientZero: Player): void {
 
 
 function infect(_source: Player, _target: Player): void {
+  if (_source === _target)
+    throw new Error("A player cannot infect themself.");
+
   if (!_source.source)
     throw new Error("The source player is not currently infectious.");
+
+  if (_target.source)
+    throw new Error("The target player is already the active source.");
 
   _source.source = false;
   _target.infected = true;
   _target.source = true;
 
-  // Only the source and the newly infectious player learn this information.
+  // Both players know that the infection has been transferred.
   _source.probInfection[_source.id] = 1;
   _source.probInfection[_target.id] = 1;
   _source.probSource[_source.id] = 0;
