@@ -1,13 +1,13 @@
 let nPlayers: number;
 
 do
-  nPlayers = Math.floor(Number(prompt("Enter the number of players betweem6 and 20", "10")));
-while (isNaN(nPlayers) || nPlayers < 6 || nPlayers > 20)
+  nPlayers = Math.floor(Number(prompt("Enter the number of players between 6 and 20", "10")));
+while (isNaN(nPlayers) || nPlayers < 6 || nPlayers > 20);
 
 let playerFirst: Player = new Player(1, null, null);
 let playerLast: Player = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
-playerLast.left = playerFirst!;
+playerLast.left = playerFirst;
 console.log(playerFirst);
 
 
