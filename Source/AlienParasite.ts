@@ -63,14 +63,31 @@ function infect(_source: Player, _target: Player): void {
   _target.infected = true;
   _target.source = true;
 
-  // Both players know that the infection has been transferred.
-  _source.probInfection[_source.id] = 1;
-  _source.probInfection[_target.id] = 1;
-  _source.probSource[_source.id] = 0;
-  _source.probSource[_target.id] = 1;
+  for (const player of players) {
+    if (player === _source) {
+      for (const otherPlayer of players) {
+        player.probInfection[otherPlayer.id] =
+          otherPlayer === _source || otherPlayer === _target ? 1 : 0;
+        player.probSource[otherPlayer.id] = otherPlayer === _target ? 1 : 0;
+      }
+      continue;
+    }
 
-  _target.probInfection[_source.id] = 1;
-  _target.probInfection[_target.id] = 1;
-  _target.probSource[_source.id] = 0;
-  _target.probSource[_target.id] = 1;
+    if (player === _target) {
+      for (const otherPlayer of players) {
+        player.probInfection[otherPlayer.id] =
+          otherPlayer === _target ? 1 :
+          otherPlayer === _target.left || otherPlayer === _target.right ? 0.5 : 0;
+        player.probSource[otherPlayer.id] = otherPlayer === _target ? 1 : 0;
+      }
+      continue;
+    }
+
+    for (const otherPlayer of players) {
+      player.probInfection[otherPlayer.id] =
+        otherPlayer === player ? 0 : 2 / (nPlayers - 1);
+      player.probSource[otherPlayer.id] =
+        otherPlayer === player ? 0 : 1 / (nPlayers - 1);
+    }
+  }
 }
