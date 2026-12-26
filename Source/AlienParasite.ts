@@ -32,16 +32,16 @@ function initializeMemory(_patientZero: Player): void {
     let isPatientZero: boolean = player == _patientZero;
     player.infected = isPatientZero;
     player.source = isPatientZero;
-    player.probInfection.set(player.id, isPatientZero ? 1 : 0);
-    player.probSource.set(player.id, isPatientZero ? 1 : 0);
+    player.probInfection[player.id] = isPatientZero ? 1 : 0;
+    player.probSource[player.id] = isPatientZero ? 1 : 0;
 
     for (const otherPlayer of players) {
       if (player == otherPlayer)
         continue;
 
       const prob: number = isPatientZero ? 0 : 1 / (nPlayers - 1);
-      player.probInfection.set(otherPlayer.id, prob);
-      player.probSource.set(otherPlayer.id, prob);
+      player.probInfection[otherPlayer.id] = prob;
+      player.probSource[otherPlayer.id] = prob;
     }
   }
 }
@@ -56,13 +56,13 @@ function infect(_source: Player, _target: Player): void {
   _target.source = true;
 
   // Only the source and the newly infectious player learn this information.
-  _source.probInfection.set(_source.id, 1);
-  _source.probInfection.set(_target.id, 1);
-  _source.probSource.set(_source.id, 0);
-  _source.probSource.set(_target.id, 1);
+  _source.probInfection[_source.id] = 1;
+  _source.probInfection[_target.id] = 1;
+  _source.probSource[_source.id] = 0;
+  _source.probSource[_target.id] = 1;
 
-  _target.probInfection.set(_source.id, 1);
-  _target.probInfection.set(_target.id, 1);
-  _target.probSource.set(_target.id, 0);
-  _target.probSource.set(_target.id, 1);
+  _target.probInfection[_source.id] = 1;
+  _target.probInfection[_target.id] = 1;
+  _target.probSource[_source.id] = 0;
+  _target.probSource[_target.id] = 1;
 }
