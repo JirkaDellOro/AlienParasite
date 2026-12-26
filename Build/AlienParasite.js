@@ -9,6 +9,9 @@ let playerLast = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
 playerLast.left = playerFirst;
 console.log(players);
+let patientZero = players[Math.floor(Math.random() * nPlayers)];
+initializeMemory(patientZero);
+console.log("Patient Zero", patientZero);
 function createNextPlayer(_right) {
     players.push(_right);
     if (_right.id >= nPlayers - 1)
@@ -18,20 +21,20 @@ function createNextPlayer(_right) {
     return createNextPlayer(player);
 }
 function initializeMemory(_patientZero) {
-    let player = playerFirst;
-    do {
-        player.infected = player === _patientZero;
-        player.source = player === _patientZero;
-        let otherPlayer = playerFirst;
-        do {
-            const isPatientZero = player === _patientZero;
-            const isSelf = player === otherPlayer;
-            player.probInfection.set(otherPlayer.id, isPatientZero ? Number(isSelf) : isSelf ? 0 : 1 / (nPlayers - 1));
-            player.probSource.set(otherPlayer.id, isPatientZero ? Number(isSelf) : isSelf ? 0 : 1 / (nPlayers - 1));
-            otherPlayer = otherPlayer.left;
-        } while (otherPlayer !== playerFirst);
-        player = player.left;
-    } while (player !== playerFirst);
+    for (const player of players) {
+        let isPatientZero = player == _patientZero;
+        player.infected = isPatientZero;
+        player.source = isPatientZero;
+        player.probInfection.set(player.id, isPatientZero ? 1 : 0);
+        player.probSource.set(player.id, isPatientZero ? 1 : 0);
+        for (const otherPlayer of players) {
+            if (player == otherPlayer)
+                continue;
+            const prob = isPatientZero ? 0 : 1 / (nPlayers - 1);
+            player.probInfection.set(otherPlayer.id, prob);
+            player.probSource.set(otherPlayer.id, prob);
+        }
+    }
 }
 function infect(_source, _target) {
     if (!_source.source)

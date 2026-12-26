@@ -11,6 +11,10 @@ playerFirst.right = playerLast;
 playerLast.left = playerFirst;
 console.log(players);
 
+let patientZero: Player = players[Math.floor(Math.random() * nPlayers)]!;
+initializeMemory(patientZero);
+console.log("Patient Zero", patientZero)
+
 
 function createNextPlayer(_right: Player): Player {
   players.push(_right);
@@ -25,24 +29,21 @@ function createNextPlayer(_right: Player): Player {
 
 function initializeMemory(_patientZero: Player): void {
   for (const player of players) {
-    player.infected = false;
-    player.source = false;
+    let isPatientZero: boolean = player == _patientZero;
+    player.infected = isPatientZero;
+    player.source = isPatientZero;
+    player.probInfection.set(player.id, isPatientZero ? 1 : 0);
+    player.probSource.set(player.id, isPatientZero ? 1 : 0);
 
     for (const otherPlayer of players) {
-      player.probInfection.set(otherPlayer.id, 1 / nPlayers);
-      player.probSource.set(otherPlayer.id, 1 / nPlayers);
+      if (player == otherPlayer)
+        continue;
+
+      const prob: number = isPatientZero ? 0 : 1 / (nPlayers - 1);
+      player.probInfection.set(otherPlayer.id, prob);
+      player.probSource.set(otherPlayer.id, prob);
     }
   }
-
-  for (const player of players) {
-    player.probInfection.set(player.id, 0);
-    player.probSource.set(player.id, 0);
-  }
-
-  _patientZero.infected = true;
-  _patientZero.source = true;
-  _patientZero.probInfection.set(_patientZero.id, 1);
-  _patientZero.probSource.set(_patientZero.id, 1);
 }
 
 
