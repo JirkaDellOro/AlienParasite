@@ -21,4 +21,50 @@ function createNextPlayer(_right: Player): Player {
 }
 
 
+function initializeMemory(_patientZero: Player): void {
+  let player = playerFirst;
 
+  do {
+    player.infected = player === _patientZero;
+    player.infectious = player === _patientZero;
+
+    let otherPlayer = playerFirst;
+    do {
+      const isPatientZero = player === _patientZero;
+      const isSelf = player === otherPlayer;
+
+      player.infectionProbability.set(
+        otherPlayer.id,
+        isPatientZero ? Number(isSelf) : isSelf ? 0 : 1 / (nPlayers - 1)
+      );
+
+      player.sourceProbability.set(
+        otherPlayer.id,
+        isPatientZero ? Number(isSelf) : isSelf ? 0 : 1 / (nPlayers - 1)
+      );
+
+      otherPlayer = otherPlayer.left;
+    } while (otherPlayer !== playerFirst);
+
+    player = player.left;
+  } while (player !== playerFirst);
+}
+
+
+function infect(_source: Player, _target: Player): void {
+  if (!_source.infectious)
+    throw new Error("The source player is not currently infectious.");
+
+  _source.infectious = false;
+  _target.infected = true;
+  _target.infectious = true;
+
+  // Only the source and the newly infectious player learn this information.
+  _source.infectionProbability.set(_source.id, 1);
+  _source.infectionProbability.set(_target.id, 1);
+  _source.sourceProbability.set(_source.id, 0);
+  _source.sourceProbability.set(_target.id, 1);
+
+  _target.infectionProbability.set(_target.id, 1);
+  _target.sourceProbability.set(_target.id, 1);
+}
