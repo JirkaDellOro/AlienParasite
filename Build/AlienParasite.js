@@ -2,7 +2,7 @@
 let nPlayers;
 do
     nPlayers = Math.floor(Number(prompt("Enter the number of players betweem6 and 20", "10")));
-while (nPlayers < 6 || nPlayers > 20);
+while (isNaN(nPlayers) || nPlayers < 6 || nPlayers > 20);
 let playerFirst = new Player(1, null, null);
 let playerLast = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
