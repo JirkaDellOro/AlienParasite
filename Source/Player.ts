@@ -1,6 +1,12 @@
 class Player {
-    public previous: Player | null = null;
-    public next: Player | null = null;
+    public right: Player;
+    public left: Player;
 
-    constructor(public readonly id: number) {}
+    public id: number
+
+    constructor(_id: number, _right: Player | null, _left: Player | null) {
+        this.id = _id;
+        this.right = _right!;
+        this.left = _left!;
+    }
 }

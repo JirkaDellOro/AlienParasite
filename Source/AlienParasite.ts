@@ -1,23 +1,24 @@
-const playerCountInput = prompt("Wie viele Spieleris nehmen teil? (6–20)");
+let nPlayers: number;
 
-if (playerCountInput !== null) {
-    const playerCount = Number(playerCountInput);
+do
+  nPlayers = Math.round(Number(prompt("Enter the number of players betweem6 and 20", "10")));
+while (nPlayers < 6 || nPlayers > 20)
 
-    if (!Number.isInteger(playerCount) || playerCount < 6 || playerCount > 20) {
-        alert("Bitte eine ganze Zahl zwischen 6 und 20 eingeben.");
-    } else {
-        const players: Player[] = Array.from(
-            { length: playerCount },
-            (_, index) => new Player(index + 1)
-        );
+let playerFirst: Player = new Player(1, null, null);
+let playerLast: Player = createNextPlayer(playerFirst)
+playerFirst.right = playerLast;
+playerLast.left = playerFirst!;
+console.log(playerFirst);
 
-        for (let index = 0; index < playerCount; index++) {
-            const player = players[index]!;
-            player.previous = players[(index - 1 + playerCount) % playerCount]!;
-            player.next = players[(index + 1) % playerCount]!;
-        }
 
-        const lastPlayer = players[playerCount - 1]!;
-        console.log("Letzter Spieler:", lastPlayer);
-    }
+function createNextPlayer(_right: Player): Player {
+  if (_right.id >= nPlayers)
+    return _right;
+
+  const player = new Player(_right.id + 1, _right, null);
+  _right.left = player
+  return createNextPlayer(player);
 }
+
+
+
