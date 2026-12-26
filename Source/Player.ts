@@ -5,7 +5,6 @@ class Player {
   public id: number;
   public infected: boolean = false;
   public source: boolean = false;
-  public infectedBy: Player | null = null;
 
   public probInfection: { [id: number]: Probability } = {};
   public probSource: { [id: number]: Probability } = {};
