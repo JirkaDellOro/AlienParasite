@@ -1,6 +1,8 @@
 "use strict";
 let nPlayers;
 const players = [];
+const chain = [];
+let carrier;
 do
     nPlayers = Math.floor(Number(prompt("Enter the number of players between 6 and 20", "10")));
 while (isNaN(nPlayers) || nPlayers < 6 || nPlayers > 20);
@@ -12,6 +14,13 @@ console.log(players);
 let patientZero = players[Math.floor(Math.random() * nPlayers)];
 initializeMemory(patientZero);
 console.log("Patient Zero", patientZero);
+carrier = patientZero;
+chain.push(patientZero.id);
+for (let cycle = 1; cycle < 10; cycle++) {
+    carrier = infect(carrier);
+    chain.push(carrier.id);
+}
+console.log(chain);
 function createNextPlayer(_right) {
     players.push(_right);
     if (_right.id >= nPlayers - 1)
@@ -36,20 +45,13 @@ function initializeMemory(_patientZero) {
         }
     }
 }
-function infect(_source, _target) {
+function infect(_source) {
     if (!_source.source)
         throw new Error("The source player is not currently infectious.");
+    const target = Math.random() < 0.5 ? _source.left : _source.right;
     _source.source = false;
-    _target.infected = true;
-    _target.source = true;
-    // Only the source and the newly infectious player learn this information.
-    _source.probInfection[_source.id] = 1;
-    _source.probInfection[_target.id] = 1;
-    _source.probSource[_source.id] = 0;
-    _source.probSource[_target.id] = 1;
-    _target.probInfection[_source.id] = 1;
-    _target.probInfection[_target.id] = 1;
-    _target.probSource[_source.id] = 0;
-    _target.probSource[_target.id] = 1;
+    target.infected = true;
+    target.source = true;
+    return target;
 }
 //# sourceMappingURL=AlienParasite.js.map

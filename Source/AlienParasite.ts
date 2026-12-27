@@ -2,6 +2,8 @@ type Probability = number;
 
 let nPlayers: number;
 const players: Player[] = [];
+const chain: number[] = [];
+let carrier: Player;
 
 do
   nPlayers = Math.floor(Number(prompt("Enter the number of players between 6 and 20", "10")));
@@ -15,7 +17,15 @@ console.log(players);
 
 let patientZero: Player = players[Math.floor(Math.random() * nPlayers)]!;
 initializeMemory(patientZero);
-console.log("Patient Zero", patientZero)
+console.log("Patient Zero", patientZero);
+
+carrier = patientZero;
+chain.push(patientZero.id);
+for (let cycle: number = 1; cycle < 10; cycle++) {
+  carrier = infect(carrier);
+  chain.push(carrier.id);
+}
+console.log(chain);
 
 
 function createNextPlayer(_right: Player): Player {
