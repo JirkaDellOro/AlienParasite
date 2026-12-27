@@ -1,10 +1,13 @@
 class Player {
+    [key: string]: any;
     public right: Player;
     public left: Player;
 
     public id: number;
-    public infected: boolean = false;
-    public source: boolean = false;
+    private infected: boolean = false;
+    private passedTo: string = "";
+    private passCount: number = 0;
+    // private source: boolean = false;
 
     public probInfection: { [id: number]: Probability } = {};
     // public probSource: { [id: number]: Probability } = {};
@@ -18,8 +21,9 @@ class Player {
     public catchParasite(_patientZero: boolean = false): void {
         console.log(this.infected ? "Back to" : "New infection", this.id);
         this.infected = true;
-        this.source = true;
+        // this.source = true;
         this.probInfection[this.id] = 1; // I know I'm infected
+        this.passCount = 0; // reset counter, infection may have just come back from my victim...
 
         if (_patientZero)
             return;
@@ -32,15 +36,13 @@ class Player {
     }
 
     public passParasite(): Player {
-        if (!this.source)
-            throw new Error("This player is not a source and thus cannot infect!");
+        this.passedTo = ["left", "right"][Math.floor(Math.random() * 2)];
+        this.passCount = 2;
+        
+        const target: Player = this[this.passedTo];
 
-        const target: Player = Math.random() < 0.5 ? this.left : this.right;
-
-        this.source = false;
+        // this.source = false;
         this.probInfection[target.id] = 1;
-        // this.probSource[target.id] = 1;
-        // this.probSource[this.id] = 0;
         target.catchParasite();
 
         return target;
@@ -51,9 +53,15 @@ class Player {
         let player: Player = this;
 
         do {
-            if (!player.infected) {
-                player.setProbs(0, probInfection);
+            if (player.infected) {
+                player.passCount--;
+                if (player.passCount == 0) // two cycles passed since player infected its neighbor 
+                // -> next neighbor mus be infected too
+                    player.probInfection[player[player.passedTo][player.passedTo].id] = 1;
             }
+            else
+                player.setProbs(0, probInfection);
+
             player = player.left;
         } while (player !== this);
     }
