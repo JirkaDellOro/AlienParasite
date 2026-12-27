@@ -23,9 +23,15 @@ chain.push(patientZero.id);
 for (let cycle = 2; cycle < 10; cycle++) {
     carrier = carrier.passParasite();
     carrier.update(expectedInfections[cycle - 1]);
-    chain.push(carrier.id);
+    log();
 }
 console.log(chain);
+function log() {
+    const table = {};
+    for (let player of players)
+        table[player.id] = Object.create(player.probInfection);
+    console.table(table);
+}
 function createNextPlayer(_right) {
     players.push(_right);
     if (_right.id >= nPlayers - 1)
