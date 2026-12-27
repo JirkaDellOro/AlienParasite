@@ -20,23 +20,26 @@ playerFirst.right = playerLast;
 playerLast.left = playerFirst;
 console.log(players);
 
-let patientZero: Player = players[Math.floor(Math.random() * nPlayers)]!;
+let patientZero: Player = players[Math.floor(Math.random() * nPlayers)];
 initializeMemory(patientZero);
 console.log("Patient Zero", patientZero);
 
 carrier = patientZero;
 chain.push(patientZero.id);
-for (let cycle: number = 2; cycle < 10; cycle++) {
+log();
+
+for (let cycle: number = 2; cycle < 20; cycle++) {
   carrier = carrier.passParasite();
-  carrier.update(expectedInfections[cycle-1]!);
- log();
+  carrier.update(expectedInfections[cycle - 1]);
+  chain.push(carrier.id);
+  log();
 }
 console.log(chain);
 
 function log(): void {
-  const table: {[player:number]: {[id: number]: number}} = {};
+  const table: { [player: number]: { [id: number]: number } } = {};
   for (let player of players)
-    table[player.id] = Object.create(player.probInfection);  
+    table[player.id] = { ...player.probInfection };
   console.table(table);
 }
 
@@ -52,17 +55,9 @@ function createNextPlayer(_right: Player): Player {
 
 
 function initializeMemory(_patientZero: Player): void {
-  _patientZero.catchParasite();
+  _patientZero.catchParasite(true);
+  _patientZero.setProbs(1, 0);
 
-  for (const player of players) {
-    let isPatientZero: boolean = (player == _patientZero);
-
-    for (const otherPlayer of players) {
-      if (player == otherPlayer)
-        continue;
-
-      const prob: Probability = isPatientZero ? 0 : 1 / (nPlayers - 1);
-      player.probInfection[otherPlayer.id] = prob;
-    }
-  }
+  for (const player of players)
+    player.update(expectedInfections[0]);
 }
