@@ -28,7 +28,7 @@ carrier = patientZero;
 chain.push(patientZero.id);
 log();
 
-for (let cycle: number = 2; cycle < 20; cycle++) {
+for (let cycle: number = 2; cycle <= 10; cycle++) {
   carrier = carrier.passParasite();
   carrier.update(expectedInfections[cycle - 1]);
   chain.push(carrier.id);
@@ -57,7 +57,5 @@ function createNextPlayer(_right: Player): Player {
 function initializeMemory(_patientZero: Player): void {
   _patientZero.catchParasite(true);
   _patientZero.setProbs(1, 0);
-
-  for (const player of players)
-    player.update(expectedInfections[0]);
+  _patientZero.update(expectedInfections[0]);
 }
