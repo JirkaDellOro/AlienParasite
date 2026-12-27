@@ -4,7 +4,7 @@ let nPlayers: number;
 const players: Player[] = [];
 const chain: number[] = [];
 let carrier: Player;
-let cycle:number = 1;
+let cycle: number = 1;
 
 // expected number of infections after each cycle when parasite is smart and tries to avoid reinfections
 const expextedInfections: number[] = [
@@ -27,9 +27,9 @@ console.log("Patient Zero", patientZero);
 
 carrier = patientZero;
 chain.push(patientZero.id);
-for (let cycle: number = 1; cycle < 10; cycle++) {
+for (let cycle: number = 2; cycle < 10; cycle++) {
   carrier = carrier.passParasite();
-  carrier.update();
+  carrier.update(expextedInfections[cycle-2]!);
   chain.push(carrier.id);
 }
 console.log(chain);
@@ -47,12 +47,10 @@ function createNextPlayer(_right: Player): Player {
 
 
 function initializeMemory(_patientZero: Player): void {
+  _patientZero.catchParasite();
+
   for (const player of players) {
-    let isPatientZero: boolean = player == _patientZero;
-    player.infected = isPatientZero;
-    player.source = isPatientZero;
-    player.probInfection[player.id] = isPatientZero ? 1 : 0;
-    // player.probSource[player.id] = isPatientZero ? 1 : 0;
+    let isPatientZero: boolean = (player == _patientZero);
 
     for (const otherPlayer of players) {
       if (player == otherPlayer)
@@ -60,7 +58,6 @@ function initializeMemory(_patientZero: Player): void {
 
       const prob: Probability = isPatientZero ? 0 : 1 / (nPlayers - 1);
       player.probInfection[otherPlayer.id] = prob;
-      // player.probSource[otherPlayer.id] = prob;
     }
   }
 }

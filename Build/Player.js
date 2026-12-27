@@ -13,6 +13,8 @@ class Player {
         this.left = _left;
     }
     catchParasite() {
+        if (!this.infected)
+            console.log("New infection", this.id);
         this.infected = true;
         this.source = true;
         this.probInfection[this.id] = 1;
@@ -27,6 +29,23 @@ class Player {
         // this.probSource[this.id] = 0;
         target.catchParasite();
         return target;
+    }
+    update(_expectedInfections) {
+        const probInfection = 1 / (nPlayers - _expectedInfections);
+        const output = [];
+        let player = this;
+        do {
+            if (!player.infected) {
+                output.push(player.id);
+                for (const otherPlayer of players) {
+                    if (player == otherPlayer)
+                        continue;
+                    player.probInfection[otherPlayer.id] = probInfection;
+                }
+            }
+            player = player.left;
+        } while (player !== this);
+        console.log(output);
     }
 }
 //# sourceMappingURL=Player.js.map

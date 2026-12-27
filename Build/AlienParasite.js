@@ -21,8 +21,9 @@ initializeMemory(patientZero);
 console.log("Patient Zero", patientZero);
 carrier = patientZero;
 chain.push(patientZero.id);
-for (let cycle = 1; cycle < 10; cycle++) {
+for (let cycle = 2; cycle < 10; cycle++) {
     carrier = carrier.passParasite();
+    carrier.update(expextedInfections[cycle - 2]);
     chain.push(carrier.id);
 }
 console.log(chain);
@@ -35,18 +36,14 @@ function createNextPlayer(_right) {
     return createNextPlayer(player);
 }
 function initializeMemory(_patientZero) {
+    _patientZero.catchParasite();
     for (const player of players) {
-        let isPatientZero = player == _patientZero;
-        player.infected = isPatientZero;
-        player.source = isPatientZero;
-        player.probInfection[player.id] = isPatientZero ? 1 : 0;
-        // player.probSource[player.id] = isPatientZero ? 1 : 0;
+        let isPatientZero = (player == _patientZero);
         for (const otherPlayer of players) {
             if (player == otherPlayer)
                 continue;
             const prob = isPatientZero ? 0 : 1 / (nPlayers - 1);
             player.probInfection[otherPlayer.id] = prob;
-            // player.probSource[otherPlayer.id] = prob;
         }
     }
 }

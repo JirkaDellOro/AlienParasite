@@ -16,6 +16,8 @@ class Player {
     }
 
     catchParasite(): void {
+        if (!this.infected)
+            console.log("New infection", this.id);
         this.infected = true;
         this.source = true;
         this.probInfection[this.id] = 1;
@@ -36,14 +38,24 @@ class Player {
         return target;
     }
 
-    update(): void {
+    update(_expectedInfections: number): void {
+        const probInfection: number = 1 / (nPlayers - _expectedInfections);
+        const output: number[] = [];
         let player: Player = this;
 
         do {
-            if (!player.infected)
-                console.log(player.id);
+            if (!player.infected) {
+                output.push(player.id);
+                for (const otherPlayer of players) {
+                    if (player == otherPlayer)
+                        continue;
 
-            player = player.right;
+                    player.probInfection[otherPlayer.id] = probInfection;
+                }
+            }
+            player = player.left;
         } while (player !== this);
+
+        console.log(output);
     }
 }
