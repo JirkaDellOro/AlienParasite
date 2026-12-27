@@ -35,4 +35,15 @@ class Player {
 
         return target;
     }
+
+    update(): void {
+        let player: Player = this;
+
+        do {
+            if (!player.infected)
+                console.log(player.id);
+
+            player = player.right;
+        } while (player !== this);
+    }
 }
