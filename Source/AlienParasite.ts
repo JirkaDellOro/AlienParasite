@@ -29,6 +29,7 @@ carrier = patientZero;
 chain.push(patientZero.id);
 for (let cycle: number = 1; cycle < 10; cycle++) {
   carrier = carrier.passParasite();
+  carrier.update();
   chain.push(carrier.id);
 }
 console.log(chain);
