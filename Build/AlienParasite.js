@@ -3,7 +3,7 @@ let nPlayers;
 const players = [];
 const chain = [];
 let carrier;
-let cycle = 1;
+// let cycle: number = 1;
 // expected number of infections after each cycle when parasite is smart and tries to avoid reinfections
 const expextedInfections = [
     1.000, 2.000, 2.500, 3.250, 3.625, 4.063, 4.531, 4.891, 5.195, 5.535, 5.830, 6.103, 6.379, 6.619, 6.860, 7.088, 7.307, 7.515, 7.722, 7.915
@@ -23,7 +23,7 @@ carrier = patientZero;
 chain.push(patientZero.id);
 for (let cycle = 2; cycle < 10; cycle++) {
     carrier = carrier.passParasite();
-    carrier.update(expextedInfections[cycle - 2]);
+    carrier.update(expextedInfections[cycle - 1]);
     chain.push(carrier.id);
 }
 console.log(chain);
