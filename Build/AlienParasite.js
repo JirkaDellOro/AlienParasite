@@ -17,7 +17,7 @@ console.log("Patient Zero", patientZero);
 carrier = patientZero;
 chain.push(patientZero.id);
 for (let cycle = 1; cycle < 10; cycle++) {
-    carrier = infect(carrier);
+    carrier = carrier.passParasite();
     chain.push(carrier.id);
 }
 console.log(chain);
@@ -44,14 +44,5 @@ function initializeMemory(_patientZero) {
             player.probSource[otherPlayer.id] = prob;
         }
     }
-}
-function infect(_source) {
-    if (!_source.source)
-        throw new Error("The source player is not currently infectious.");
-    const target = Math.random() < 0.5 ? _source.left : _source.right;
-    _source.source = false;
-    target.infected = true;
-    target.source = true;
-    return target;
 }
 //# sourceMappingURL=AlienParasite.js.map

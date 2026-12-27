@@ -1,17 +1,34 @@
 class Player {
-  public right: Player;
-  public left: Player;
+    public right: Player;
+    public left: Player;
 
-  public id: number;
-  public infected: boolean = false;
-  public source: boolean = false;
+    public id: number;
+    public infected: boolean = false;
+    public source: boolean = false;
 
-  public probInfection: { [id: number]: Probability } = {};
-  public probSource: { [id: number]: Probability } = {};
+    public probInfection: { [id: number]: Probability } = {};
+    public probSource: { [id: number]: Probability } = {};
 
-  constructor(_id: number, _right: Player | null, _left: Player | null) {
-    this.id = _id;
-    this.right = _right!;
-    this.left = _left!;
-  }
+    constructor(_id: number, _right: Player | null, _left: Player | null) {
+        this.id = _id;
+        this.right = _right!;
+        this.left = _left!;
+    }
+
+    catchParasite(): void {
+        this.infected = true;
+        this.source = true;
+    }
+
+    passParasite(): Player {
+        if (!this.source)
+            throw new Error("This player is not a source and thus cannot infect!");
+
+        const target: Player = Math.random() < 0.5 ? this.left : this.right;
+
+        this.source = false;
+        target.catchParasite();
+
+        return target;
+    }
 }
