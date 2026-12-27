@@ -7,7 +7,7 @@ class Player {
     public source: boolean = false;
 
     public probInfection: { [id: number]: Probability } = {};
-    public probSource: { [id: number]: Probability } = {};
+    // public probSource: { [id: number]: Probability } = {};
 
     constructor(_id: number, _right: Player | null, _left: Player | null) {
         this.id = _id;
@@ -18,6 +18,7 @@ class Player {
     catchParasite(): void {
         this.infected = true;
         this.source = true;
+        this.probInfection[this.id] = 1;
     }
 
     passParasite(): Player {
@@ -27,6 +28,9 @@ class Player {
         const target: Player = Math.random() < 0.5 ? this.left : this.right;
 
         this.source = false;
+        this.probInfection[target.id] = 1;
+        // this.probSource[target.id] = 1;
+        // this.probSource[this.id] = 0;
         target.catchParasite();
 
         return target;

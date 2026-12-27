@@ -3,6 +3,11 @@ let nPlayers;
 const players = [];
 const chain = [];
 let carrier;
+let cycle = 1;
+// expected number of infections after each cycle when parasite is smart and tries to avoid reinfections
+const expextedInfections = [
+    1.000, 2.000, 2.500, 3.250, 3.625, 4.063, 4.531, 4.891, 5.195, 5.535, 5.830, 6.103, 6.379, 6.619, 6.860, 7.088, 7.307, 7.515, 7.722, 7.915
+];
 do
     nPlayers = Math.floor(Number(prompt("Enter the number of players between 6 and 20", "10")));
 while (isNaN(nPlayers) || nPlayers < 6 || nPlayers > 20);
@@ -35,13 +40,13 @@ function initializeMemory(_patientZero) {
         player.infected = isPatientZero;
         player.source = isPatientZero;
         player.probInfection[player.id] = isPatientZero ? 1 : 0;
-        player.probSource[player.id] = isPatientZero ? 1 : 0;
+        // player.probSource[player.id] = isPatientZero ? 1 : 0;
         for (const otherPlayer of players) {
             if (player == otherPlayer)
                 continue;
             const prob = isPatientZero ? 0 : 1 / (nPlayers - 1);
             player.probInfection[otherPlayer.id] = prob;
-            player.probSource[otherPlayer.id] = prob;
+            // player.probSource[otherPlayer.id] = prob;
         }
     }
 }
