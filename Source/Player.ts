@@ -4,9 +4,9 @@ class Player {
 
     public id: number;
     private infected: boolean = false;
-    private passedTo: "left"|"right" = "left";
-    private passCount: number = 0;
-    // private source: boolean = false;
+    private passedTo: "left" | "right" = "left";
+    private lastPassedCycle: number = 0;
+    private lastCaughtCycle: number = 0;
 
     public probInfection: { [id: number]: Probability } = {};
     // public probSource: { [id: number]: Probability } = {};
@@ -17,12 +17,11 @@ class Player {
         this.left = _left!;
     }
 
-    public catchParasite(_patientZero: boolean = false): void {
+    public catchParasite(_cycle: number, _patientZero: boolean = false): void {
         console.log(this.infected ? "Back to" : "New infection", this.id);
         this.infected = true;
-        // this.source = true;
         this.probInfection[this.id] = 1; // I know I'm infected
-        this.passCount = 0; // reset counter, infection may have just come back from my victim...
+        this.lastCaughtCycle = _cycle;
 
         if (_patientZero)
             return;
@@ -34,29 +33,32 @@ class Player {
         }
     }
 
-    public passParasite(): Player {
+    public passParasite(_cycle: number): Player {
         this.passedTo = Math.random() < 0.5 ? "left" : "right";
-        this.passCount = 2;
-        
-        const target: Player = this[this.passedTo];
+        this.lastPassedCycle = _cycle;
 
-        // this.source = false;
+        const target: Player = this.passedTo == "left" ? this.left : this.right;
+
         this.probInfection[target.id] = 1;
-        target.catchParasite();
+        target.catchParasite(_cycle);
 
         return target;
     }
 
-    public update(_expectedInfections: number): void {
-        const probInfection: number = 1 / (nPlayers - _expectedInfections);
+    public update(_cycle: number): void {
+        const expectedInfections = expectedInfectionsByCycle[_cycle - 1];
+        const probInfection: number = 1 / (nPlayers - expectedInfections);
         let player: Player = this;
 
         do {
             if (player.infected) {
-                player.passCount--;
-                if (player.passCount == 0) // two cycles passed since player infected its neighbor 
-                // -> next neighbor mus be infected too
-                    player.probInfection[player[player.passedTo][player.passedTo].id] = 1;
+                if (player.lastPassedCycle == _cycle - 1 && player.lastCaughtCycle != _cycle) {
+                    const nextNeighbor: Player = player.passedTo == "left"
+                        ? player.left.left
+                        : player.right.right;
+
+                    player.probInfection[nextNeighbor.id] = 1;
+                }
             }
             else
                 player.setProbs(0, probInfection);
