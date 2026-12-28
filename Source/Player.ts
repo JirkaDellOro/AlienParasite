@@ -47,13 +47,23 @@ class Player {
         return this.infected && Math.random() < _sensitivity;
     }
 
+    public getVoteEstimate(_player: Player): Probability {
+        const probability = this.probInfection[_player.id] ?? 0;
+
+        // Infected players hide their own infection and all infections they know about.
+        if (this.infected && probability == 1)
+            return 0;
+
+        return probability;
+    }
+
     public update(_cycle: number): void {
         const expectedInfections = expectedInfectionsByCycle[_cycle - 1];
         const previousExpectedInfections = expectedInfectionsByCycle[_cycle - 2] ?? 0;
         const probNewInfection: number =
             (expectedInfections - previousExpectedInfections) /
             (players.length - previousExpectedInfections);
-            
+
         let player: Player = this;
 
         do {
