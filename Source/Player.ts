@@ -6,7 +6,6 @@ class Player {
     private infected: boolean = false;
     private passedTo: "left" | "right" = "left";
     private lastPassedCycle: number = 0;
-    private lastCaughtCycle: number = 0;
 
     public probInfection: { [id: number]: Probability } = {};
     // public probSource: { [id: number]: Probability } = {};
@@ -21,7 +20,6 @@ class Player {
         console.log(this.infected ? "Back to" : "New infection", this.id);
         this.infected = true;
         this.probInfection[this.id] = 1; // I know I'm infected
-        this.lastCaughtCycle = _cycle;
 
         if (_patientZero)
             return;
@@ -52,7 +50,7 @@ class Player {
 
         do {
             if (player.infected) {
-                if (player.lastPassedCycle == _cycle - 1 && player.lastCaughtCycle != _cycle) {
+                if (player != this && player.lastPassedCycle == _cycle - 1) {
                     const nextNeighbor: Player = player.passedTo == "left"
                         ? player.left.left
                         : player.right.right;
