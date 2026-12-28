@@ -51,7 +51,7 @@ class Player {
         const probability = this.probInfection[_player.id] ?? 0;
 
         // Infected players hide their own infection and all infections they know about.
-        if (this.infected && probability == 1) // later maybe probability > 0.5, to also protect guesses
+        if (this.infected && probability > 0.5) // later maybe probability > 0.5, to also protect guesses
             return 0; //lying!
 
         return probability;
