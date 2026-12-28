@@ -5,9 +5,10 @@ const players: Player[] = [];
 const chain: number[] = [];
 let carrier: Player;
 
-// expected number of infections after each cycle when parasite is smart and tries to avoid reinfections
-const expectedInfections: number[] = [
-  1.000, 2.000, 2.500, 3.250, 3.625, 4.063, 4.531, 4.891, 5.195, 5.535, 5.830, 6.103, 6.379, 6.619, 6.860, 7.088, 7.307, 7.515, 7.722, 7.915
+// Expected number of infections after each cycle for a parasite that avoids reinfections.
+const expectedInfectionsByCycle: number[] = [
+  1.000, 2.000, 2.500, 3.250, 3.625, 4.063, 4.531, 4.891, 5.195, 5.535,
+  5.830, 6.103, 6.379, 6.619, 6.860, 7.088, 7.307, 7.515, 7.722, 7.915
 ];
 
 do
@@ -29,8 +30,8 @@ chain.push(patientZero.id);
 log();
 
 for (let cycle: number = 2; cycle <= 10; cycle++) {
-  carrier = carrier.passParasite();
-  carrier.update(expectedInfections[cycle - 1]);
+  carrier = carrier.passParasite(cycle);
+  carrier.update(cycle);
   chain.push(carrier.id);
   log();
 }
@@ -38,7 +39,7 @@ console.log(chain);
 
 function log(): void {
   const table: { [player: number]: { [id: number]: number } } = {};
-  for (let player of players)
+  for (const player of players)
     table[player.id] = { ...player.probInfection };
   console.table(table);
 }
@@ -53,9 +54,8 @@ function createNextPlayer(_right: Player): Player {
   return createNextPlayer(player);
 }
 
-
 function initializeMemory(_patientZero: Player): void {
-  _patientZero.catchParasite(true);
+  _patientZero.catchParasite(1, true);
   _patientZero.setProbs(1, 0);
-  _patientZero.update(expectedInfections[0]);
+  _patientZero.update(1);
 }
