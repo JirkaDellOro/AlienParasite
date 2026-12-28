@@ -22,7 +22,7 @@ class Player {
         this.probInfection[this.id] = 1; // I know I'm infected
 
         if (_patientZero)
-            return;
+            return; // no need to think about the source of the infection
 
         if (this.probInfection[this.left.id] != 1 && this.probInfection[this.right.id] != 1) {
             // I don't know where it came from, so probably from right or left with p=0.5
@@ -33,7 +33,7 @@ class Player {
 
     public passParasite(_cycle: number): Player {
         this.passedTo = Math.random() < 0.5 ? "left" : "right";
-        this.lastPassedCycle = _cycle;
+        this.lastPassedCycle = _cycle; // remember to see if it comes back in the next cycle
 
         const target: Player = this.passedTo == "left" ? this.left : this.right;
 
@@ -50,11 +50,10 @@ class Player {
 
         do {
             if (player.infected) {
-                if (player != this && player.lastPassedCycle == _cycle - 1) {
-                    const nextNeighbor: Player = player.passedTo == "left"
-                        ? player.left.left
-                        : player.right.right;
-
+                if (player.lastPassedCycle == _cycle - 1 && player != this) { 
+                    //player passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
+                    const nextNeighbor: Player =
+                        (player.passedTo == "left") ? player.left.left : player.right.right;
                     player.probInfection[nextNeighbor.id] = 1;
                 }
             }
