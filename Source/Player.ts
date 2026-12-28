@@ -43,14 +43,18 @@ class Player {
         return target;
     }
 
+    test(_sensitivity: number): boolean {
+        return this.infected && Math.random() < _sensitivity;
+    }
+
     public update(_cycle: number): void {
         const expectedInfections = expectedInfectionsByCycle[_cycle - 1];
-        const probInfection: number = 1 / (nPlayers - expectedInfections);
+        const probInfection: number = 1 / (players.length - expectedInfections);
         let player: Player = this;
 
         do {
             if (player.infected) {
-                if (player.lastPassedCycle == _cycle - 1 && player != this) { 
+                if (player.lastPassedCycle == _cycle - 1 && player != this) {
                     //player passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
                     const nextNeighbor: Player =
                         (player.passedTo == "left") ? player.left.left : player.right.right;

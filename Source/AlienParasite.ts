@@ -19,23 +19,34 @@ let playerFirst: Player = new Player(0, null, null);
 let playerLast: Player = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
 playerLast.left = playerFirst;
-console.log(players);
+// console.log(players);
 
-let patientZero: Player = players[Math.floor(Math.random() * nPlayers)];
-initializeMemory(patientZero);
-console.log("Patient Zero", patientZero);
+carrier = players[Math.floor(Math.random() * nPlayers)];
+console.log("Patient Zero", carrier);
 
-carrier = patientZero;
-chain.push(patientZero.id);
-log();
-
-for (let cycle: number = 2; cycle <= 10; cycle++) {
-  carrier = carrier.passParasite(cycle);
-  carrier.update(cycle);
+// main game loop
+for (let cycle: number = 1; cycle <= 10; cycle++) {
+  console.group("Cycle", cycle);
+  if (cycle == 1)
+    initializeMemory(carrier);
+  else {
+    carrier = carrier.passParasite(cycle);
+    carrier.update(cycle);
+  }
   chain.push(carrier.id);
   log();
+
+  // test
+  const sensitivity: number = Math.min(1, cycle / 6);
+  let player: Player = players[Math.floor(Math.random() * players.length)];
+  let result: boolean = player.test(sensitivity);
+  console.log(`%cTested player: ${player.id} sensitivity: ${sensitivity} result: ${result}`, result ? "color:orange" : "color:white");
+
+  console.groupEnd();
 }
 console.log(chain);
+
+
 
 function log(): void {
   const table: { [player: number]: { [id: number]: number } } = {};
@@ -43,6 +54,7 @@ function log(): void {
     table[player.id] = { ...player.probInfection };
   console.table(table);
 }
+
 
 function createNextPlayer(_right: Player): Player {
   players.push(_right);

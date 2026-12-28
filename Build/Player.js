@@ -33,9 +33,12 @@ class Player {
         target.catchParasite(_cycle);
         return target;
     }
+    test(_sensitivity) {
+        return this.infected && Math.random() < _sensitivity;
+    }
     update(_cycle) {
         const expectedInfections = expectedInfectionsByCycle[_cycle - 1];
-        const probInfection = 1 / (nPlayers - expectedInfections);
+        const probInfection = 1 / (players.length - expectedInfections);
         let player = this;
         do {
             if (player.infected) {

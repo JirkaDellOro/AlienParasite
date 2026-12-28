@@ -15,18 +15,26 @@ let playerFirst = new Player(0, null, null);
 let playerLast = createNextPlayer(playerFirst);
 playerFirst.right = playerLast;
 playerLast.left = playerFirst;
-console.log(players);
-let patientZero = players[Math.floor(Math.random() * nPlayers)];
-initializeMemory(patientZero);
-console.log("Patient Zero", patientZero);
-carrier = patientZero;
-chain.push(patientZero.id);
-log();
-for (let cycle = 2; cycle <= 10; cycle++) {
-    carrier = carrier.passParasite(cycle);
-    carrier.update(cycle);
+// console.log(players);
+carrier = players[Math.floor(Math.random() * nPlayers)];
+console.log("Patient Zero", carrier);
+// main game loop
+for (let cycle = 1; cycle <= 10; cycle++) {
+    console.group("Cycle", cycle);
+    if (cycle == 1)
+        initializeMemory(carrier);
+    else {
+        carrier = carrier.passParasite(cycle);
+        carrier.update(cycle);
+    }
     chain.push(carrier.id);
     log();
+    // test
+    const sensitivity = Math.min(1, cycle / 6);
+    let player = players[Math.floor(Math.random() * players.length)];
+    let result = player.test(sensitivity);
+    console.log(`%cTested player: ${player.id} sensitivity: ${sensitivity} result: ${result}`, result ? "color:orange" : "color:white");
+    console.groupEnd();
 }
 console.log(chain);
 function log() {
