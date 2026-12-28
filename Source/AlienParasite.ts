@@ -83,19 +83,10 @@ function calculateRiskScores(): ProbPlayerInfected {
 
 
 function selectTestCandidate(_riskScores: ProbPlayerInfected): Player {
-  let highestRisk: Probability = -1;
-  let candidates: Player[] = [];
-
-  for (const player of players) {
-    const risk: Probability = _riskScores[player.id];
-
-    if (risk > highestRisk) {
-      highestRisk = risk;
-      candidates = [player];
-    }
-    else if (risk == highestRisk)
-      candidates.push(player);
-  }
+  const highestRisk: Probability = Math.max(...Object.values(_riskScores));
+  const candidates: Player[] = players.filter(
+    player => _riskScores[player.id] == highestRisk
+  );
 
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
