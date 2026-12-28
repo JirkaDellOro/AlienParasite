@@ -37,16 +37,16 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
   chain.push(carrier.id);
   log();
 
+  const riskScores: ProbPlayerInfected = calculateRiskScores();
+  console.log("Risk scores", riskScores);
+
   // test
   const sensitivity: number = Math.min(1, cycle / 6);
-  let player: Player = players[Math.floor(Math.random() * players.length)];
-  let result: boolean = player.test(sensitivity);
+  const player: Player = selectTestCandidate(riskScores);
+  const result: boolean = player.test(sensitivity);
   console.log(`%cTested player: ${player.id} sensitivity: ${sensitivity} result: ${result}`, result ? "color:orange" : "color:white");
   updateTest(player, result, sensitivity);
   log();
-
-  const riskScores = calculateRiskScores();
-  console.log("Risk scores", riskScores);
 
   console.groupEnd();
 }
@@ -80,6 +80,25 @@ function calculateRiskScores(): ProbPlayerInfected {
   }
 
   return riskScores;
+}
+
+
+function selectTestCandidate(_riskScores: ProbPlayerInfected): Player {
+  let highestRisk: Probability = -1;
+  let candidates: Player[] = [];
+
+  for (const player of players) {
+    const risk: Probability = _riskScores[player.id];
+
+    if (risk > highestRisk) {
+      highestRisk = risk;
+      candidates = [player];
+    }
+    else if (risk == highestRisk)
+      candidates.push(player);
+  }
+
+  return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
 
