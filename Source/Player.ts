@@ -1,11 +1,10 @@
 class Player {
-    [key: string]: any;
     public right: Player;
     public left: Player;
 
     public id: number;
     private infected: boolean = false;
-    private passedTo: string = "";
+    private passedTo: "left"|"right" = "left";
     private passCount: number = 0;
     // private source: boolean = false;
 
@@ -36,7 +35,7 @@ class Player {
     }
 
     public passParasite(): Player {
-        this.passedTo = ["left", "right"][Math.floor(Math.random() * 2)];
+        this.passedTo = Math.random() < 0.5 ? "left" : "right";
         this.passCount = 2;
         
         const target: Player = this[this.passedTo];
