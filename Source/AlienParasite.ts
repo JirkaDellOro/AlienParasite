@@ -37,10 +37,9 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
   chain.push(carrier.id);
   log();
 
+  // test
   const riskScores: ProbPlayerInfected = calculateRiskScores();
   console.log("Risk scores", riskScores);
-
-  // test
   const sensitivity: number = Math.min(1, cycle / 6);
   const player: Player = selectTestCandidate(riskScores);
   const result: boolean = player.test(sensitivity);
