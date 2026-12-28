@@ -7,7 +7,7 @@ class Player {
     passedTo = "left";
     lastPassedCycle = 0;
     probInfection = {};
-    // public probSource: { [id: number]: Probability } = {};
+    // public probSource: ProbPlayerInfected = {};
     constructor(_id, _right, _left) {
         this.id = _id;
         this.right = _right;
@@ -35,6 +35,13 @@ class Player {
     }
     test(_sensitivity) {
         return this.infected && Math.random() < _sensitivity;
+    }
+    getVote(_player) {
+        const probability = this.probInfection[_player.id] ?? 0;
+        // Infected players hide their own infection and all infections they know about.
+        if (this.infected && probability == 1) // later maybe probability > 0.5, to also protect guesses
+            return 0; //lying!
+        return probability;
     }
     update(_cycle) {
         const expectedInfections = expectedInfectionsByCycle[_cycle - 1];

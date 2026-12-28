@@ -1,4 +1,5 @@
 type Probability = number;
+type ProbPlayerInfected = { [id: number]: Probability };
 
 let nPlayers: number;
 const players: Player[] = [];
@@ -66,14 +67,14 @@ function updateTest(_testedPlayer: Player, _positive: boolean, _sensitivity: num
 }
 
 
-function calculateRiskScores(): { [id: number]: Probability } {
-  const riskScores: { [id: number]: Probability } = {};
+function calculateRiskScores(): ProbPlayerInfected {
+  const riskScores: ProbPlayerInfected = {};
 
   for (const candidate of players) {
     let total: number = 0;
 
     for (const voter of players)
-      total += voter.getVoteEstimate(candidate);
+      total += voter.getVote(candidate);
 
     riskScores[candidate.id] = total / players.length;
   }

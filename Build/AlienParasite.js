@@ -36,6 +36,8 @@ for (let cycle = 1; cycle <= 10; cycle++) {
     console.log(`%cTested player: ${player.id} sensitivity: ${sensitivity} result: ${result}`, result ? "color:orange" : "color:white");
     updateTest(player, result, sensitivity);
     log();
+    const riskScores = calculateRiskScores();
+    console.log("Risk scores", riskScores);
     console.groupEnd();
 }
 console.log(chain);
@@ -48,6 +50,16 @@ function updateTest(_testedPlayer, _positive, _sensitivity) {
             player.probInfection[_testedPlayer.id] =
                 probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
     }
+}
+function calculateRiskScores() {
+    const riskScores = {};
+    for (const candidate of players) {
+        let total = 0;
+        for (const voter of players)
+            total += voter.getVote(candidate);
+        riskScores[candidate.id] = total / players.length;
+    }
+    return riskScores;
 }
 function log() {
     const table = {};
