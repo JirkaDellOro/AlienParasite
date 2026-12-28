@@ -38,18 +38,25 @@ class Player {
     }
     update(_cycle) {
         const expectedInfections = expectedInfectionsByCycle[_cycle - 1];
-        const probInfection = 1 / (players.length - expectedInfections);
+        const previousExpectedInfections = expectedInfectionsByCycle[_cycle - 2] ?? 0;
+        const probNewInfection = (expectedInfections - previousExpectedInfections) /
+            (players.length - previousExpectedInfections);
         let player = this;
         do {
-            if (player.infected) {
-                if (player.lastPassedCycle == _cycle - 1 && player != this) {
-                    //player passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
-                    const nextNeighbor = (player.passedTo == "left") ? player.left.left : player.right.right;
-                    player.probInfection[nextNeighbor.id] = 1;
+            for (const otherPlayer of players) {
+                if (otherPlayer == player) {
+                    player.probInfection[otherPlayer.id] = player.infected ? 1 : 0;
+                    continue;
                 }
+                const previousProbability = player.probInfection[otherPlayer.id] ?? 0;
+                player.probInfection[otherPlayer.id] =
+                    previousProbability + (1 - previousProbability) * probNewInfection;
             }
-            else
-                player.setProbs(0, probInfection);
+            if (player.infected && player.lastPassedCycle == _cycle - 1 && player != this) {
+                // player passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
+                const nextNeighbor = (player.passedTo == "left") ? player.left.left : player.right.right;
+                player.probInfection[nextNeighbor.id] = 1;
+            }
             player = player.left;
         } while (player !== this);
     }

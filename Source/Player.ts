@@ -43,19 +43,17 @@ class Player {
         return target;
     }
 
-    test(_sensitivity: number): boolean {
+    public test(_sensitivity: number): boolean {
         return this.infected && Math.random() < _sensitivity;
     }
 
     public update(_cycle: number): void {
         const expectedInfections = expectedInfectionsByCycle[_cycle - 1];
-        const previousExpectedInfections = _cycle == 1
-            ? expectedInfections
-            : expectedInfectionsByCycle[_cycle - 2];
+        const previousExpectedInfections = expectedInfectionsByCycle[_cycle - 2] ?? 0;
         const probNewInfection: number =
             (expectedInfections - previousExpectedInfections) /
             (players.length - previousExpectedInfections);
-
+            
         let player: Player = this;
 
         do {

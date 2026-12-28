@@ -34,9 +34,21 @@ for (let cycle = 1; cycle <= 10; cycle++) {
     let player = players[Math.floor(Math.random() * players.length)];
     let result = player.test(sensitivity);
     console.log(`%cTested player: ${player.id} sensitivity: ${sensitivity} result: ${result}`, result ? "color:orange" : "color:white");
+    updateTest(player, result, sensitivity);
+    log();
     console.groupEnd();
 }
 console.log(chain);
+function updateTest(_testedPlayer, _positive, _sensitivity) {
+    for (const player of players) {
+        const probability = player.probInfection[_testedPlayer.id];
+        if (_positive)
+            player.probInfection[_testedPlayer.id] = 1;
+        else if (probability < 1)
+            player.probInfection[_testedPlayer.id] =
+                probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
+    }
+}
 function log() {
     const table = {};
     for (const player of players)
