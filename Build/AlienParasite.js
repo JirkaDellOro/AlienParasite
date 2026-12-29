@@ -27,7 +27,7 @@ for (let cycle = 1; cycle <= 10; cycle++) {
         carrier = carrier.passParasite(cycle);
         carrier.update(cycle);
     }
-    chain.push(carrier.id);
+    chain.push(carrier);
     log();
     // test
     const risks = calculateRisks();
@@ -44,14 +44,19 @@ for (let cycle = 1; cycle <= 10; cycle++) {
         const victim = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
             proband.right : proband.left;
         console.log(`%cEliminating: ${proband.id} >> ${victim.id}`, "color:red");
-        remove(proband);
         remove(victim);
+        remove(proband);
+        carrier = chain[chain.length - 1];
     }
     console.groupEnd();
 }
-console.log(chain);
+// console.log(chain);
 function remove(_player) {
     _player.remove();
+    players.splice(players.indexOf(_player), 1);
+    for (const player of players)
+        delete player.probInfection[_player.id];
+    chain.filter(_element => _element != _player);
 }
 function calculateRisks() {
     const risks = {};
