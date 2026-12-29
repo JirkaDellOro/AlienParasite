@@ -11,10 +11,12 @@ while (isNaN(crewSize) || crewSize < 6 || crewSize > 20);
 let ammo = 3;
 let wins = 0;
 let losses = 0;
-for (let iStation = 0; iStation < 100; iStation++) {
+let nSimulations = 1000;
+let collapsed = true;
+for (let i = 0; i < nSimulations; i++) {
     const station = new Station(crewSize, ammo);
-    console.groupCollapsed("Details");
-    let result = station.simulate(true);
+    collapsed ? console.groupCollapsed("Details") : console.group("Details");
+    let result = station.simulate(collapsed);
     console.groupEnd();
     let win = (result["Result"] == 1);
     if (win) {

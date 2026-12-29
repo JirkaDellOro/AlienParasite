@@ -43,10 +43,12 @@ class Member {
     }
 
     public passParasite(_cycle: number): Member {
-        this.passedTo = Math.random() < 0.5 ? "left" : "right";
-        this.lastPassedCycle = _cycle; // remember to see if it comes back in the next cycle
+        let direction: number = this.probInfection[this.left.id] - this.probInfection[this.right.id];
+        direction = (direction == 0 ? Math.random() - 0.5 : direction); // infect the person less likely to be infected already
+        this.passedTo = direction < 0 ? "left" : "right";
 
-        const target: Member = this.passedTo == "left" ? this.left : this.right;
+        this.lastPassedCycle = _cycle; // remember to see if it comes back in the next cycle
+        const target: Member = (this.passedTo == "left" ? this.left : this.right);
 
         this.probInfection[target.id] = 1;
         console.log("Passing parasite", this.id, ">", target.id);
@@ -85,11 +87,8 @@ class Member {
     public update(_cycle: number): void {
         const estimateCycle = _cycle - this.station.offsetEstimateCycle;
 
-        if (!Number.isInteger(estimateCycle) ||
-            estimateCycle < 0 ||
-            estimateCycle >= expectedInfectionsByCycle.length) {
-            const message: string =
-                `Invalid estimated infection cycle: ${estimateCycle} (actual cycle: ${_cycle}, offset: ${this.station.offsetEstimateCycle}).`;
+        if (!Number.isInteger(estimateCycle) || estimateCycle < 0 || estimateCycle >= expectedInfectionsByCycle.length) {
+            const message: string = `Invalid estimated infection cycle: ${estimateCycle} (actual cycle: ${_cycle}, offset: ${this.station.offsetEstimateCycle}).`;
             alert(message);
             throw new RangeError(message);
         }
