@@ -1,29 +1,22 @@
 "use strict";
 class Station {
-    crew = [];
     chain = [];
     carrier;
     ammo;
     testsUsed = 0;
+    crew = [];
     offsetEstimateCycle = 0;
     constructor(_crewSize, _maxAmmo) {
         this.ammo = _maxAmmo;
         this.createCrew(_crewSize);
         this.carrier = this.crew[Math.floor(Math.random() * this.crew.length)];
         console.warn(`Station simulation starts with members = ${_crewSize} ammo = ${this.ammo}`);
-        this.simulate();
     }
-    createCrew(_crewSize) {
-        let memberFirst = new Member(this, 0, null, null);
-        let memberLast = this.recruitMember(memberFirst, _crewSize);
-        memberFirst.right = memberLast;
-        memberLast.left = memberFirst;
-    }
-    simulate() {
+    simulate(_collapsed = false) {
         let gameOver = 0;
         let cycle = 1;
         while (!gameOver) {
-            console.group("Cycle", cycle);
+            (_collapsed ? console.groupCollapsed : console.group)("Cycle", cycle);
             if (cycle == 1)
                 this.initializeMemory(this.carrier);
             else {
@@ -45,11 +38,18 @@ class Station {
             console.groupEnd();
             cycle++;
         }
-        console.log(gameOver == 1 ? "PARASITE ELIMINATED !!" : "STATION LOST");
-        console.log("Cycles:", cycle - 1);
-        console.log("Crew size:", this.crew.length);
-        console.log("Tests used:", this.testsUsed);
-        console.log("Ammo left:", this.ammo);
+        let result = {
+            "Result": gameOver, "Cycles": cycle - 1, "Crew size": this.crew.length,
+            "Tests used": this.testsUsed, "Ammo left": this.ammo
+        };
+        console.log((gameOver == 1 ? "PARASITE ELIMINATED !!" : "STATION LOST"), result);
+        return result;
+    }
+    createCrew(_crewSize) {
+        let memberFirst = new Member(this, 0, null, null);
+        let memberLast = this.recruitMember(memberFirst, _crewSize);
+        memberFirst.right = memberLast;
+        memberLast.left = memberFirst;
     }
     test(_proband, _sensitivity) {
         const result = _proband.test(_sensitivity);

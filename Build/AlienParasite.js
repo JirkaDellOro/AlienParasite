@@ -8,5 +8,23 @@ let crewSize;
 do
     crewSize = Math.floor(Number(prompt("Enter the size of the crew between 6 and 20", "10")));
 while (isNaN(crewSize) || crewSize < 6 || crewSize > 20);
-new Station(crewSize, 3);
+let ammo = 3;
+let wins = 0;
+let losses = 0;
+for (let iStation = 1; iStation < 100; iStation++) {
+    const station = new Station(crewSize, ammo);
+    console.groupCollapsed("Details");
+    let result = station.simulate(true);
+    console.groupEnd();
+    let win = (result["Result"] == 1);
+    if (win) {
+        console.log(result);
+        wins++;
+    }
+    else {
+        console.error(result);
+        losses++;
+    }
+    console.log("Statistic wins", wins, "losses", losses);
+}
 //# sourceMappingURL=AlienParasite.js.map

@@ -1,10 +1,12 @@
 class Station {
-  public crew: Member[] = [];
   private chain: Member[] = [];
   private carrier: Member;
   private ammo: number;
   private testsUsed: number = 0;
+
+  public crew: Member[] = [];
   public offsetEstimateCycle: number = 0;
+
 
   public constructor(_crewSize: number, _maxAmmo: number) {
     this.ammo = _maxAmmo;
@@ -13,21 +15,13 @@ class Station {
     this.carrier = this.crew[Math.floor(Math.random() * this.crew.length)];
 
     console.warn(`Station simulation starts with members = ${_crewSize} ammo = ${this.ammo}`);
-    this.simulate();
   }
 
-  private createCrew(_crewSize: number): void {
-    let memberFirst: Member = new Member(this, 0, null, null);
-    let memberLast: Member = this.recruitMember(memberFirst, _crewSize);
-    memberFirst.right = memberLast;
-    memberLast.left = memberFirst;
-  }
-
-  private simulate(): void {
+  public simulate(_collapsed: boolean = false): {} {
     let gameOver: number = 0;
     let cycle: number = 1;
     while (!gameOver) {
-      console.group("Cycle", cycle);
+      (_collapsed ? console.groupCollapsed : console.group)("Cycle", cycle);
       if (cycle == 1)
         this.initializeMemory(this.carrier);
       else {
@@ -54,11 +48,20 @@ class Station {
       cycle++;
     }
 
-    console.log(gameOver == 1 ? "PARASITE ELIMINATED !!" : "STATION LOST");
-    console.log("Cycles:", cycle - 1);
-    console.log("Crew size:", this.crew.length);
-    console.log("Tests used:", this.testsUsed);
-    console.log("Ammo left:", this.ammo);
+    let result = {
+      "Result": gameOver, "Cycles": cycle - 1, "Crew size": this.crew.length,
+      "Tests used": this.testsUsed, "Ammo left": this.ammo
+    };
+    console.log((gameOver == 1 ? "PARASITE ELIMINATED !!" : "STATION LOST"), result);
+
+    return result;
+  }
+
+  private createCrew(_crewSize: number): void {
+    let memberFirst: Member = new Member(this, 0, null, null);
+    let memberLast: Member = this.recruitMember(memberFirst, _crewSize);
+    memberFirst.right = memberLast;
+    memberLast.left = memberFirst;
   }
 
   private test(_proband: Member, _sensitivity: number): boolean {
@@ -101,7 +104,7 @@ class Station {
 
     const closestCycle = expectedInfectionsByCycle.reduce(
       (_iClosest, _expectation, _iCurrent, _expectations) =>
-      Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0
+        Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0
     );
 
     this.offsetEstimateCycle = _cycle - closestCycle;
