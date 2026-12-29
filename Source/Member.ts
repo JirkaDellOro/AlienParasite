@@ -1,6 +1,7 @@
-class Player {
-    public right: Player;
-    public left: Player;
+class Member {
+    public station: Station;
+    public right: Member;
+    public left: Member;
 
     public id: number;
     public iTest: number = 0;
@@ -8,10 +9,10 @@ class Player {
     private passedTo: "left" | "right" = "left";
     private lastPassedCycle: number = 0;
 
-    public probInfection: ProbPlayerInfected = {};
-    // public probSource: ProbPlayerInfected = {};
+    public probInfection: Probabilities = {};
 
-    public constructor(_id: number, _right: Player | null, _left: Player | null) {
+    public constructor(_station: Station, _id: number, _right: Member | null, _left: Member | null) {
+        this.station = _station;
         this.id = _id;
         this.right = _right!;
         this.left = _left!;
@@ -41,14 +42,14 @@ class Player {
         }
     }
 
-    public passParasite(_cycle: number): Player {
+    public passParasite(_cycle: number): Member {
         this.passedTo = Math.random() < 0.5 ? "left" : "right";
         this.lastPassedCycle = _cycle; // remember to see if it comes back in the next cycle
 
-        const target: Player = this.passedTo == "left" ? this.left : this.right;
+        const target: Member = this.passedTo == "left" ? this.left : this.right;
 
         this.probInfection[target.id] = 1;
-        console.log("Passing parasite",  this.id, ">", target.id);
+        console.log("Passing parasite", this.id, ">", target.id);
         target.catchParasite(_cycle);
 
         return target;
@@ -59,10 +60,10 @@ class Player {
         return this.#infected && Math.random() < _sensitivity;
     }
 
-    public getVote(_player: Player): Probability {
-        const probability = this.probInfection[_player.id] ?? 0;
+    public getVote(_member: Member): Probability {
+        const probability = this.probInfection[_member.id] ?? 0;
 
-        // Infected players hide their own infection and all infections they know about.
+        // Infected members hide their own infection and all infections they know about.
         if (this.#infected && probability > 0.5) // later maybe probability > 0.5, to also protect guesses
             return 0; //lying!
 
@@ -70,13 +71,13 @@ class Player {
     }
 
     public updateTest(_positive: boolean, _sensitivity: number): void {
-        for (const player of players) {
-            const probability = player.probInfection[this.id];
+        for (const member of this.station.crew) {
+            const probability = member.probInfection[this.id];
 
             if (_positive)
-                player.probInfection[this.id] = 1;
+                member.probInfection[this.id] = 1;
             else if (probability < 1)
-                player.probInfection[this.id] =
+                member.probInfection[this.id] =
                     probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
         }
     }
@@ -86,35 +87,35 @@ class Player {
         const previousExpectedInfections = expectedInfectionsByCycle[_cycle - 2] ?? 0;
         const probNewInfection: number =
             (expectedInfections - previousExpectedInfections) /
-            (players.length - previousExpectedInfections);
+            (this.station.crew.length - previousExpectedInfections);
 
-        let player: Player = this;
+        let member: Member = this;
 
         do {
-            for (const otherPlayer of players) {
-                if (otherPlayer == player) {
-                    player.probInfection[otherPlayer.id] = player.#infected ? 1 : 0;
+            for (const othermember of this.station.crew) {
+                if (othermember == member) {
+                    member.probInfection[othermember.id] = member.#infected ? 1 : 0;
                     continue;
                 }
 
-                const previousProbability = player.probInfection[otherPlayer.id] ?? 0;
-                player.probInfection[otherPlayer.id] =
+                const previousProbability = member.probInfection[othermember.id] ?? 0;
+                member.probInfection[othermember.id] =
                     previousProbability + (1 - previousProbability) * probNewInfection;
             }
 
-            if (player.#infected && player.lastPassedCycle == _cycle - 1 && player != this) {
-                // player passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
-                const nextNeighbor: Player =
-                    (player.passedTo == "left") ? player.left.left : player.right.right;
-                player.probInfection[nextNeighbor.id] = 1;
+            if (member.#infected && member.lastPassedCycle == _cycle - 1 && member != this) {
+                // member passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
+                const nextNeighbor: Member =
+                    (member.passedTo == "left") ? member.left.left : member.right.right;
+                member.probInfection[nextNeighbor.id] = 1;
             }
 
-            player = player.left;
-        } while (player !== this);
+            member = member.left;
+        } while (member !== this);
     }
 
     public setProbs(_self: number, _others: number): void {
-        for (const otherPlayer of players)
-            this.probInfection[otherPlayer.id] = (this == otherPlayer) ? _self : _others;
+        for (const othermember of this.station.crew)
+            this.probInfection[othermember.id] = (this == othermember) ? _self : _others;
     }
 }
