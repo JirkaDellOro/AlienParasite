@@ -1,8 +1,17 @@
 "use strict";
+var DIRECTION;
+(function (DIRECTION) {
+    DIRECTION[DIRECTION["RIGHT"] = -1] = "RIGHT";
+    DIRECTION[DIRECTION["SELF"] = 0] = "SELF";
+    DIRECTION[DIRECTION["LEFT"] = 1] = "LEFT";
+})(DIRECTION || (DIRECTION = {}));
+// type Neighbors = Map<DIRECTION,Member>;
+// type Neighbors = { [direction: DIRECTION]: Member };
 class Member {
     station;
     right;
     left;
+    // public neighbors: Neighbors;
     id;
     iTest = 0;
     #infected = false;
@@ -14,6 +23,27 @@ class Member {
         this.id = _id;
         this.right = _right;
         this.left = _left;
+        // this.neighbors = new Map([[DIRECTION.SELF, this], [DIRECTION.LEFT, _left!]]);
+        // this.neighbors.get(-1);
+        // this.neighbors.get(DIRECTION.LEFT);
+    }
+    get(_direction) {
+        switch (_direction) {
+            case DIRECTION.LEFT:
+                return this.left;
+            case DIRECTION.RIGHT:
+                return this.right;
+        }
+        return this;
+    }
+    set(_direction, _member) {
+        switch (_direction) {
+            case DIRECTION.LEFT:
+                this.left = _member;
+                break;
+            case DIRECTION.RIGHT:
+                this.right = _member;
+        }
     }
     get infected() {
         return this.#infected;

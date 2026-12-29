@@ -1,7 +1,14 @@
+enum DIRECTION {
+    RIGHT = -1, SELF = 0, LEFT = 1
+}
+// type Neighbors = Map<DIRECTION,Member>;
+// type Neighbors = { [direction: DIRECTION]: Member };
+
 class Member {
     public station: Station;
     public right: Member;
     public left: Member;
+    // public neighbors: Neighbors;
 
     public id: number;
     public iTest: number = 0;
@@ -16,6 +23,29 @@ class Member {
         this.id = _id;
         this.right = _right!;
         this.left = _left!;
+        // this.neighbors = new Map([[DIRECTION.SELF, this], [DIRECTION.LEFT, _left!]]);
+        // this.neighbors.get(-1);
+        // this.neighbors.get(DIRECTION.LEFT);
+    }
+
+    public get(_direction: DIRECTION): Member {
+        switch (_direction) {
+            case DIRECTION.LEFT:
+                return this.left;
+            case DIRECTION.RIGHT:
+                return this.right;
+        }
+
+        return this;
+    }
+    public set(_direction: DIRECTION, _member: Member): void {
+        switch (_direction) {
+            case DIRECTION.LEFT:
+                this.left = _member;
+                break;
+            case DIRECTION.RIGHT:
+                this.right = _member;
+        }
     }
 
     public get infected(): boolean {
