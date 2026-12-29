@@ -83,8 +83,9 @@ class Member {
     }
 
     public update(_cycle: number): void {
-        const expectedInfections = expectedInfectionsByCycle[_cycle - 1];
-        const previousExpectedInfections = expectedInfectionsByCycle[_cycle - 2] ?? 0;
+        const infectionCycle = this.station.getInfectionCycle(_cycle);
+        const expectedInfections = expectedInfectionsByCycle[infectionCycle];
+        const previousExpectedInfections = expectedInfectionsByCycle[infectionCycle - 1] ?? 0;
         const probNewInfection: number =
             (expectedInfections - previousExpectedInfections) /
             (this.station.crew.length - previousExpectedInfections);
