@@ -43,6 +43,7 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
   const sensitivity: number = Math.min(1, cycle / 6);
   const player: Player = selectTestCandidate(riskScores);
   const result: boolean = player.test(sensitivity);
+  player.testCount++;
   console.log(`%cTested player: ${player.id} sensitivity: ${sensitivity} result: ${result}`, result ? "color:orange" : "color:white");
   updateTest(player, result, sensitivity);
   log();
@@ -83,12 +84,42 @@ function calculateRiskScores(): ProbPlayerInfected {
 
 
 function selectTestCandidate(_riskScores: ProbPlayerInfected): Player {
-  const highestRisk: Probability = Math.max(...Object.values(_riskScores));
+  const selectionScores: ProbPlayerInfected = {};
+
+  for (const candidate of players) {
+    const spatialCoverage: number = calculateSpatialCoverage(candidate);
+    const testStatusFactor: number = 1 + candidate.testCount;
+    const spatialCoverageFactor: number = 1 + spatialCoverage;
+
+    selectionScores[candidate.id] =
+      _riskScores[candidate.id] / (testStatusFactor * spatialCoverageFactor);
+  }
+
+  console.log("Selection scores", selectionScores);
+
+  const highestScore: Probability = Math.max(...Object.values(selectionScores));
   const candidates: Player[] = players.filter(
-    player => _riskScores[player.id] == highestRisk
+    player => selectionScores[player.id] == highestScore
   );
 
   return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+
+function calculateSpatialCoverage(_candidate: Player): number {
+  let coverage: number = 0;
+  let neighbor: Player = _candidate.left;
+  let distance: number = 1;
+
+  while (neighbor !== _candidate) {
+    const shortestDistance: number = Math.min(distance, players.length - distance);
+    coverage += Math.pow(0.5, shortestDistance) * neighbor.testCount;
+
+    neighbor = neighbor.left;
+    distance++;
+  }
+
+  return coverage;
 }
 
 
