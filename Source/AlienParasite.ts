@@ -53,8 +53,8 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
     const victim: Player = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
       proband.right : proband.left;
     console.log(`%cEliminating: ${proband.id} >> ${victim.id}`, "color:red");
-    remove(proband);
     remove(victim);
+    remove(proband);
   }
 
   console.groupEnd();
@@ -63,6 +63,10 @@ console.log(chain);
 
 function remove(_player: Player): void {
   _player.remove();
+  players.splice(players.indexOf(_player), 1);
+
+  for (const player of players)
+    delete player.probInfection[_player.id];
 }
 
 function calculateRisks(): ProbPlayerInfected {
