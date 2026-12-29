@@ -47,19 +47,21 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
   console.log(`%cTested player: ${proband.id} sensitivity: ${sensitivity} result: ${result}`, color);
   proband.updateTest(result, sensitivity);
   log();
-  
+
   if (result) {
     const riskScores: ProbPlayerInfected = calculateRisks();
-    let idNeighbor: number = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
-    proband.right.id : proband.left.id;
-    console.log(`%cEliminating: ${proband.id} & ${idNeighbor}`, "color:red");
+    const victim: Player = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
+      proband.right : proband.left;
+    console.log(`%cEliminating: ${proband.id} >> ${victim.id}`, "color:red");
+    remove(proband);
+    remove(victim);
   }
 
   console.groupEnd();
 }
 console.log(chain);
 
-function remove(_player:Player): void {
+function remove(_player: Player): void {
   _player.remove();
 }
 

@@ -41,9 +41,11 @@ for (let cycle = 1; cycle <= 10; cycle++) {
     log();
     if (result) {
         const riskScores = calculateRisks();
-        let idNeighbor = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
-            proband.right.id : proband.left.id;
-        console.log(`%cEliminating: ${proband.id} & ${idNeighbor}`, "color:red");
+        const victim = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
+            proband.right : proband.left;
+        console.log(`%cEliminating: ${proband.id} >> ${victim.id}`, "color:red");
+        remove(proband);
+        remove(victim);
     }
     console.groupEnd();
 }
