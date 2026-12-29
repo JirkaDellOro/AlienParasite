@@ -45,7 +45,7 @@ class Station {
             cycle++;
         }
         console.log(gameOver == 1 ? "PARASITE ELIMINATED !!" : "STATION LOST");
-        console.log("Cycles:", this.crew.length);
+        console.log("Cycles:", cycle - 1);
         console.log("Crew size:", this.crew.length);
         console.log("Tests used:", this.testsUsed);
         console.log("Ammo left:", this.ammo);
