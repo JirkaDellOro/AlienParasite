@@ -1,8 +1,14 @@
+interface ChainSearch {
+    candidate: Member;
+    direction: DIRECTION;
+}
+
 class Station {
   private chain: Member[] = [];
   private carrier: Member;
   private ammo: number;
   private testsUsed: number = 0;
+  private chainSearch: ChainSearch | null = null;
 
   public crew: Member[] = [];
   public offsetEstimateCycle: number = 0;
@@ -31,18 +37,25 @@ class Station {
       this.chain.push(this.carrier);
       this.log();
 
+      // The chain strategy needs a candidate and two distinct neighbors in its direction.
+      if (this.chainSearch && (!this.crew.includes(this.chainSearch.candidate) || this.crew.length < 4))
+        this.chainSearch = null;
+
       const risks: Probabilities = this.calculateRisks();
       console.log("Risk scores", risks);
       const sensitivity: number = Math.min(1, cycle / 6);
-      const proband: Member = this.selectTestCandidate(risks);
+      const proband: Member = this.chainSearch ?
+        this.chainSearch.candidate : this.selectTestCandidate(risks);
       const result: boolean = this.test(proband, sensitivity);
       this.log();
 
-      if (result)
+      if (this.chainSearch)
+        gameOver = +this.executeChainSearch(proband, result, cycle);
+      else if (result)
         gameOver = +this.execute(proband, cycle);
 
       if (!gameOver && this.ammo == 0)
-        gameOver = -1
+        gameOver = -1;
 
       console.groupEnd();
       cycle++;
@@ -78,16 +91,69 @@ class Station {
     const victim: Member = (risks[_proband.right.id] > risks[_proband.left.id]) ?
       _proband.right : _proband.left;
 
+    // The burned neighbor's public infection status determines whether the chain direction is known.
+    const direction: DIRECTION = victim == _proband.get(DIRECTION.LEFT) ?
+      DIRECTION.RIGHT : DIRECTION.LEFT;
+    const candidate: Member = _proband.get(direction);
+    const startChainSearch: boolean = !victim.infected && this.crew.length >= 4;
+
     console.log(`%cEliminating: ${_proband.id} >> ${victim.id}`, "color:red");
     this.remove(victim, _cycle);
     this.remove(_proband, _cycle);
 
     this.ammo--;
 
-    if (this.chain.length == 0)
+    if (this.chain.length == 0) {
+      this.chainSearch = null;
       return true; // Parasite eliminated
+    }
 
     this.carrier = this.chain[this.chain.length - 1];
+
+    this.chainSearch = startChainSearch ?
+      { candidate: candidate, direction: direction } : null;
+
+    return false; // Parasite still active
+  }
+
+  private executeChainSearch(_proband: Member, _positive: boolean, _cycle: number): boolean {
+    if (!this.chainSearch)
+      return false;
+
+    const direction: DIRECTION = this.chainSearch.direction;
+    const first: Member = _proband.get(direction);
+    const victims: Member[] = _positive ?
+      [_proband, first] :
+      [first, first.get(direction)];
+
+    // After a positive test, move the candidate to the opposite side and reverse the direction.
+    const nextSearch: ChainSearch = _positive ? {
+      candidate: _proband.get(-direction as DIRECTION),
+      direction: -direction as DIRECTION
+    } : {
+      candidate: _proband,
+      direction: direction
+    };
+
+    console.log(
+      `%cChain search (${_positive ? "positive" : "negative"}): eliminating ${victims[0].id} and ${victims[1].id}`,
+      "color:red"
+    );
+
+    for (const victim of victims)
+      this.remove(victim, _cycle);
+
+    this.ammo--;
+
+    if (this.chain.length == 0) {
+      this.chainSearch = null;
+      return true; // Parasite eliminated
+    }
+
+    this.carrier = this.chain[this.chain.length - 1];
+    this.chainSearch = this.crew.includes(nextSearch.candidate) && this.crew.length >= 4 ?
+      nextSearch : null;
+
     return false; // Parasite still active
   }
 
