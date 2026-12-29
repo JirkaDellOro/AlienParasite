@@ -84,6 +84,16 @@ class Member {
 
     public update(_cycle: number): void {
         const estimateCycle = _cycle - this.station.offsetEstimateCycle;
+
+        if (!Number.isInteger(estimateCycle) ||
+            estimateCycle < 0 ||
+            estimateCycle >= expectedInfectionsByCycle.length) {
+            const message: string =
+                `Invalid estimated infection cycle: ${estimateCycle} (actual cycle: ${_cycle}, offset: ${this.station.offsetEstimateCycle}).`;
+            alert(message);
+            throw new RangeError(message);
+        }
+
         const expectation = expectedInfectionsByCycle[estimateCycle];
         const previousExpectation = expectedInfectionsByCycle[estimateCycle - 1] ?? 0;
         const probNewInfection: number =
