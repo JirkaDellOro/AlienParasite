@@ -59,6 +59,9 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
 }
 console.log(chain);
 
+function remove(_player:Player): void {
+  _player.remove();
+}
 
 function calculateRisks(): ProbPlayerInfected {
   const risks: ProbPlayerInfected = {};

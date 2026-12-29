@@ -11,14 +11,19 @@ class Player {
     public probInfection: ProbPlayerInfected = {};
     // public probSource: ProbPlayerInfected = {};
 
-    public get infected(): boolean {
-        return this.#infected;
-    }
-    
     public constructor(_id: number, _right: Player | null, _left: Player | null) {
         this.id = _id;
         this.right = _right!;
         this.left = _left!;
+    }
+
+    public get infected(): boolean {
+        return this.#infected;
+    }
+
+    public remove() {
+        this.right.left = this.left;
+        this.left.right = this.right;
     }
 
     public catchParasite(_cycle: number, _patientZero: boolean = false): void {

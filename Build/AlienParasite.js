@@ -48,6 +48,9 @@ for (let cycle = 1; cycle <= 10; cycle++) {
     console.groupEnd();
 }
 console.log(chain);
+function remove(_player) {
+    _player.remove();
+}
 function calculateRisks() {
     const risks = {};
     for (const candidate of players) {

@@ -9,13 +9,17 @@ class Player {
     lastPassedCycle = 0;
     probInfection = {};
     // public probSource: ProbPlayerInfected = {};
-    get infected() {
-        return this.#infected;
-    }
     constructor(_id, _right, _left) {
         this.id = _id;
         this.right = _right;
         this.left = _left;
+    }
+    get infected() {
+        return this.#infected;
+    }
+    remove() {
+        this.right.left = this.left;
+        this.left.right = this.right;
     }
     catchParasite(_cycle, _patientZero = false) {
         console.log(this.#infected ? "Back to" : "New infection", this.id);
