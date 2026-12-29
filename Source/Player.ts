@@ -21,7 +21,7 @@ class Player {
         return this.#infected;
     }
 
-    public remove() {
+    public remove(): void {
         this.right.left = this.left;
         this.left.right = this.right;
     }
