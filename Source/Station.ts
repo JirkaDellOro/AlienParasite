@@ -4,6 +4,7 @@ class Station {
   private carrier: Member;
   private ammo: number;
   private testsUsed: number = 0;
+  private infectionCycleOffset: number = 0;
 
   public constructor(_crewSize: number, _maxAmmo: number) {
     this.ammo = _maxAmmo;
@@ -44,7 +45,7 @@ class Station {
       this.log();
 
       if (result)
-        gameOver = +this.execute(proband);
+        gameOver = +this.execute(proband, cycle);
 
       if (!gameOver && this.ammo == 0)
         gameOver = -1
@@ -69,15 +70,20 @@ class Station {
     return result;
   }
 
-  private execute(_proband: Member): boolean {
+  private execute(_proband: Member, _cycle: number): boolean {
     const risks: Probabilities = this.calculateRisks();
     const victim: Member = (risks[_proband.right.id] > risks[_proband.left.id]) ?
       _proband.right : _proband.left;
 
     console.log(`%cEliminating: ${_proband.id} >> ${victim.id}`, "color:red");
     this.remove(victim);
+    if (victim.infected)
+      this.adjustInfectionCycleOffset(_cycle);
     this.chain = this.chain.filter(_element => _element != victim);
+
     this.remove(_proband);
+    if (_proband.infected)
+      this.adjustInfectionCycleOffset(_cycle);
     this.chain = this.chain.filter(_element => _element != _proband);
 
     this.ammo--;
@@ -88,6 +94,28 @@ class Station {
     this.carrier = this.chain[this.chain.length - 1];
     return false; // Parasite still active
   }
+
+  public getInfectionCycle(_actualCycle: number): number {
+    return _actualCycle - this.infectionCycleOffset;
+  }
+
+
+  private adjustInfectionCycleOffset(_actualCycle: number): void {
+    const currentInfectionCycle = this.getInfectionCycle(_actualCycle);
+    const targetExpectedInfections = expectedInfectionsByCycle[currentInfectionCycle] - 1;
+
+    const closestCycle = expectedInfectionsByCycle.reduce(
+      (closestIndex, expectedInfections, index, values) =>
+        Math.abs(expectedInfections - targetExpectedInfections) <
+        Math.abs(values[closestIndex] - targetExpectedInfections)
+          ? index
+          : closestIndex,
+      0
+    );
+
+    this.infectionCycleOffset = _actualCycle - closestCycle;
+  }
+
 
   private remove(_member: Member): void {
     _member.remove();
