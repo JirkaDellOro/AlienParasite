@@ -142,8 +142,8 @@ class Station {
     }
     initializeMemory(_patientZero) {
         _patientZero.catchParasite(1, true);
-        _patientZero.setProbs(1, 0);
         _patientZero.update(1);
+        _patientZero.setProbs(1, 0);
     }
 }
 //# sourceMappingURL=Station.js.map

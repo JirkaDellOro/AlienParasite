@@ -16,7 +16,7 @@ let ammo: number = 3;
 let wins: number = 0;
 let losses: number = 0;
 
-for (let iStation = 1; iStation < 100; iStation++) {
+for (let iStation = 0; iStation < 100; iStation++) {
   const station: Station = new Station(crewSize, ammo);
 
   console.groupCollapsed("Details");
