@@ -64,14 +64,8 @@ class Station {
         const victim = (risks[_proband.right.id] > risks[_proband.left.id]) ?
             _proband.right : _proband.left;
         console.log(`%cEliminating: ${_proband.id} >> ${victim.id}`, "color:red");
-        this.remove(victim);
-        if (victim.infected)
-            this.adjustInfectionCycleOffset(_cycle);
-        this.chain = this.chain.filter(_element => _element != victim);
-        this.remove(_proband);
-        if (_proband.infected)
-            this.adjustInfectionCycleOffset(_cycle);
-        this.chain = this.chain.filter(_element => _element != _proband);
+        this.remove(victim, _cycle);
+        this.remove(_proband, _cycle);
         this.ammo--;
         if (this.chain.length == 0)
             return true; // Parasite eliminated
@@ -84,11 +78,14 @@ class Station {
         const closestCycle = expectedInfectionsByCycle.reduce((_iClosest, _expectation, _iCurrent, _expectations) => Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0);
         this.offsetEstimateCycle = _cycle - closestCycle;
     }
-    remove(_member) {
+    remove(_member, _cycle) {
         _member.remove();
         this.crew.splice(this.crew.indexOf(_member), 1);
         for (const member of this.crew)
             delete member.probInfection[_member.id];
+        if (_member.infected)
+            this.adjustInfectionCycleOffset(_cycle);
+        this.chain = this.chain.filter(_element => _element != _member);
     }
     calculateRisks() {
         const risks = {};

@@ -79,15 +79,8 @@ class Station {
       _proband.right : _proband.left;
 
     console.log(`%cEliminating: ${_proband.id} >> ${victim.id}`, "color:red");
-    this.remove(victim);
-    if (victim.infected)
-      this.adjustInfectionCycleOffset(_cycle);
-    this.chain = this.chain.filter(_element => _element != victim);
-
-    this.remove(_proband);
-    if (_proband.infected)
-      this.adjustInfectionCycleOffset(_cycle);
-    this.chain = this.chain.filter(_element => _element != _proband);
+    this.remove(victim, _cycle);
+    this.remove(_proband, _cycle);
 
     this.ammo--;
 
@@ -111,12 +104,17 @@ class Station {
   }
 
 
-  private remove(_member: Member): void {
+  private remove(_member: Member, _cycle: number): void {
     _member.remove();
     this.crew.splice(this.crew.indexOf(_member), 1);
 
     for (const member of this.crew)
       delete member.probInfection[_member.id];
+
+    if (_member.infected)
+      this.adjustInfectionCycleOffset(_cycle);
+
+    this.chain = this.chain.filter(_element => _element != _member);
   }
 
   private calculateRisks(): Probabilities {
