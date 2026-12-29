@@ -3,7 +3,7 @@ type ProbPlayerInfected = { [id: number]: Probability };
 
 let nPlayers: number;
 const players: Player[] = [];
-const chain: Player[] = [];
+let chain: Player[] = [];
 let carrier: Player;
 
 // Expected number of infections after each cycle for a parasite that avoids reinfections.
@@ -53,8 +53,8 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
     const victim: Player = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
       proband.right : proband.left;
     console.log(`%cEliminating: ${proband.id} >> ${victim.id}`, "color:red");
-    remove(victim);
-    remove(proband);
+    eliminate(victim);
+    eliminate(proband);
 
     carrier = chain[chain.length-1];
   }
@@ -66,14 +66,14 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
 
 
 
-function remove(_player: Player): void {
+function eliminate(_player: Player): void {
   _player.remove();
   players.splice(players.indexOf(_player), 1);
 
   for (const player of players)
     delete player.probInfection[_player.id];
 
-  chain.filter(_element => _element != _player);
+  chain = chain.filter(_element => _element != _player);
 }
 
 function calculateRisks(): ProbPlayerInfected {

@@ -1,7 +1,7 @@
 "use strict";
 let nPlayers;
 const players = [];
-const chain = [];
+let chain = [];
 let carrier;
 // Expected number of infections after each cycle for a parasite that avoids reinfections.
 const expectedInfectionsByCycle = [
@@ -44,19 +44,19 @@ for (let cycle = 1; cycle <= 10; cycle++) {
         const victim = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
             proband.right : proband.left;
         console.log(`%cEliminating: ${proband.id} >> ${victim.id}`, "color:red");
-        remove(victim);
-        remove(proband);
+        eliminate(victim);
+        eliminate(proband);
         carrier = chain[chain.length - 1];
     }
     console.groupEnd();
 }
 // console.log(chain);
-function remove(_player) {
+function eliminate(_player) {
     _player.remove();
     players.splice(players.indexOf(_player), 1);
     for (const player of players)
         delete player.probInfection[_player.id];
-    chain.filter(_element => _element != _player);
+    chain = chain.filter(_element => _element != _player);
 }
 function calculateRisks() {
     const risks = {};
