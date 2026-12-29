@@ -30,27 +30,33 @@ for (let cycle = 1; cycle <= 10; cycle++) {
     chain.push(carrier.id);
     log();
     // test
-    const riskScores = calculateRiskScores();
-    console.log("Risk scores", riskScores);
+    const risks = calculateRisks();
+    console.log("Risk scores", risks);
     const sensitivity = Math.min(1, cycle / 6);
-    const proband = selectTestCandidate(riskScores);
+    const proband = selectTestCandidate(risks);
     const result = proband.test(sensitivity);
     let color = "color:" + (proband.infected ? (result ? "orange" : "yellow") : "lightgreen");
     console.log(`%cTested player: ${proband.id} sensitivity: ${sensitivity} result: ${result}`, color);
     proband.updateTest(result, sensitivity);
     log();
+    if (result) {
+        const riskScores = calculateRisks();
+        let idNeighbor = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
+            proband.right.id : proband.left.id;
+        console.log(`%cEliminating: ${proband.id} & ${idNeighbor}`, "color:red");
+    }
     console.groupEnd();
 }
 console.log(chain);
-function calculateRiskScores() {
-    const riskScores = {};
+function calculateRisks() {
+    const risks = {};
     for (const candidate of players) {
         let total = 0;
         for (const voter of players)
             total += voter.getVote(candidate);
-        riskScores[candidate.id] = total / players.length;
+        risks[candidate.id] = total / players.length;
     }
-    return riskScores;
+    return risks;
 }
 function selectTestCandidate(_riskScores) {
     const selectionScores = {};

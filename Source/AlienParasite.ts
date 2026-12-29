@@ -38,23 +38,30 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
   log();
 
   // test
-  const riskScores: ProbPlayerInfected = calculateRiskScores();
-  console.log("Risk scores", riskScores);
+  const risks: ProbPlayerInfected = calculateRisks();
+  console.log("Risk scores", risks);
   const sensitivity: number = Math.min(1, cycle / 6);
-  const proband: Player = selectTestCandidate(riskScores);
+  const proband: Player = selectTestCandidate(risks);
   const result: boolean = proband.test(sensitivity);
   let color: string = "color:" + (proband.infected ? (result ? "orange" : "yellow") : "lightgreen");
   console.log(`%cTested player: ${proband.id} sensitivity: ${sensitivity} result: ${result}`, color);
   proband.updateTest(result, sensitivity);
   log();
+  
+  if (result) {
+    const riskScores: ProbPlayerInfected = calculateRisks();
+    let idNeighbor: number = (riskScores[proband.right.id] > riskScores[proband.left.id]) ?
+    proband.right.id : proband.left.id;
+    console.log(`%cEliminating: ${proband.id} & ${idNeighbor}`, "color:red");
+  }
 
   console.groupEnd();
 }
 console.log(chain);
 
 
-function calculateRiskScores(): ProbPlayerInfected {
-  const riskScores: ProbPlayerInfected = {};
+function calculateRisks(): ProbPlayerInfected {
+  const risks: ProbPlayerInfected = {};
 
   for (const candidate of players) {
     let total: number = 0;
@@ -62,10 +69,10 @@ function calculateRiskScores(): ProbPlayerInfected {
     for (const voter of players)
       total += voter.getVote(candidate);
 
-    riskScores[candidate.id] = total / players.length;
+    risks[candidate.id] = total / players.length;
   }
 
-  return riskScores;
+  return risks;
 }
 
 
