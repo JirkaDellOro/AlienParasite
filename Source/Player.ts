@@ -27,7 +27,7 @@ class Player {
     }
 
     public catchParasite(_cycle: number, _patientZero: boolean = false): void {
-        console.log(this.#infected ? "Back to" : "New infection", this.id);
+        console.log(this.#infected ? "Reinfection" : "New infection", this.id);
         this.#infected = true;
         this.probInfection[this.id] = 1; // I know I'm infected
 
@@ -48,6 +48,7 @@ class Player {
         const target: Player = this.passedTo == "left" ? this.left : this.right;
 
         this.probInfection[target.id] = 1;
+        console.log("Passing parasite",  this.id, ">", target.id);
         target.catchParasite(_cycle);
 
         return target;

@@ -5,6 +5,8 @@ let nPlayers: number;
 const players: Player[] = [];
 let chain: Player[] = [];
 let carrier: Player;
+let ammoUsed: number = 0;
+let testsUsed: number = 0;
 
 // Expected number of infections after each cycle for a parasite that avoids reinfections.
 const expectedInfectionsByCycle: number[] = [
@@ -43,6 +45,7 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
   const sensitivity: number = Math.min(1, cycle / 6);
   const proband: Player = selectTestCandidate(risks);
   const result: boolean = proband.test(sensitivity);
+  testsUsed++;
   let color: string = "color:" + (proband.infected ? (result ? "orange" : "yellow") : "lightgreen");
   console.log(`%cTested player: ${proband.id} sensitivity: ${sensitivity} result: ${result}`, color);
   proband.updateTest(result, sensitivity);
@@ -56,12 +59,21 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
     eliminate(victim);
     eliminate(proband);
 
-    carrier = chain[chain.length-1];
+    ammoUsed++;
+
+    if (chain.length == 0)
+      break;
+
+    carrier = chain[chain.length - 1];
   }
 
   console.groupEnd();
 }
-// console.log(chain);
+
+console.log(chain.length == 0 ? "PARASITE ELIMINATED !!" : "STATION LOST");
+console.log("Tests used:", testsUsed);
+console.log("Ammo used:", ammoUsed);
+
 
 
 
