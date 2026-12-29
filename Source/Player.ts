@@ -3,6 +3,7 @@ class Player {
     public left: Player;
 
     public id: number;
+    public testCount: number = 0;
     private infected: boolean = false;
     private passedTo: "left" | "right" = "left";
     private lastPassedCycle: number = 0;
