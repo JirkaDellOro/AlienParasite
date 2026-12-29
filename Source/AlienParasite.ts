@@ -41,30 +41,16 @@ for (let cycle: number = 1; cycle <= 10; cycle++) {
   const riskScores: ProbPlayerInfected = calculateRiskScores();
   console.log("Risk scores", riskScores);
   const sensitivity: number = Math.min(1, cycle / 6);
-  const player: Player = selectTestCandidate(riskScores);
-  const result: boolean = player.test(sensitivity);
-  player.testCount++;
-  console.log(`%cTested player: ${player.id} sensitivity: ${sensitivity} result: ${result}`, result ? "color:orange" : "color:white");
-  updateTest(player, result, sensitivity);
+  const proband: Player = selectTestCandidate(riskScores);
+  const result: boolean = proband.test(sensitivity);
+  let color: string = "color:" + (proband.infected ? (result ? "orange" : "yellow") : "lightgreen");
+  console.log(`%cTested player: ${proband.id} sensitivity: ${sensitivity} result: ${result}`, color);
+  proband.updateTest(result, sensitivity);
   log();
 
   console.groupEnd();
 }
 console.log(chain);
-
-
-
-function updateTest(_testedPlayer: Player, _positive: boolean, _sensitivity: number): void {
-  for (const player of players) {
-    const probability = player.probInfection[_testedPlayer.id];
-
-    if (_positive)
-      player.probInfection[_testedPlayer.id] = 1;
-    else if (probability < 1)
-      player.probInfection[_testedPlayer.id] =
-        probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
-  }
-}
 
 
 function calculateRiskScores(): ProbPlayerInfected {
@@ -88,7 +74,7 @@ function selectTestCandidate(_riskScores: ProbPlayerInfected): Player {
 
   for (const candidate of players) {
     const spatialCoverage: number = calculateSpatialCoverage(candidate);
-    const testStatusFactor: number = 1 + candidate.testCount;
+    const testStatusFactor: number = 1 + candidate.iTest;
     const spatialCoverageFactor: number = 1 + spatialCoverage;
 
     selectionScores[candidate.id] =
@@ -113,7 +99,7 @@ function calculateSpatialCoverage(_candidate: Player): number {
 
   while (neighbor !== _candidate) {
     const shortestDistance: number = Math.min(distance, players.length - distance);
-    coverage += Math.pow(0.5, shortestDistance) * neighbor.testCount;
+    coverage += Math.pow(0.5, shortestDistance) * neighbor.iTest;
 
     neighbor = neighbor.left;
     distance++;
