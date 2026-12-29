@@ -5,6 +5,7 @@ class Station {
     carrier;
     ammo;
     testsUsed = 0;
+    offsetEstimateCycle = 0;
     constructor(_crewSize, _maxAmmo) {
         this.ammo = _maxAmmo;
         this.createCrew(_crewSize);
@@ -38,7 +39,7 @@ class Station {
             const result = this.test(proband, sensitivity);
             this.log();
             if (result)
-                gameOver = +this.execute(proband);
+                gameOver = +this.execute(proband, cycle);
             if (!gameOver && this.ammo == 0)
                 gameOver = -1;
             console.groupEnd();
@@ -58,20 +59,30 @@ class Station {
         _proband.updateTest(result, _sensitivity);
         return result;
     }
-    execute(_proband) {
+    execute(_proband, _cycle) {
         const risks = this.calculateRisks();
         const victim = (risks[_proband.right.id] > risks[_proband.left.id]) ?
             _proband.right : _proband.left;
         console.log(`%cEliminating: ${_proband.id} >> ${victim.id}`, "color:red");
         this.remove(victim);
+        if (victim.infected)
+            this.adjustInfectionCycleOffset(_cycle);
         this.chain = this.chain.filter(_element => _element != victim);
         this.remove(_proband);
+        if (_proband.infected)
+            this.adjustInfectionCycleOffset(_cycle);
         this.chain = this.chain.filter(_element => _element != _proband);
         this.ammo--;
         if (this.chain.length == 0)
             return true; // Parasite eliminated
         this.carrier = this.chain[this.chain.length - 1];
         return false; // Parasite still active
+    }
+    adjustInfectionCycleOffset(_cycle) {
+        const estimateCycle = _cycle - this.offsetEstimateCycle;
+        const find = expectedInfectionsByCycle[estimateCycle] - 1;
+        const closestCycle = expectedInfectionsByCycle.reduce((_iClosest, _expectation, _iCurrent, _expectations) => Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0);
+        this.offsetEstimateCycle = _cycle - closestCycle;
     }
     remove(_member) {
         _member.remove();

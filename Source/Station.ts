@@ -4,7 +4,7 @@ class Station {
   private carrier: Member;
   private ammo: number;
   private testsUsed: number = 0;
-  private infectionCycleOffset: number = 0;
+  public offsetEstimateCycle: number = 0;
 
   public constructor(_crewSize: number, _maxAmmo: number) {
     this.ammo = _maxAmmo;
@@ -55,7 +55,7 @@ class Station {
     }
 
     console.log(gameOver == 1 ? "PARASITE ELIMINATED !!" : "STATION LOST");
-    console.log("Cycles:", cycle-1);
+    console.log("Cycles:", cycle - 1);
     console.log("Crew size:", this.crew.length);
     console.log("Tests used:", this.testsUsed);
     console.log("Ammo left:", this.ammo);
@@ -95,25 +95,16 @@ class Station {
     return false; // Parasite still active
   }
 
-  public getInfectionCycle(_actualCycle: number): number {
-    return _actualCycle - this.infectionCycleOffset;
-  }
-
-
-  private adjustInfectionCycleOffset(_actualCycle: number): void {
-    const currentInfectionCycle = this.getInfectionCycle(_actualCycle);
-    const targetExpectedInfections = expectedInfectionsByCycle[currentInfectionCycle] - 1;
+  private adjustInfectionCycleOffset(_cycle: number): void {
+    const estimateCycle = _cycle - this.offsetEstimateCycle;
+    const find = expectedInfectionsByCycle[estimateCycle] - 1;
 
     const closestCycle = expectedInfectionsByCycle.reduce(
-      (closestIndex, expectedInfections, index, values) =>
-        Math.abs(expectedInfections - targetExpectedInfections) <
-        Math.abs(values[closestIndex] - targetExpectedInfections)
-          ? index
-          : closestIndex,
-      0
+      (_iClosest, _expectation, _iCurrent, _expectations) =>
+      Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0
     );
 
-    this.infectionCycleOffset = _actualCycle - closestCycle;
+    this.offsetEstimateCycle = _cycle - closestCycle;
   }
 
 

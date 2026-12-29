@@ -1,7 +1,7 @@
 "use strict";
 // Expected number of infections after each cycle for a parasite that avoids reinfections.
 const expectedInfectionsByCycle = [
-    1.000, 2.000, 2.500, 3.250, 3.625, 4.063, 4.531, 4.891, 5.195, 5.535,
+    0.000, 1.000, 2.000, 2.500, 3.250, 3.625, 4.063, 4.531, 4.891, 5.195, 5.535,
     5.830, 6.103, 6.379, 6.619, 6.860, 7.088, 7.307, 7.515, 7.722, 7.915
 ];
 let crewSize;

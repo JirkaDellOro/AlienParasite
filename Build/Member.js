@@ -65,10 +65,11 @@ class Member {
         }
     }
     update(_cycle) {
-        const expectedInfections = expectedInfectionsByCycle[_cycle - 1];
-        const previousExpectedInfections = expectedInfectionsByCycle[_cycle - 2] ?? 0;
-        const probNewInfection = (expectedInfections - previousExpectedInfections) /
-            (this.station.crew.length - previousExpectedInfections);
+        const estimateCycle = _cycle - this.station.offsetEstimateCycle;
+        const expectation = expectedInfectionsByCycle[estimateCycle];
+        const previousExpectation = expectedInfectionsByCycle[estimateCycle - 1] ?? 0;
+        const probNewInfection = (expectation - previousExpectation) /
+            (this.station.crew.length - previousExpectation);
         let member = this;
         do {
             for (const othermember of this.station.crew) {
