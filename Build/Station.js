@@ -89,6 +89,8 @@ class Station {
     burn(_target, _direction) {
         const victim = _target.get(_direction);
         console.log(`%cEliminating: ${_target.id} >> ${victim.id}`, "color:red");
+        const neighborTarget = _target.get(-_direction);
+        const neighborVictim = victim.get(_direction);
         this.remove(victim);
         this.remove(_target);
         this.ammo--;
@@ -99,22 +101,21 @@ class Station {
         if (_target.infected != victim.infected) {
             // test proband in next round, if it was the victim being infected
             this.block = { candidate: _target.get(-_direction), direction: _direction };
-            // member on the other side of the victim must have been infected (if victim is not patient zero)
-            let source = victim.get(_direction);
             if (_target.infected) { // more likely!
                 this.block.direction = -_direction; // block extends to the other side of the proband
                 this.block.candidate = victim.get(_direction);
-                // member on the other side of the target must have been infected (if target is not patient zero)
-                source = _target.get(-_direction);
             }
-            console.log(`%cBlock edge found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
             // make infection of source common knowledge as if tested positive
-            source.updateTest(true, 1);
+            (_target.infected ? neighborTarget : neighborVictim).updateTest(true, 1);
+            console.log(`%cBlock edge found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
         }
         if (!this.block && _target.infected && victim.infected) {
             // if both are infected and there is no block found yet, we also found it, but don't know the direction
-            // create a block with a random direction and the candidate in the opposite
-            this.block = { candidate: _target.get(-_direction), direction: _direction };
+            let risks = this.calculateRisks();
+            if (risks[neighborTarget.id] < risks[neighborVictim.id])
+                this.block = { candidate: neighborTarget, direction: _direction };
+            else
+                this.block = { candidate: neighborVictim, direction: -_direction };
             console.log(`%cBlock found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
         }
         return false; // Parasite still active
