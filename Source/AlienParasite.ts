@@ -17,6 +17,8 @@ let wins: number = 0;
 let losses: number = 0;
 let nSimulations: number = 1;
 let collapsed: boolean = false;
+// let nSimulations: number = 1000;
+// let collapsed: boolean = true;
 
 for (let i = 0; i < nSimulations; i++) {
   const station: Station = new Station(crewSize, ammo);

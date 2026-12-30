@@ -13,6 +13,8 @@ let wins = 0;
 let losses = 0;
 let nSimulations = 1;
 let collapsed = false;
+// let nSimulations: number = 1000;
+// let collapsed: boolean = true;
 for (let i = 0; i < nSimulations; i++) {
     const station = new Station(crewSize, ammo);
     collapsed ? console.groupCollapsed("Details") : console.group("Details");
