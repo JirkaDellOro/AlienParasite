@@ -178,6 +178,7 @@ class Station {
   private calculateRisks(): Probabilities {
     const risks: Probabilities = {};
 
+    // First pass: calculate the original risk estimates.
     for (const candidate of this.crew) {
       let total: number = 0;
 
@@ -187,7 +188,27 @@ class Station {
       risks[candidate.id] = total / this.crew.length;
     }
 
-    return risks;
+    // Second pass: weight each vote by the voter's credibility.
+    const weightedRisks: Probabilities = {};
+
+    for (const candidate of this.crew) {
+      let total: number = 0;
+      let credibilityTotal: number = 0;
+
+      for (const voter of this.crew) {
+        const credibility: number = 1 - risks[voter.id];
+
+        total += voter.getVote(candidate) * credibility;
+        credibilityTotal += credibility;
+      }
+
+      if (credibilityTotal <= 0)
+        throw new Error("No credible votes available.");
+
+      weightedRisks[candidate.id] = total / credibilityTotal;
+    }
+
+    return weightedRisks;
   }
 
 
