@@ -55,8 +55,11 @@ class Station {
       else if (result)
         gameOver = +this.execute(proband);
 
-      if (!gameOver && this.ammo == 0)
-        gameOver = -1;
+      if (!gameOver)
+        // parasite is still alive 
+        if (this.ammo == 0 || this.crew.length < 3)
+          // no more ammo or only one or two members left -> station is lost
+          gameOver = -1;
 
       console.groupEnd();
       this.cycle++;
@@ -115,12 +118,8 @@ class Station {
 
     this.ammo--;
 
-    if (this.chain.length == 0) 
+    if (this.chain.length == 0)
       return true; // Parasite eliminated
-    
-    if (this.crew.length < 3) 
-      // only one or two members left and parasite is still alive -> station is lost
-      return false;
 
     this.carrier = this.chain[this.chain.length - 1];
 
