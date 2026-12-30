@@ -11,8 +11,8 @@ while (isNaN(crewSize) || crewSize < 6 || crewSize > 20);
 let ammo = 3;
 let wins = 0;
 let losses = 0;
-let nSimulations = 1000;
-let collapsed = true;
+let nSimulations = 1;
+let collapsed = false;
 for (let i = 0; i < nSimulations; i++) {
     const station = new Station(crewSize, ammo);
     collapsed ? console.groupCollapsed("Details") : console.group("Details");

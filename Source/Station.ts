@@ -1,6 +1,6 @@
-interface ChainSearch {
-    candidate: Member;
-    direction: DIRECTION;
+interface BlockElimination {
+  candidate: Member;
+  direction: DIRECTION;
 }
 
 class Station {
@@ -8,7 +8,8 @@ class Station {
   private carrier: Member;
   private ammo: number;
   private testsUsed: number = 0;
-  private chainSearch: ChainSearch | null = null;
+  private block: BlockElimination | null = null;
+  private cycle: number = 1;
 
   public crew: Member[] = [];
   public offsetEstimateCycle: number = 0;
@@ -25,44 +26,44 @@ class Station {
 
   public simulate(_collapsed: boolean = false): {} {
     let gameOver: number = 0;
-    let cycle: number = 1;
     while (!gameOver) {
-      (_collapsed ? console.groupCollapsed : console.group)("Cycle", cycle);
-      if (cycle == 1)
+      (_collapsed ? console.groupCollapsed : console.group)("Cycle", this.cycle);
+      if (this.cycle == 1)
         this.initializeMemory(this.carrier);
       else {
-        this.carrier = this.carrier.passParasite(cycle);
-        this.carrier.update(cycle);
+        this.carrier = this.carrier.passParasite(this.cycle);
+        this.carrier.update(this.cycle);
       }
       this.chain.push(this.carrier);
       this.log();
 
       // The chain strategy needs a candidate and two distinct neighbors in its direction.
-      if (this.chainSearch && (!this.crew.includes(this.chainSearch.candidate) || this.crew.length < 4))
-        this.chainSearch = null;
+      if (this.block && (!this.crew.includes(this.block.candidate) || this.crew.length < 4))
+        this.block = null;
 
       const risks: Probabilities = this.calculateRisks();
       console.log("Risk scores", risks);
-      const sensitivity: number = Math.min(1, cycle / 6);
-      const proband: Member = this.chainSearch ?
-        this.chainSearch.candidate : this.selectTestCandidate(risks);
+      const sensitivity: number = Math.min(1, this.cycle / 6);
+
+      // if the infected block was already found, choose its candidate. Otherwise, vote for a new candidate
+      const proband: Member = this.block ? this.block.candidate : this.selectTestCandidate(risks);
       const result: boolean = this.test(proband, sensitivity);
       this.log();
 
-      if (this.chainSearch)
-        gameOver = +this.executeChainSearch(proband, result, cycle);
+      if (this.block)
+        gameOver = +this.executeBlock(proband, result);
       else if (result)
-        gameOver = +this.execute(proband, cycle);
+        gameOver = +this.execute(proband);
 
       if (!gameOver && this.ammo == 0)
         gameOver = -1;
 
       console.groupEnd();
-      cycle++;
+      this.cycle++;
     }
 
     let result = {
-      "Result": gameOver, "Cycles": cycle - 1, "Crew size": this.crew.length,
+      "Result": gameOver, "Cycles": this.cycle - 1, "Crew size": this.crew.length,
       "Tests used": this.testsUsed, "Ammo left": this.ammo
     };
     console.log((gameOver == 1 ? "PARASITE ELIMINATED !!" : "STATION LOST"), result);
@@ -86,79 +87,61 @@ class Station {
     return result;
   }
 
-  private execute(_proband: Member, _cycle: number): boolean {
+  private execute(_proband: Member): boolean {
     const risks: Probabilities = this.calculateRisks();
-    const victim: Member = (risks[_proband.right.id] > risks[_proband.left.id]) ?
-      _proband.right : _proband.left;
+    let direction: DIRECTION = (risks[_proband.right.id] > risks[_proband.left.id]) ?
+      DIRECTION.RIGHT : DIRECTION.LEFT;;
+    return this.burn(_proband, direction);
+  }
 
-    // The burned neighbor's public infection status determines whether the chain direction is known.
-    const direction: DIRECTION = victim == _proband.get(DIRECTION.LEFT) ?
-      DIRECTION.RIGHT : DIRECTION.LEFT;
-    const candidate: Member = _proband.get(direction);
-    const startChainSearch: boolean = !victim.infected && this.crew.length >= 4;
+  private executeBlock(_proband: Member, _positive: boolean): boolean {
+    let direction: DIRECTION = this.block!.direction;
+    const target: Member = _proband.get(direction);
 
-    console.log(`%cEliminating: ${_proband.id} >> ${victim.id}`, "color:red");
-    this.remove(victim, _cycle);
-    this.remove(_proband, _cycle);
+    if (_positive) {
+      // block test candidate was positive -> eliminate him too. block direction does not change, just the pick
+      direction = -direction;
+      this.block!.candidate = _proband.get(direction); // next test candidate sits on other side of block
+    }
+
+    return this.burn(target, direction);
+  }
+
+  private burn(_target: Member, _direction: DIRECTION): boolean {
+    const victim: Member = _target.get(_direction);
+    console.log(`%cEliminating: ${_target.id} >> ${victim.id}`, "color:red");
+    this.remove(victim);
+    this.remove(_target);
 
     this.ammo--;
 
     if (this.chain.length == 0) {
-      this.chainSearch = null;
+      this.block = null;
       return true; // Parasite eliminated
     }
 
     this.carrier = this.chain[this.chain.length - 1];
 
-    this.chainSearch = startChainSearch ?
-      { candidate: candidate, direction: direction } : null;
-
-    return false; // Parasite still active
-  }
-
-  private executeChainSearch(_proband: Member, _positive: boolean, _cycle: number): boolean {
-    if (!this.chainSearch)
-      return false;
-
-    const direction: DIRECTION = this.chainSearch.direction;
-    const first: Member = _proband.get(direction);
-    const victims: Member[] = _positive ?
-      [_proband, first] :
-      [first, first.get(direction)];
-
-    // After a positive test, move the candidate to the opposite side and reverse the direction.
-    const nextSearch: ChainSearch = _positive ? {
-      candidate: _proband.get(-direction as DIRECTION),
-      direction: -direction as DIRECTION
-    } : {
-      candidate: _proband,
-      direction: direction
-    };
-
-    console.log(
-      `%cChain search (${_positive ? "positive" : "negative"}): eliminating ${victims[0].id} and ${victims[1].id}`,
-      "color:red"
-    );
-
-    for (const victim of victims)
-      this.remove(victim, _cycle);
-
-    this.ammo--;
-
-    if (this.chain.length == 0) {
-      this.chainSearch = null;
-      return true; // Parasite eliminated
+    // One is infected, the other is not -> we found the edge of the infection block
+    if (_target.infected != victim.infected) {
+      // test proband in next round, if it was the victim being infected
+      this.block = { candidate: _target.get(-_direction ), direction: _direction };
+      if (_target.infected) { // more likely!
+        this.block.direction = -_direction; // block extends to the other side of the proband
+        this.block.candidate = victim.get(_direction);
+      }
+      console.log(`%cBlock edge found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
     }
 
-    this.carrier = this.chain[this.chain.length - 1];
-    this.chainSearch = this.crew.includes(nextSearch.candidate) && this.crew.length >= 4 ?
-      nextSearch : null;
+    // if both are infected and there is no block found yet, we also found it, but don't know the direction
+    // create a block with a random direction and the candidate in the opposite
+    // implement this later
 
     return false; // Parasite still active
   }
 
-  private adjustInfectionCycleOffset(_cycle: number): void {
-    const estimateCycle = _cycle - this.offsetEstimateCycle;
+  private adjustInfectionCycleOffset(): void {
+    const estimateCycle = this.cycle - this.offsetEstimateCycle;
     const find = expectedInfectionsByCycle[estimateCycle] - 1;
 
     const closestCycle = expectedInfectionsByCycle.reduce(
@@ -166,11 +149,11 @@ class Station {
         Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0
     );
 
-    this.offsetEstimateCycle = _cycle - closestCycle;
+    this.offsetEstimateCycle = this.cycle - closestCycle;
   }
 
 
-  private remove(_member: Member, _cycle: number): void {
+  private remove(_member: Member): void {
     _member.remove();
     this.crew.splice(this.crew.indexOf(_member), 1);
 
@@ -178,7 +161,7 @@ class Station {
       delete member.probInfection[_member.id];
 
     if (_member.infected)
-      this.adjustInfectionCycleOffset(_cycle);
+      this.adjustInfectionCycleOffset();
 
     this.chain = this.chain.filter(_element => _element != _member);
   }
