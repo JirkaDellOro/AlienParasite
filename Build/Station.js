@@ -111,9 +111,12 @@ class Station {
             // make infection of source common knowledge as if tested positive
             source.updateTest(true, 1);
         }
-        // if both are infected and there is no block found yet, we also found it, but don't know the direction
-        // create a block with a random direction and the candidate in the opposite
-        // implement this later
+        if (!this.block && _target.infected && victim.infected) {
+            // if both are infected and there is no block found yet, we also found it, but don't know the direction
+            // create a block with a random direction and the candidate in the opposite
+            this.block = { candidate: _target.get(-_direction), direction: _direction };
+            console.log(`%cBlock found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
+        }
         return false; // Parasite still active
     }
     adjustInfectionCycleOffset() {
