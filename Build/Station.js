@@ -89,10 +89,11 @@ class Station {
         this.remove(victim);
         this.remove(_target);
         this.ammo--;
-        if (this.chain.length == 0) {
-            this.block = null;
+        if (this.chain.length == 0)
             return true; // Parasite eliminated
-        }
+        if (this.crew.length < 3)
+            // only one or two members left and parasite is still alive -> station is lost
+            return false;
         this.carrier = this.chain[this.chain.length - 1];
         // One is infected, the other is not -> we found the edge of the infection block
         if (_target.infected != victim.infected) {

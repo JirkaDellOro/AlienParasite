@@ -115,17 +115,19 @@ class Station {
 
     this.ammo--;
 
-    if (this.chain.length == 0) {
-      this.block = null;
+    if (this.chain.length == 0) 
       return true; // Parasite eliminated
-    }
+    
+    if (this.crew.length < 3) 
+      // only one or two members left and parasite is still alive -> station is lost
+      return false;
 
     this.carrier = this.chain[this.chain.length - 1];
 
     // One is infected, the other is not -> we found the edge of the infection block
     if (_target.infected != victim.infected) {
       // test proband in next round, if it was the victim being infected
-      this.block = { candidate: _target.get(-_direction ), direction: _direction };
+      this.block = { candidate: _target.get(-_direction), direction: _direction };
       if (_target.infected) { // more likely!
         this.block.direction = -_direction; // block extends to the other side of the proband
         this.block.candidate = victim.get(_direction);
