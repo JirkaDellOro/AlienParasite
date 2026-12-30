@@ -30,7 +30,6 @@ class Station {
             if (this.block && (!this.crew.includes(this.block.candidate) || this.crew.length < 4))
                 this.block = null;
             const risks = this.calculateRisks();
-            console.log("Risk scores", risks);
             const sensitivity = Math.min(1, this.cycle / 6);
             // if the infected block was already found, choose its candidate. Otherwise, vote for a new candidate
             const proband = this.block ? this.block.candidate : this.selectTestCandidate(risks);
@@ -88,7 +87,7 @@ class Station {
     }
     burn(_target, _direction) {
         const victim = _target.get(_direction);
-        console.log(`%cEliminating: ${_target.id} >> ${victim.id}`, "color:red");
+        console.log(`%cEliminating: ${_target.id} + ${victim.id}`, "background-color:darkred");
         const neighborTarget = _target.get(-_direction);
         const neighborVictim = victim.get(_direction);
         this.remove(victim);
@@ -143,6 +142,7 @@ class Station {
                 total += voter.getVote(candidate); // beware: infected lie about high risks
             risks[candidate.id] = total / this.crew.length;
         }
+        console.table({ "Risks": risks });
         return risks;
     }
     selectTestCandidate(_riskScores) {
@@ -154,7 +154,7 @@ class Station {
             selectionScores[candidate.id] =
                 _riskScores[candidate.id] / (testStatusFactor * spatialCoverageFactor);
         }
-        console.log("Selection scores", selectionScores);
+        console.table({ "Test": selectionScores });
         const highestScore = Math.max(...Object.values(selectionScores));
         const candidates = this.crew.filter(member => selectionScores[member.id] == highestScore);
         return candidates[Math.floor(Math.random() * candidates.length)];
@@ -175,7 +175,9 @@ class Station {
         const table = {};
         for (const member of this.crew)
             table[member.id] = { ...member.probInfection };
+        console.groupCollapsed("Estimated infections per member");
         console.table(table);
+        console.groupEnd();
     }
     recruitMember(_right, _crewSize) {
         this.crew.push(_right);

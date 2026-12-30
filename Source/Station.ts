@@ -42,7 +42,6 @@ class Station {
         this.block = null;
 
       const risks: Probabilities = this.calculateRisks();
-      console.log("Risk scores", risks);
       const sensitivity: number = Math.min(1, this.cycle / 6);
 
       // if the infected block was already found, choose its candidate. Otherwise, vote for a new candidate
@@ -112,7 +111,7 @@ class Station {
 
   private burn(_target: Member, _direction: DIRECTION): boolean {
     const victim: Member = _target.get(_direction);
-    console.log(`%cEliminating: ${_target.id} >> ${victim.id}`, "color:red");
+    console.log(`%cEliminating: ${_target.id} + ${victim.id}`, "background-color:darkred");
 
     const neighborTarget: Member = _target.get(-_direction);
     const neighborVictim: Member = victim.get(_direction);
@@ -194,6 +193,7 @@ class Station {
       risks[candidate.id] = total / this.crew.length;
     }
 
+    console.table({"Risks": risks});
     return risks;
   }
 
@@ -210,7 +210,7 @@ class Station {
         _riskScores[candidate.id] / (testStatusFactor * spatialCoverageFactor);
     }
 
-    console.log("Selection scores", selectionScores);
+    console.table({"Test": selectionScores});
 
     const highestScore: Probability = Math.max(...Object.values(selectionScores));
     const candidates: Member[] = this.crew.filter(
@@ -242,7 +242,9 @@ class Station {
     const table: { [member: number]: { [id: number]: number } } = {};
     for (const member of this.crew)
       table[member.id] = { ...member.probInfection };
+    console.groupCollapsed("Estimated infections per member")
     console.table(table);
+    console.groupEnd();
   }
 
 
