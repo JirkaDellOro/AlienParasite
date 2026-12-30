@@ -183,7 +183,7 @@ class Station {
       let total: number = 0;
 
       for (const voter of this.crew)
-        total += voter.getVote(candidate);
+        total += voter.getVote(candidate);  // beware: infected lie about high risks
 
       risks[candidate.id] = total / this.crew.length;
     }
@@ -207,6 +207,11 @@ class Station {
 
       weightedRisks[candidate.id] = total / credibilityTotal;
     }
+
+    console.group("Compare estimated risk and weighted risk")
+    console.log(risks);
+    console.log(weightedRisks)
+    console.groupEnd();
 
     return weightedRisks;
   }
