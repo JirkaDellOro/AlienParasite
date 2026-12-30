@@ -133,32 +133,13 @@ class Station {
     }
     calculateRisks() {
         const risks = {};
-        // First pass: calculate the original risk estimates.
         for (const candidate of this.crew) {
             let total = 0;
             for (const voter of this.crew)
                 total += voter.getVote(candidate); // beware: infected lie about high risks
             risks[candidate.id] = total / this.crew.length;
         }
-        // Second pass: weight each vote by the voter's credibility.
-        const weightedRisks = {};
-        for (const candidate of this.crew) {
-            let total = 0;
-            let credibilityTotal = 0;
-            for (const voter of this.crew) {
-                const credibility = 1 - risks[voter.id];
-                total += voter.getVote(candidate) * credibility;
-                credibilityTotal += credibility;
-            }
-            if (credibilityTotal <= 0)
-                throw new Error("No credible votes available.");
-            weightedRisks[candidate.id] = total / credibilityTotal;
-        }
-        console.group("Compare estimated risk and weighted risk");
-        console.log(risks);
-        console.log(weightedRisks);
-        console.groupEnd();
-        return weightedRisks;
+        return risks;
     }
     selectTestCandidate(_riskScores) {
         const selectionScores = {};
