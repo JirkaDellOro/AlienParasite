@@ -118,8 +118,11 @@ class Station {
                 this.block.direction = -_direction; // block extends to the other side of the proband
                 this.block.candidate = victim.get(_direction);
             }
-            // make infection of source common knowledge as if tested positive
-            (_target.infected ? neighborTarget : neighborVictim).updateTest(true, 1);
+            // Make infection of the source common knowledge as if tested positive.
+            const knownInfected = _target.infected ? neighborTarget : neighborVictim;
+            knownInfected.updateTest(true, 1);
+            this.probInfection[knownInfected.id] = 1;
+            this.adjustProbabilities();
             console.log(`%cBlock edge found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
         }
         if (!this.block && _target.infected && victim.infected) {
