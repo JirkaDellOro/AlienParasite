@@ -5,13 +5,10 @@ var DIRECTION;
     DIRECTION[DIRECTION["SELF"] = 0] = "SELF";
     DIRECTION[DIRECTION["LEFT"] = 1] = "LEFT";
 })(DIRECTION || (DIRECTION = {}));
-// type Neighbors = Map<DIRECTION,Member>;
-// type Neighbors = { [direction: DIRECTION]: Member };
 class Member {
     station;
     right;
     left;
-    // public neighbors: Neighbors;
     id;
     iTest = 0;
     #infected = false;
@@ -24,9 +21,6 @@ class Member {
         this.right = _right;
         this.left = _left;
         this.probInfection[this.id] = 0;
-        // this.neighbors = new Map([[DIRECTION.SELF, this], [DIRECTION.LEFT, _left!]]);
-        // this.neighbors.get(-1);
-        // this.neighbors.get(DIRECTION.LEFT);
     }
     get(_direction) {
         switch (_direction) {
@@ -90,14 +84,15 @@ class Member {
         return probability;
     }
     updateTest(_positive, _sensitivity) {
-        for (const member of this.station.crew) {
-            const probability = member.probInfection[this.id];
-            if (_positive)
-                member.probInfection[this.id] = 1;
-            else if (probability !== undefined && probability < 1)
-                member.probInfection[this.id] =
-                    probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
-        }
+        return;
+        // for (const member of this.station.crew) {
+        //     const probability = member.probInfection[this.id];
+        //     if (_positive)
+        //         member.probInfection[this.id] = 1;
+        //     else if (probability !== undefined && probability < 1)
+        //         member.probInfection[this.id] =
+        //             probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
+        // }
     }
     update(_cycle) {
         const estimateCycle = _cycle - this.station.offsetEstimateCycle;

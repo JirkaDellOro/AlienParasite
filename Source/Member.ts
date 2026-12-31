@@ -1,14 +1,11 @@
 enum DIRECTION {
     RIGHT = -1, SELF = 0, LEFT = 1
 }
-// type Neighbors = Map<DIRECTION,Member>;
-// type Neighbors = { [direction: DIRECTION]: Member };
 
 class Member {
     public station: Station;
     public right: Member;
     public left: Member;
-    // public neighbors: Neighbors;
 
     public id: number;
     public iTest: number = 0;
@@ -16,7 +13,7 @@ class Member {
     private passedTo: "left" | "right" = "left";
     private lastPassedCycle: number = 0;
 
-    public probInfection: { [id: number]: Probability | undefined } = {};
+    public probInfection: PrivateProbabilities = {};
 
     public constructor(_station: Station, _id: number, _right: Member | null, _left: Member | null) {
         this.station = _station;
@@ -24,9 +21,6 @@ class Member {
         this.right = _right!;
         this.left = _left!;
         this.probInfection[this.id] = 0;
-        // this.neighbors = new Map([[DIRECTION.SELF, this], [DIRECTION.LEFT, _left!]]);
-        // this.neighbors.get(-1);
-        // this.neighbors.get(DIRECTION.LEFT);
     }
 
     public get(_direction: DIRECTION): Member {
@@ -106,15 +100,16 @@ class Member {
     }
 
     public updateTest(_positive: boolean, _sensitivity: number): void {
-        for (const member of this.station.crew) {
-            const probability = member.probInfection[this.id];
+        return;
+        // for (const member of this.station.crew) {
+        //     const probability = member.probInfection[this.id];
 
-            if (_positive)
-                member.probInfection[this.id] = 1;
-            else if (probability !== undefined && probability < 1)
-                member.probInfection[this.id] =
-                    probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
-        }
+        //     if (_positive)
+        //         member.probInfection[this.id] = 1;
+        //     else if (probability !== undefined && probability < 1)
+        //         member.probInfection[this.id] =
+        //             probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
+        // }
     }
 
     public update(_cycle: number): void {
