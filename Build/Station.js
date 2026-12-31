@@ -191,10 +191,9 @@ class Station {
     remove(_member) {
         _member.remove();
         this.crew.splice(this.crew.indexOf(_member), 1);
-        for (const member of this.crew) {
+        delete this.probInfection[_member.id];
+        for (const member of this.crew)
             delete member.probInfection[_member.id];
-            delete this.probInfection[_member.id];
-        }
         if (_member.infected)
             this.adjustExpectations(1);
         this.adjustProbabilities();

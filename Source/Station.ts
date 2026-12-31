@@ -253,15 +253,13 @@ class Station {
   private remove(_member: Member): void {
     _member.remove();
     this.crew.splice(this.crew.indexOf(_member), 1);
+    delete this.probInfection[_member.id];
 
-    for (const member of this.crew) {
+    for (const member of this.crew) 
       delete member.probInfection[_member.id];
-      delete this.probInfection[_member.id];
-    }
 
     if (_member.infected)
       this.adjustExpectations(1);
-
     this.adjustProbabilities();
 
     this.chain = this.chain.filter(_element => _element != _member);
