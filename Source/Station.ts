@@ -31,8 +31,6 @@ class Station {
     while (!gameOver) {
       (_collapsed ? console.groupCollapsed : console.group)("Cycle", this.cycle);
 
-      this.adjustExpectations(0);
-
       if (this.cycle == 1)
         this.initializeMemory(this.carrier);
       else {
@@ -40,18 +38,23 @@ class Station {
         this.carrier.update(this.cycle);
       }
       this.chain.push(this.carrier);
-      this.log();
 
+      this.adjustExpectations(0);
+      this.adjustProbabilities();
+      this.log();
+      
       // The chain strategy needs a candidate and two distinct neighbors in its direction.
       if (this.block && (!this.crew.includes(this.block.candidate) || this.crew.length < 4))
         this.block = null;
-
+      
       let risks: Probabilities = this.calculateRisks();
       const sensitivity: number = Math.min(1, this.cycle / 6);
-
+      
       // if the infected block was already found, choose its candidate. Otherwise, vote for a new candidate
       const proband: Member = this.block ? this.block.candidate : this.selectTestCandidate(risks);
       const result: boolean = this.test(proband, sensitivity);
+      
+      this.adjustProbabilities();
       this.log();
 
       // risks = this.calculateRisks();
@@ -219,8 +222,7 @@ class Station {
     const expectedUncertainInfections = this.expectedInfections - certainInfections;
 
     // The remaining expectation must fit the uncertain members.
-    if (expectedUncertainInfections < 0 ||
-      expectedUncertainInfections > uncertainMembers.length)
+    if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length)
       throw new Error("Public infection expectation conflicts with certain infection estimates.");
 
     if (uncertainMembers.length == 0) {
@@ -254,6 +256,7 @@ class Station {
 
     for (const member of this.crew) {
       delete member.probInfection[_member.id];
+      delete this.probInfection[_member.id];
     }
 
     if (_member.infected)
@@ -333,7 +336,7 @@ class Station {
     table[-1] = { ...this.probInfection };
     for (const member of this.crew)
       table[member.id] = { ...member.probInfection };
-    console.group("Estimated infections per member")
+    console.group("Infection probabilities")
     console.table(table);
     console.groupEnd();
   }
