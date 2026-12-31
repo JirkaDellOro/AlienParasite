@@ -16,13 +16,14 @@ class Member {
     private passedTo: "left" | "right" = "left";
     private lastPassedCycle: number = 0;
 
-    public probInfection: Probabilities = {};
+    public probInfection: { [id: number]: Probability | undefined } = {};
 
     public constructor(_station: Station, _id: number, _right: Member | null, _left: Member | null) {
         this.station = _station;
         this.id = _id;
         this.right = _right!;
         this.left = _left!;
+        this.probInfection[this.id] = 0;
         // this.neighbors = new Map([[DIRECTION.SELF, this], [DIRECTION.LEFT, _left!]]);
         // this.neighbors.get(-1);
         // this.neighbors.get(DIRECTION.LEFT);
@@ -60,7 +61,13 @@ class Member {
     public catchParasite(_cycle: number, _patientZero: boolean = false): void {
         console.log(this.#infected ? "Reinfection" : "New infection", this.id);
         this.#infected = true;
-        this.probInfection[this.id] = 1; // I know I'm infected
+
+        for (const member of this.station.crew) {
+            if (member == this)
+                this.probInfection[member.id] = 1;
+            else
+                this.probInfection[member.id] ??= 0;
+        }
 
         if (_patientZero)
             return; // no need to think about the source of the infection
@@ -73,7 +80,8 @@ class Member {
     }
 
     public passParasite(_cycle: number): Member {
-        let direction: number = this.probInfection[this.left.id] - this.probInfection[this.right.id];
+        let direction: number =
+            (this.probInfection[this.left.id] ?? 0) - (this.probInfection[this.right.id] ?? 0);
         direction = (direction == 0 ? Math.random() - 0.5 : direction); // infect the person less likely to be infected already
         this.passedTo = direction < 0 ? "left" : "right";
 
@@ -103,7 +111,7 @@ class Member {
 
             if (_positive)
                 member.probInfection[this.id] = 1;
-            else if (probability < 1)
+            else if (probability !== undefined && probability < 1)
                 member.probInfection[this.id] =
                     probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
         }
