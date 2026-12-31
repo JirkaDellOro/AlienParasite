@@ -67,7 +67,7 @@ class Member {
     passParasite(_cycle) {
         let direction = this.probInfection[this.left.id] - this.probInfection[this.right.id];
         direction = (direction == 0 ? Math.random() - 0.5 : direction); // infect the person less likely to be infected already
-        this.passedTo = Math.sign(direction);
+        this.passedTo = -Math.sign(direction);
         this.lastPassedCycle = _cycle; // remember to see if it comes back in the next cycle
         const target = this.get(this.passedTo);
         this.probInfection[target.id] = 1;
