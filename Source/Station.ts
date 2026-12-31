@@ -254,7 +254,6 @@ class Station {
 
     for (const member of this.crew) {
       delete member.probInfection[_member.id];
-      delete member.susInfection[_member.id];
     }
 
     if (_member.infected)

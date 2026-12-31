@@ -17,7 +17,6 @@ class Member {
     private lastPassedCycle: number = 0;
 
     public probInfection: Probabilities = {};
-    public susInfection: Probabilities = {};
 
     public constructor(_station: Station, _id: number, _right: Member | null, _left: Member | null) {
         this.station = _station;
@@ -82,7 +81,6 @@ class Member {
         const target: Member = (this.passedTo == "left" ? this.left : this.right);
 
         this.probInfection[target.id] = 1;
-        this.susInfection[target.id] = 1;
         console.log("Passing parasite", this.id, ">", target.id);
         target.catchParasite(_cycle);
 
@@ -144,8 +142,7 @@ class Member {
                 // member passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
                 const nextNeighbor: Member =
                     (member.passedTo == "left") ? member.left.left : member.right.right;
-                // member.probInfection[nextNeighbor.id] = 1;
-                member.susInfection[nextNeighbor.id] = 1;
+                member.probInfection[nextNeighbor.id] = 1;
             }
 
             member = member.left;

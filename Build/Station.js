@@ -149,15 +149,53 @@ class Station {
                 previousProbability + (1 - previousProbability) * probNewInfection;
         }
     }
+    adjustProbabilities() {
+        let certainInfections = 0;
+        let uncertainProbability = 0;
+        const uncertainMembers = [];
+        for (const member of this.crew) {
+            const probability = this.probInfection[member.id];
+            if (probability == 1)
+                certainInfections++;
+            else if (probability > 0) {
+                uncertainMembers.push(member);
+                uncertainProbability += probability;
+            }
+        }
+        const expectedUncertainInfections = this.expectedInfections - certainInfections;
+        // The remaining expectation must fit the uncertain members.
+        if (expectedUncertainInfections < 0 ||
+            expectedUncertainInfections > uncertainMembers.length)
+            throw new Error("Public infection expectation conflicts with certain infection estimates.");
+        if (uncertainMembers.length == 0) {
+            if (expectedUncertainInfections != 0)
+                throw new Error("Public infection expectation cannot be distributed.");
+            return;
+        }
+        if (expectedUncertainInfections > uncertainProbability) {
+            const increase = (expectedUncertainInfections - uncertainProbability) /
+                (uncertainMembers.length - uncertainProbability);
+            for (const member of uncertainMembers) {
+                const probability = this.probInfection[member.id];
+                this.probInfection[member.id] =
+                    probability + (1 - probability) * increase;
+            }
+        }
+        else if (expectedUncertainInfections < uncertainProbability) {
+            const factor = expectedUncertainInfections / uncertainProbability;
+            for (const member of uncertainMembers)
+                this.probInfection[member.id] *= factor;
+        }
+    }
     remove(_member) {
         _member.remove();
         this.crew.splice(this.crew.indexOf(_member), 1);
         for (const member of this.crew) {
             delete member.probInfection[_member.id];
-            delete member.susInfection[_member.id];
         }
         if (_member.infected)
             this.adjustExpectations(1);
+        this.adjustProbabilities();
         this.chain = this.chain.filter(_element => _element != _member);
     }
     calculateRisks() {
