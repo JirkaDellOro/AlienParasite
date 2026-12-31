@@ -17,6 +17,7 @@ class Member {
     private lastPassedCycle: number = 0;
 
     public probInfection: Probabilities = {};
+    public susInfection: Probabilities = {};
 
     public constructor(_station: Station, _id: number, _right: Member | null, _left: Member | null) {
         this.station = _station;
@@ -81,6 +82,7 @@ class Member {
         const target: Member = (this.passedTo == "left" ? this.left : this.right);
 
         this.probInfection[target.id] = 1;
+        this.susInfection[target.id] = 1;
         console.log("Passing parasite", this.id, ">", target.id);
         target.catchParasite(_cycle);
 
@@ -94,13 +96,6 @@ class Member {
 
     public getVote(_member: Member): Probability {
         const probability = this.probInfection[_member.id] ?? 0;
-
-        // Infected members hide their own infection and all infections they know about.
-        // if (this.#infected && probability > 0.5) // later maybe probability > 0.5, to also protect guesses
-        //     return 0; //lying!
-
-        if (this.#infected)
-            return 1;//.6 - probability * 0.4;
 
         return probability;
     }
@@ -151,6 +146,7 @@ class Member {
                 const nextNeighbor: Member =
                     (member.passedTo == "left") ? member.left.left : member.right.right;
                 member.probInfection[nextNeighbor.id] = 1;
+                member.susInfection[nextNeighbor.id] = 1;
             }
 
             member = member.left;
