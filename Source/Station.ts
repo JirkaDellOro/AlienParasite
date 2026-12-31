@@ -176,8 +176,10 @@ class Station {
     _member.remove();
     this.crew.splice(this.crew.indexOf(_member), 1);
 
-    for (const member of this.crew)
+    for (const member of this.crew) {
       delete member.probInfection[_member.id];
+      delete member.susInfection[_member.id];
+    }
 
     if (_member.infected)
       this.adjustInfectionCycleOffset();
@@ -192,7 +194,7 @@ class Station {
       let total: number = 0;
 
       for (const voter of this.crew)
-        total += voter.getVote(candidate);  // beware: infected lie about high risks
+        total += voter.getVote(candidate);
 
       risks[candidate.id] = total / this.crew.length;
     }
