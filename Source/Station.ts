@@ -13,6 +13,7 @@ class Station {
 
   public crew: Member[] = [];
   public offsetEstimateCycle: number = 0;
+  public probInfection: Probabilities = {};
 
 
   public constructor(_crewSize: number, _maxAmmo: number) {
@@ -253,9 +254,10 @@ class Station {
 
   private log(): void {
     const table: { [member: number]: { [id: number]: number } } = {};
+    table[-1] = { ...this.probInfection };
     for (const member of this.crew)
       table[member.id] = { ...member.probInfection };
-    console.groupCollapsed("Estimated infections per member")
+    console.group("Estimated infections per member")
     console.table(table);
     console.groupEnd();
   }
@@ -275,5 +277,8 @@ class Station {
     _patientZero.catchParasite(1, true);
     _patientZero.update(1);
     _patientZero.setProbs(1, 0);
+
+    for (const member of this.crew)
+      this.probInfection[member.id] = expectedInfectionsByCycle[1] / this.crew.length;
   }
 }

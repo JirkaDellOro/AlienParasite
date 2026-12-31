@@ -8,6 +8,7 @@ class Station {
     cycle = 1;
     crew = [];
     offsetEstimateCycle = 0;
+    probInfection = {};
     constructor(_crewSize, _maxAmmo) {
         this.ammo = _maxAmmo;
         this.createCrew(_crewSize);
@@ -185,9 +186,10 @@ class Station {
     }
     log() {
         const table = {};
+        table[-1] = { ...this.probInfection };
         for (const member of this.crew)
             table[member.id] = { ...member.probInfection };
-        console.groupCollapsed("Estimated infections per member");
+        console.group("Estimated infections per member");
         console.table(table);
         console.groupEnd();
     }
@@ -203,6 +205,8 @@ class Station {
         _patientZero.catchParasite(1, true);
         _patientZero.update(1);
         _patientZero.setProbs(1, 0);
+        for (const member of this.crew)
+            this.probInfection[member.id] = expectedInfectionsByCycle[1] / this.crew.length;
     }
 }
 //# sourceMappingURL=Station.js.map
