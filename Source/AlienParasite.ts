@@ -1,5 +1,6 @@
 type Probability = number;
 type Probabilities = { [id: number]: Probability };
+type PrivateProbabilities = { [id: number]: Probability | undefined };
 
 // Expected number of infections after each cycle for a parasite that avoids reinfections.
 const expectedInfectionsByCycle: number[] = [

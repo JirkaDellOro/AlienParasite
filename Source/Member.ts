@@ -79,9 +79,9 @@ class Member {
         }
     }
 
-    public passParasite(_cycle: number): Member {
-        let direction: number =
-            (this.probInfection[this.left.id] ?? 0) - (this.probInfection[this.right.id] ?? 0);
+    public passParasite(_cycle: number): Member { 
+        let direction: number = this.probInfection[this.left.id]! - this.probInfection[this.right.id]!;
+
         direction = (direction == 0 ? Math.random() - 0.5 : direction); // infect the person less likely to be infected already
         this.passedTo = direction < 0 ? "left" : "right";
 

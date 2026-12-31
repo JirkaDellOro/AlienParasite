@@ -333,7 +333,7 @@ class Station {
 
 
   private log(): void {
-    const table: { [member: number]: { [id: number]: number } } = {};
+    const table: { [member: number]: PrivateProbabilities } = {};
     table[-1] = { ...this.probInfection };
     for (const member of this.crew)
       table[member.id] = { ...member.probInfection };

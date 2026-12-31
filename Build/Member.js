@@ -23,6 +23,7 @@ class Member {
         this.id = _id;
         this.right = _right;
         this.left = _left;
+        this.probInfection[this.id] = 0;
         // this.neighbors = new Map([[DIRECTION.SELF, this], [DIRECTION.LEFT, _left!]]);
         // this.neighbors.get(-1);
         // this.neighbors.get(DIRECTION.LEFT);
@@ -55,7 +56,12 @@ class Member {
     catchParasite(_cycle, _patientZero = false) {
         console.log(this.#infected ? "Reinfection" : "New infection", this.id);
         this.#infected = true;
-        this.probInfection[this.id] = 1; // I know I'm infected
+        for (const member of this.station.crew) {
+            if (member == this)
+                this.probInfection[member.id] = 1;
+            else
+                this.probInfection[member.id] ??= 0;
+        }
         if (_patientZero)
             return; // no need to think about the source of the infection
         if (this.probInfection[this.left.id] != 1 && this.probInfection[this.right.id] != 1) {
@@ -88,7 +94,7 @@ class Member {
             const probability = member.probInfection[this.id];
             if (_positive)
                 member.probInfection[this.id] = 1;
-            else if (probability < 1)
+            else if (probability !== undefined && probability < 1)
                 member.probInfection[this.id] =
                     probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
         }
