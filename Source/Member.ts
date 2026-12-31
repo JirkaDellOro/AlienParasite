@@ -113,43 +113,13 @@ class Member {
     }
 
     public update(_cycle: number): void {
-        const estimateCycle = _cycle - this.station.offsetEstimateCycle;
+        if (!this.#infected || this.lastPassedCycle == 0 || this.lastPassedCycle != _cycle - 1)
+            return;
 
-        if (!Number.isInteger(estimateCycle) || estimateCycle < 0 || estimateCycle >= expectedInfectionsByCycle.length) {
-            const message: string = `Invalid estimated infection cycle: ${estimateCycle} (actual cycle: ${_cycle}, offset: ${this.station.offsetEstimateCycle}).`;
-            alert(message);
-            throw new RangeError(message);
-        }
-
-        const expectation = expectedInfectionsByCycle[estimateCycle];
-        const previousExpectation = expectedInfectionsByCycle[estimateCycle - 1] ?? 0;
-        const probNewInfection: number =
-            (expectation - previousExpectation) /
-            (this.station.crew.length - previousExpectation);
-
-        let member: Member = this;
-
-        do {
-            for (const othermember of this.station.crew) {
-                if (othermember == member) {
-                    member.probInfection[othermember.id] = member.#infected ? 1 : 0;
-                    continue;
-                }
-
-                const previousProbability = member.probInfection[othermember.id] ?? 0;
-                member.probInfection[othermember.id] =
-                    previousProbability + (1 - previousProbability) * probNewInfection;
-            }
-
-            if (member.#infected && member.lastPassedCycle == _cycle - 1 && member != this) {
-                // member passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
-                const nextNeighbor: Member =
-                    (member.passedTo == "left") ? member.left.left : member.right.right;
-                member.probInfection[nextNeighbor.id] = 1;
-            }
-
-            member = member.left;
-        } while (member !== this);
+        // I passed infection in last cycle but it didn't get back to me -> next neighbor is infected too
+        const direction: DIRECTION = this.passedTo == "left" ? DIRECTION.LEFT : DIRECTION.RIGHT;
+        const nextNeighbor: Member = this.get(direction).get(direction);
+        this.probInfection[nextNeighbor.id] = 1;
     }
 
     public setProbs(_self: number, _others: number): void {
