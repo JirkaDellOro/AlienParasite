@@ -67,12 +67,18 @@ class Station {
         memberLast.left = memberFirst;
     }
     test(_proband, _sensitivity) {
-        const result = _proband.test(_sensitivity);
+        const positive = _proband.test(_sensitivity);
         this.testsUsed++;
-        let color = "color:" + (_proband.infected ? (result ? "orange" : "yellow") : "lightgreen");
-        console.log(`%cTested member: ${_proband.id} sensitivity: ${_sensitivity} result: ${result}`, color);
-        _proband.updateTest(result, _sensitivity);
-        return result;
+        let color = "color:" + (_proband.infected ? (positive ? "orange" : "yellow") : "lightgreen");
+        console.log(`%cTested member: ${_proband.id} sensitivity: ${_sensitivity} result: ${positive}`, color);
+        _proband.updateTest(positive, _sensitivity);
+        const probability = this.probInfection[_proband.id];
+        if (positive)
+            this.probInfection[_proband.id] = 1;
+        else if (probability < 1)
+            this.probInfection[_proband.id] =
+                probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
+        return positive;
     }
     execute(_proband) {
         const risks = this.calculateRisks();

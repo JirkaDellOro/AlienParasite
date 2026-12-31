@@ -90,20 +90,20 @@ class Station {
   }
 
   private test(_proband: Member, _sensitivity: number): boolean {
-    const result: boolean = _proband.test(_sensitivity);
+    const positive: boolean = _proband.test(_sensitivity);
     this.testsUsed++;
-    let color: string = "color:" + (_proband.infected ? (result ? "orange" : "yellow") : "lightgreen");
-    console.log(`%cTested member: ${_proband.id} sensitivity: ${_sensitivity} result: ${result}`, color);
-    _proband.updateTest(result, _sensitivity);
+    let color: string = "color:" + (_proband.infected ? (positive ? "orange" : "yellow") : "lightgreen");
+    console.log(`%cTested member: ${_proband.id} sensitivity: ${_sensitivity} result: ${positive}`, color);
+    _proband.updateTest(positive, _sensitivity);
 
     const probability = this.probInfection[_proband.id];
-    if (result)
+    if (positive)
       this.probInfection[_proband.id] = 1;
-    else
+    else if (probability < 1)
       this.probInfection[_proband.id] =
         probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
 
-    return result;
+    return positive;
   }
 
   private execute(_proband: Member): boolean {
