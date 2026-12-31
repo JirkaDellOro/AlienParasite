@@ -126,7 +126,7 @@ class Station {
         return false; // Parasite still active
     }
     adjustExpectations(_difference) {
-        const find = this.expectedInfections - _difference;
+        const find = expectedInfectionsByCycle[this.cycle - this.offsetEstimateCycle] - _difference;
         const closestCycle = expectedInfectionsByCycle.reduce((_iClosest, _expectation, _iCurrent, _expectations) => Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0);
         this.offsetEstimateCycle = this.cycle - closestCycle;
         this.expectedInfections = expectedInfectionsByCycle[this.cycle - this.offsetEstimateCycle];

@@ -165,7 +165,7 @@ class Station {
   }
 
   private adjustExpectations(_difference: number): void {
-    const find = this.expectedInfections - _difference;
+    const find = expectedInfectionsByCycle[this.cycle - this.offsetEstimateCycle] - _difference;
 
     const closestCycle = expectedInfectionsByCycle.reduce(
       (_iClosest, _expectation, _iCurrent, _expectations) =>
