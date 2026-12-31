@@ -9,6 +9,7 @@ class Station {
     crew = [];
     offsetEstimateCycle = 0;
     probInfection = {};
+    expectedInfections = 0;
     constructor(_crewSize, _maxAmmo) {
         this.ammo = _maxAmmo;
         this.createCrew(_crewSize);
@@ -19,6 +20,7 @@ class Station {
         let gameOver = 0;
         while (!gameOver) {
             (_collapsed ? console.groupCollapsed : console.group)("Cycle", this.cycle);
+            this.adjustExpectations();
             if (this.cycle == 1)
                 this.initializeMemory(this.carrier);
             else {
@@ -123,11 +125,11 @@ class Station {
         }
         return false; // Parasite still active
     }
-    adjustInfectionCycleOffset() {
-        const estimateCycle = this.cycle - this.offsetEstimateCycle;
-        const find = expectedInfectionsByCycle[estimateCycle] - 1;
+    adjustExpectations() {
+        const find = this.expectedInfections - 1;
         const closestCycle = expectedInfectionsByCycle.reduce((_iClosest, _expectation, _iCurrent, _expectations) => Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0);
         this.offsetEstimateCycle = this.cycle - closestCycle;
+        this.expectedInfections = expectedInfectionsByCycle[this.offsetEstimateCycle];
     }
     remove(_member) {
         _member.remove();
@@ -137,7 +139,7 @@ class Station {
             delete member.susInfection[_member.id];
         }
         if (_member.infected)
-            this.adjustInfectionCycleOffset();
+            this.adjustExpectations();
         this.chain = this.chain.filter(_element => _element != _member);
     }
     calculateRisks() {
@@ -206,7 +208,7 @@ class Station {
         _patientZero.update(1);
         _patientZero.setProbs(1, 0);
         for (const member of this.crew)
-            this.probInfection[member.id] = expectedInfectionsByCycle[1] / this.crew.length;
+            this.probInfection[member.id] = this.expectedInfections / this.crew.length;
     }
 }
 //# sourceMappingURL=Station.js.map
