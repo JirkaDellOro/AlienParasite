@@ -173,19 +173,19 @@ class Station {
         Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0
     );
 
-    this.offsetEstimateCycle = this.cycle - closestCycle;
     this.expectedInfections = expectedInfectionsByCycle[closestCycle];
+    this.offsetEstimateCycle = this.cycle - closestCycle;
 
     // The initial public distribution is set in initializeMemory.
     if (_difference != 0 || this.cycle == 1)
       return;
 
-    const previousExpectation = expectedInfectionsByCycle[closestCycle - 1] ?? 0;
+    const previousExpectation = expectedInfectionsByCycle[closestCycle - 1];
     const increase = this.expectedInfections - previousExpectation;
     const probNewInfection = increase / (this.crew.length - previousExpectation);
 
     for (const member of this.crew) {
-      const previousProbability = this.probInfection[member.id] ?? 0;
+      const previousProbability = this.probInfection[member.id];
       this.probInfection[member.id] =
         previousProbability + (1 - previousProbability) * probNewInfection;
     }
