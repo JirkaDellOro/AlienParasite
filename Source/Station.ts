@@ -165,7 +165,8 @@ class Station {
   }
 
   private adjustExpectations(_difference: number): void {
-    const find = expectedInfectionsByCycle[this.cycle - this.offsetEstimateCycle] - _difference;
+    const estimateCycle = this.cycle - this.offsetEstimateCycle;
+    const find = expectedInfectionsByCycle[estimateCycle] - _difference;
 
     const closestCycle = expectedInfectionsByCycle.reduce(
       (_iClosest, _expectation, _iCurrent, _expectations) =>
@@ -173,7 +174,21 @@ class Station {
     );
 
     this.offsetEstimateCycle = this.cycle - closestCycle;
-    this.expectedInfections = expectedInfectionsByCycle[this.cycle - this.offsetEstimateCycle];
+    this.expectedInfections = expectedInfectionsByCycle[closestCycle];
+
+    // The initial public distribution is set in initializeMemory.
+    if (_difference != 0 || this.cycle == 1)
+      return;
+
+    const previousExpectation = expectedInfectionsByCycle[closestCycle - 1] ?? 0;
+    const increase = this.expectedInfections - previousExpectation;
+    const probNewInfection = increase / (this.crew.length - previousExpectation);
+
+    for (const member of this.crew) {
+      const previousProbability = this.probInfection[member.id] ?? 0;
+      this.probInfection[member.id] =
+        previousProbability + (1 - previousProbability) * probNewInfection;
+    }
   }
 
 
