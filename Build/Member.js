@@ -12,7 +12,7 @@ class Member {
     id;
     iTest = 0;
     #infected = false;
-    passedTo = "left";
+    passedTo = DIRECTION.SELF;
     lastPassedCycle = 0;
     probInfection = {};
     constructor(_station, _id, _right, _left) {
@@ -67,9 +67,9 @@ class Member {
     passParasite(_cycle) {
         let direction = this.probInfection[this.left.id] - this.probInfection[this.right.id];
         direction = (direction == 0 ? Math.random() - 0.5 : direction); // infect the person less likely to be infected already
-        this.passedTo = direction < 0 ? "left" : "right";
+        this.passedTo = Math.sign(direction);
         this.lastPassedCycle = _cycle; // remember to see if it comes back in the next cycle
-        const target = (this.passedTo == "left" ? this.left : this.right);
+        const target = this.get(this.passedTo);
         this.probInfection[target.id] = 1;
         console.log("Passing parasite", this.id, ">", target.id);
         target.catchParasite(_cycle);
@@ -95,34 +95,12 @@ class Member {
         // }
     }
     update(_cycle) {
-        const estimateCycle = _cycle - this.station.offsetEstimateCycle;
-        if (!Number.isInteger(estimateCycle) || estimateCycle < 0 || estimateCycle >= expectedInfectionsByCycle.length) {
-            const message = `Invalid estimated infection cycle: ${estimateCycle} (actual cycle: ${_cycle}, offset: ${this.station.offsetEstimateCycle}).`;
-            alert(message);
-            throw new RangeError(message);
-        }
-        const expectation = expectedInfectionsByCycle[estimateCycle];
-        const previousExpectation = expectedInfectionsByCycle[estimateCycle - 1] ?? 0;
-        const probNewInfection = (expectation - previousExpectation) /
-            (this.station.crew.length - previousExpectation);
-        let member = this;
-        do {
-            for (const othermember of this.station.crew) {
-                if (othermember == member) {
-                    member.probInfection[othermember.id] = member.#infected ? 1 : 0;
-                    continue;
-                }
-                const previousProbability = member.probInfection[othermember.id] ?? 0;
-                member.probInfection[othermember.id] =
-                    previousProbability + (1 - previousProbability) * probNewInfection;
-            }
-            if (member.#infected && member.lastPassedCycle == _cycle - 1 && member != this) {
-                // member passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
-                const nextNeighbor = (member.passedTo == "left") ? member.left.left : member.right.right;
-                member.probInfection[nextNeighbor.id] = 1;
-            }
-            member = member.left;
-        } while (member !== this);
+        if (!this.#infected || this.lastPassedCycle == 0 || this.lastPassedCycle != _cycle - 1)
+            return;
+        // I passed infection in last cycle but it didn't get back to me -> next neighbor is infected too
+        // const direction: DIRECTION = (this.passedTo == "left" ? DIRECTION.LEFT : DIRECTION.RIGHT);
+        const nextNeighbor = this.get(this.passedTo).get(this.passedTo);
+        this.probInfection[nextNeighbor.id] = 1;
     }
     setProbs(_self, _others) {
         for (const othermember of this.station.crew)

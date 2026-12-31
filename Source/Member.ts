@@ -10,7 +10,7 @@ class Member {
     public id: number;
     public iTest: number = 0;
     #infected: boolean = false;
-    private passedTo: "left" | "right" = "left";
+    private passedTo: DIRECTION = DIRECTION.SELF;
     private lastPassedCycle: number = 0;
 
     public probInfection: PrivateProbabilities = {};
@@ -77,10 +77,10 @@ class Member {
         let direction: number = this.probInfection[this.left.id]! - this.probInfection[this.right.id]!;
 
         direction = (direction == 0 ? Math.random() - 0.5 : direction); // infect the person less likely to be infected already
-        this.passedTo = direction < 0 ? "left" : "right";
+        this.passedTo = Math.sign(direction);
 
         this.lastPassedCycle = _cycle; // remember to see if it comes back in the next cycle
-        const target: Member = (this.passedTo == "left" ? this.left : this.right);
+        const target: Member = this.get(this.passedTo);
 
         this.probInfection[target.id] = 1;
         console.log("Passing parasite", this.id, ">", target.id);
@@ -117,8 +117,8 @@ class Member {
             return;
 
         // I passed infection in last cycle but it didn't get back to me -> next neighbor is infected too
-        const direction: DIRECTION = this.passedTo == "left" ? DIRECTION.LEFT : DIRECTION.RIGHT;
-        const nextNeighbor: Member = this.get(direction).get(direction);
+        // const direction: DIRECTION = (this.passedTo == "left" ? DIRECTION.LEFT : DIRECTION.RIGHT);
+        const nextNeighbor: Member = this.get(this.passedTo).get(this.passedTo);
         this.probInfection[nextNeighbor.id] = 1;
     }
 
