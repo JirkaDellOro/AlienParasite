@@ -41,13 +41,17 @@ class Station {
       if (this.block && (!this.crew.includes(this.block.candidate) || this.crew.length < 4))
         this.block = null;
 
-      const risks: Probabilities = this.calculateRisks();
+      let risks: Probabilities = this.calculateRisks();
       const sensitivity: number = Math.min(1, this.cycle / 6);
 
       // if the infected block was already found, choose its candidate. Otherwise, vote for a new candidate
       const proband: Member = this.block ? this.block.candidate : this.selectTestCandidate(risks);
       const result: boolean = this.test(proband, sensitivity);
       this.log();
+
+      // risks = this.calculateRisks();
+      // const executor: Member = this.selectExecutor(risks);
+      // console.log("Executor", executor);
 
       if (this.block)
         gameOver = +this.executeBlock(proband, result);
@@ -193,12 +197,19 @@ class Station {
       risks[candidate.id] = total / this.crew.length;
     }
 
-    console.table({"Risks": risks});
+    console.table({ "Risks": risks });
     return risks;
   }
 
+  private selectExecutor(_risks: Probabilities): Member {
+    const lowest: Probability = Math.min(...Object.values(_risks));
+    const candidates: Member[] = this.crew.filter(
+      member => _risks[member.id] == lowest
+    );
+    return candidates[Math.floor(Math.random() * candidates.length)]
+  }
 
-  private selectTestCandidate(_riskScores: Probabilities): Member {
+  private selectTestCandidate(_risks: Probabilities): Member {
     const selectionScores: Probabilities = {};
 
     for (const candidate of this.crew) {
@@ -207,10 +218,10 @@ class Station {
       const spatialCoverageFactor: number = 1 + spatialCoverage;
 
       selectionScores[candidate.id] =
-        _riskScores[candidate.id] / (testStatusFactor * spatialCoverageFactor);
+        _risks[candidate.id] / (testStatusFactor * spatialCoverageFactor);
     }
 
-    console.table({"Test": selectionScores});
+    console.table({ "Test": selectionScores });
 
     const highestScore: Probability = Math.max(...Object.values(selectionScores));
     const candidates: Member[] = this.crew.filter(

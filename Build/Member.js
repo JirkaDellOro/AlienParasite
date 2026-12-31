@@ -82,8 +82,10 @@ class Member {
     getVote(_member) {
         const probability = this.probInfection[_member.id] ?? 0;
         // Infected members hide their own infection and all infections they know about.
-        if (this.#infected && probability > 0.5) // later maybe probability > 0.5, to also protect guesses
-            return 0; //lying!
+        // if (this.#infected && probability > 0.5) // later maybe probability > 0.5, to also protect guesses
+        //     return 0; //lying!
+        if (this.#infected)
+            return 1; //.6 - probability * 0.4;
         return probability;
     }
     updateTest(_positive, _sensitivity) {

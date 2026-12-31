@@ -29,12 +29,15 @@ class Station {
             // The chain strategy needs a candidate and two distinct neighbors in its direction.
             if (this.block && (!this.crew.includes(this.block.candidate) || this.crew.length < 4))
                 this.block = null;
-            const risks = this.calculateRisks();
+            let risks = this.calculateRisks();
             const sensitivity = Math.min(1, this.cycle / 6);
             // if the infected block was already found, choose its candidate. Otherwise, vote for a new candidate
             const proband = this.block ? this.block.candidate : this.selectTestCandidate(risks);
             const result = this.test(proband, sensitivity);
             this.log();
+            // risks = this.calculateRisks();
+            // const executor: Member = this.selectExecutor(risks);
+            // console.log("Executor", executor);
             if (this.block)
                 gameOver = +this.executeBlock(proband, result);
             else if (result)
@@ -145,14 +148,19 @@ class Station {
         console.table({ "Risks": risks });
         return risks;
     }
-    selectTestCandidate(_riskScores) {
+    selectExecutor(_risks) {
+        const lowest = Math.min(...Object.values(_risks));
+        const candidates = this.crew.filter(member => _risks[member.id] == lowest);
+        return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+    selectTestCandidate(_risks) {
         const selectionScores = {};
         for (const candidate of this.crew) {
             const spatialCoverage = this.calculateSpatialCoverage(candidate);
             const testStatusFactor = 1 + candidate.iTest;
             const spatialCoverageFactor = 1 + spatialCoverage;
             selectionScores[candidate.id] =
-                _riskScores[candidate.id] / (testStatusFactor * spatialCoverageFactor);
+                _risks[candidate.id] / (testStatusFactor * spatialCoverageFactor);
         }
         console.table({ "Test": selectionScores });
         const highestScore = Math.max(...Object.values(selectionScores));
