@@ -131,8 +131,10 @@ class Station {
     remove(_member) {
         _member.remove();
         this.crew.splice(this.crew.indexOf(_member), 1);
-        for (const member of this.crew)
+        for (const member of this.crew) {
             delete member.probInfection[_member.id];
+            delete member.susInfection[_member.id];
+        }
         if (_member.infected)
             this.adjustInfectionCycleOffset();
         this.chain = this.chain.filter(_element => _element != _member);
@@ -142,17 +144,19 @@ class Station {
         for (const candidate of this.crew) {
             let total = 0;
             for (const voter of this.crew)
-                total += voter.getVote(candidate); // beware: infected lie about high risks
+                total += voter.getVote(candidate);
             risks[candidate.id] = total / this.crew.length;
         }
         console.table({ "Risks": risks });
         return risks;
     }
-    selectExecutor(_risks) {
-        const lowest = Math.min(...Object.values(_risks));
-        const candidates = this.crew.filter(member => _risks[member.id] == lowest);
-        return candidates[Math.floor(Math.random() * candidates.length)];
-    }
+    // private selectExecutor(_risks: Probabilities): Member {
+    //   const lowest: Probability = Math.min(...Object.values(_risks));
+    //   const candidates: Member[] = this.crew.filter(
+    //     member => _risks[member.id] == lowest
+    //   );
+    //   return candidates[Math.floor(Math.random() * candidates.length)]
+    // }
     selectTestCandidate(_risks) {
         const selectionScores = {};
         for (const candidate of this.crew) {

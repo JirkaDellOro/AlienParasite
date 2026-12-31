@@ -96,7 +96,6 @@ class Member {
 
     public getVote(_member: Member): Probability {
         const probability = this.probInfection[_member.id] ?? 0;
-
         return probability;
     }
 
@@ -145,7 +144,7 @@ class Member {
                 // member passed infection in last cycle but it didn't get back to him -> next neighbor is infected too
                 const nextNeighbor: Member =
                     (member.passedTo == "left") ? member.left.left : member.right.right;
-                member.probInfection[nextNeighbor.id] = 1;
+                // member.probInfection[nextNeighbor.id] = 1;
                 member.susInfection[nextNeighbor.id] = 1;
             }
 

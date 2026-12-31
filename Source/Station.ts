@@ -203,13 +203,13 @@ class Station {
     return risks;
   }
 
-  private selectExecutor(_risks: Probabilities): Member {
-    const lowest: Probability = Math.min(...Object.values(_risks));
-    const candidates: Member[] = this.crew.filter(
-      member => _risks[member.id] == lowest
-    );
-    return candidates[Math.floor(Math.random() * candidates.length)]
-  }
+  // private selectExecutor(_risks: Probabilities): Member {
+  //   const lowest: Probability = Math.min(...Object.values(_risks));
+  //   const candidates: Member[] = this.crew.filter(
+  //     member => _risks[member.id] == lowest
+  //   );
+  //   return candidates[Math.floor(Math.random() * candidates.length)]
+  // }
 
   private selectTestCandidate(_risks: Probabilities): Member {
     const selectionScores: Probabilities = {};
