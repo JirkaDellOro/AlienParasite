@@ -33,10 +33,12 @@ class Station {
 
       if (this.cycle == 1)
         this.initializeMemory(this.carrier);
-      else {
+      else
         this.carrier = this.carrier.passParasite(this.cycle);
-        this.carrier.update(this.cycle);
-      }
+
+      for (const member of this.crew)
+        member.update(this.cycle);
+
       this.chain.push(this.carrier);
 
       this.adjustExpectations(0);
@@ -355,7 +357,6 @@ class Station {
 
   private initializeMemory(_patientZero: Member): void {
     _patientZero.catchParasite(1, true);
-    _patientZero.update(1);
     _patientZero.setProbs(1, 0);
 
     for (const member of this.crew)
