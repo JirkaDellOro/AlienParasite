@@ -95,6 +95,14 @@ class Station {
     let color: string = "color:" + (_proband.infected ? (result ? "orange" : "yellow") : "lightgreen");
     console.log(`%cTested member: ${_proband.id} sensitivity: ${_sensitivity} result: ${result}`, color);
     _proband.updateTest(result, _sensitivity);
+
+    const probability = this.probInfection[_proband.id];
+    if (result)
+      this.probInfection[_proband.id] = 1;
+    else
+      this.probInfection[_proband.id] =
+        probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
+
     return result;
   }
 
