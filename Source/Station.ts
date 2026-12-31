@@ -14,7 +14,7 @@ class Station {
   public crew: Member[] = [];
   public offsetEstimateCycle: number = 0;
   public probInfection: Probabilities = {};
-  public expectedInfections: number = 0;
+  public expectedInfections: number = 1;
 
 
   public constructor(_crewSize: number, _maxAmmo: number) {
@@ -30,8 +30,8 @@ class Station {
     let gameOver: number = 0;
     while (!gameOver) {
       (_collapsed ? console.groupCollapsed : console.group)("Cycle", this.cycle);
-      
-      this.adjustExpectations();
+
+      this.adjustExpectations(0);
 
       if (this.cycle == 1)
         this.initializeMemory(this.carrier);
@@ -164,8 +164,8 @@ class Station {
     return false; // Parasite still active
   }
 
-  private adjustExpectations(): void {
-    const find = this.expectedInfections - 1;
+  private adjustExpectations(_difference: number): void {
+    const find = this.expectedInfections - _difference;
 
     const closestCycle = expectedInfectionsByCycle.reduce(
       (_iClosest, _expectation, _iCurrent, _expectations) =>
@@ -173,7 +173,7 @@ class Station {
     );
 
     this.offsetEstimateCycle = this.cycle - closestCycle;
-    this.expectedInfections = expectedInfectionsByCycle[this.offsetEstimateCycle];
+    this.expectedInfections = expectedInfectionsByCycle[this.cycle - this.offsetEstimateCycle];
   }
 
 
@@ -187,7 +187,7 @@ class Station {
     }
 
     if (_member.infected)
-      this.adjustExpectations();
+      this.adjustExpectations(1);
 
     this.chain = this.chain.filter(_element => _element != _member);
   }
