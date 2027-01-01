@@ -1,0 +1,47 @@
+Station.ts:26 Station simulation starts with members = 10 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 8, Crew size: 4, Tests used: 8, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 1 losses 0
+Station.ts:26 Station simulation starts with members = 10 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 6, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 2 losses 0
+Station.ts:26 Station simulation starts with members = 10 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+Station.ts:32 Cycle 1
+Station.ts:32 Cycle 2
+Station.ts:32 Cycle 3
+Station.ts:32 Cycle 4
+Station.ts:32 Cycle 5
+Member.ts:86 Passing parasite 0 > 5
+Member.ts:56 New infection 5
+Station.ts:357 Infection probabilities
+Station.ts:358 (index)056789(index)0567890110000.550.510.500060708090-10.166666666666666690.166666666666666690.166666666666666690.166666666666666690.166666666666666690.16666666666666669Object
+Station.ts:300 (index)056789(index)056789Risks0.111111111111111120.111111111111111120.111111111111111120.111111111111111120.111111111111111120.11111111111111112Object
+Station.ts:101 Tested member: 5 sensitivity: 0.8333333333333334 result: false
+Station.ts:357 Infection probabilities
+Station.ts:358 (index)056789(index)0567890110000.550.510.500060708090-10.188481675392670160.057591623036649190.188481675392670160.188481675392670160.188481675392670160.18848167539267016Object
+Station.ts:136 Eliminating: 0 + 9
+Station.ts:237 Public infection expectation conflict {cycle: 5, burnedInfections: null, expectedInfections: 0, certainInfections: 1, expectedUncertainInfections: -1, …}burnedInfections: nullcertainInfections: 1crewProbabilities: {5: 1, 6: 0, 7: 0, 8: 0}cycle: 5expectedInfections: 0expectedUncertainInfections: -1uncertainMemberIds: []uncertainProbability: 0[[Prototype]]: Object
+adjustProbabilities @ Station.ts:237
+burn @ Station.ts:170
+executeBlock @ Station.ts:131
+simulate @ Station.ts:67
+(anonymous) @ AlienParasite.ts:28
+Station.ts:249 Uncaught Error: Public infection expectation conflicts with certain infection estimates.
+    at Station.adjustProbabilities (Station.ts:249:13)
+    at Station.burn (Station.ts:170:12)
+    at Station.executeBlock (Station.ts:131:17)
+    at Station.simulate (Station.ts:67:26)
+    at AlienParasite.ts:28:51
+adjustProbabilities @ Station.ts:249
+burn @ Station.ts:170
+executeBlock @ Station.ts:131
+simulate @ Station.ts:67
+(anonymous) @ AlienParasite.ts:28
