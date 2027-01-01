@@ -145,6 +145,21 @@ class Station {
     const iInfected = Number(_target.infected) + Number(victim.infected);
     if (iInfected > 0)
       this.adjustExpectations(iInfected);
+
+    console.log("Burn diagnostics before probability adjustment", {
+      cycle: this.cycle,
+      target: { id: _target.id, infected: _target.infected },
+      victim: { id: victim.id, infected: victim.infected },
+      neighborTarget: { id: neighborTarget.id, infected: neighborTarget.infected },
+      neighborVictim: { id: neighborVictim.id, infected: neighborVictim.infected },
+      burnedInfections: iInfected,
+      expectedInfections: this.expectedInfections,
+      chainMemberIds: this.chain.map(member => member.id),
+      crewProbabilities: Object.fromEntries(
+        this.crew.map(member => [member.id, this.probInfection[member.id]])
+      )
+    });
+
     this.adjustProbabilities(iInfected);
 
     this.ammo--;
