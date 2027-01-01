@@ -73,7 +73,7 @@ class Member {
         }
     }
 
-    public passParasite(_cycle: number): Member { 
+    public passParasite(_cycle: number): Member {
         let direction: number = this.probInfection[this.left.id]! - this.probInfection[this.right.id]!;
 
         direction = (direction == 0 ? Math.random() - 0.5 : direction); // infect the person less likely to be infected already
@@ -95,7 +95,10 @@ class Member {
     }
 
     public getVote(_member: Member): Probability {
-        const probability = this.probInfection[_member.id] ?? 0;
+        if (this.#infected)
+            return 0;
+
+        const probability = this.station.probInfection[_member.id]
         return probability;
     }
 

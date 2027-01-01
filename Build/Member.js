@@ -80,7 +80,9 @@ class Member {
         return this.#infected && Math.random() < _sensitivity;
     }
     getVote(_member) {
-        const probability = this.probInfection[_member.id] ?? 0;
+        if (this.#infected)
+            return 0;
+        const probability = this.station.probInfection[_member.id];
         return probability;
     }
     updateTest(_positive, _sensitivity) {
