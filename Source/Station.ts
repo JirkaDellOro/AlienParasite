@@ -145,7 +145,7 @@ class Station {
     const iInfected = Number(_target.infected) + Number(victim.infected);
     if (iInfected > 0)
       this.adjustExpectations(iInfected);
-    this.adjustProbabilities();
+    this.adjustProbabilities(iInfected);
 
     this.ammo--;
 
@@ -214,7 +214,7 @@ class Station {
   }
 
 
-  private adjustProbabilities(): void {
+  private adjustProbabilities(_burnedInfections: number | null = null): void {
     let certainInfections: number = 0;
     let uncertainProbability: number = 0;
     const uncertainMembers: Member[] = [];
@@ -233,8 +233,21 @@ class Station {
     const expectedUncertainInfections = this.expectedInfections - certainInfections;
 
     // The remaining expectation must fit the uncertain members.
-    if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length)
+    if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length) {
+      console.error("Public infection expectation conflict", {
+        cycle: this.cycle,
+        burnedInfections: _burnedInfections,
+        expectedInfections: this.expectedInfections,
+        certainInfections,
+        expectedUncertainInfections,
+        uncertainMemberIds: uncertainMembers.map(member => member.id),
+        uncertainProbability,
+        crewProbabilities: Object.fromEntries(
+          this.crew.map(member => [member.id, this.probInfection[member.id]])
+        )
+      });
       throw new Error("Public infection expectation conflicts with certain infection estimates.");
+    }
 
     if (uncertainMembers.length == 0) {
       if (expectedUncertainInfections != 0)
