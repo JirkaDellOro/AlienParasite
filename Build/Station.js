@@ -120,6 +120,12 @@ class Station {
             chainMemberIds: this.chain.map(member => member.id),
             crewProbabilities: Object.fromEntries(this.crew.map(member => [member.id, this.probInfection[member.id]]))
         });
+        // Make the remaining infection source common knowledge before adjusting probabilities.
+        if (iInfected == 1 && this.chain.length > 0) {
+            const knownInfected = _target.infected ? neighborTarget : neighborVictim;
+            knownInfected.updateTest(true, 1);
+            this.probInfection[knownInfected.id] = 1;
+        }
         this.adjustProbabilities(iInfected);
         this.ammo--;
         if (this.chain.length == 0)
@@ -133,11 +139,6 @@ class Station {
                 this.block.direction = -_direction; // block extends to the other side of the proband
                 this.block.candidate = victim.get(_direction);
             }
-            // Make infection of the source common knowledge as if tested positive.
-            const knownInfected = _target.infected ? neighborTarget : neighborVictim;
-            knownInfected.updateTest(true, 1);
-            this.probInfection[knownInfected.id] = 1;
-            this.adjustProbabilities();
             console.log(`%cBlock edge found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
         }
         if (!this.block && iInfected == 2) {
