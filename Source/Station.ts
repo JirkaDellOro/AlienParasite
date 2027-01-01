@@ -141,7 +141,9 @@ class Station {
     
     this.remove(victim);
     this.remove(_target);
-    
+
+    console.log(`Infection chain after burn removal: cycle=${this.cycle}, length=${this.chain.length}, members=[${this.chain.map(member => member.id).join(", ")}]`);
+
     const iInfected = Number(_target.infected) + Number(victim.infected);
     if (iInfected > 0)
       this.adjustExpectations(iInfected);
@@ -214,6 +216,8 @@ class Station {
     // A remaining infection chain requires at least one expected infection.
     if (this.chain.length > 0)
       closestCycle = Math.max(1, closestCycle);
+
+    console.log(`Expectation adjustment: cycle=${this.cycle}, offset=${this.offsetEstimateCycle}, estimateCycle=${estimateCycle}, difference=${_difference}, find=${find}, closestCycle=${closestCycle}, expectation=${expectedInfectionsByCycle[closestCycle]}, chainLength=${this.chain.length}, chain=[${this.chain.map(member => member.id).join(", ")}]`);
 
     this.expectedInfections = expectedInfectionsByCycle[closestCycle];
     this.offsetEstimateCycle = this.cycle - closestCycle;
