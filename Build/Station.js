@@ -156,7 +156,7 @@ class Station {
     adjustExpectations(_difference) {
         const estimateCycle = this.cycle - this.offsetEstimateCycle;
         const find = expectedInfectionsByCycle[estimateCycle] - _difference;
-        let closestCycle = expectedInfectionsByCycle.reduce((_iClosest, _expectation, _iCurrent, _expectations) => Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0);
+        let closestCycle = expectedInfectionsByCycle.reduce((_iClosest, _expectation, _iCurrent, _expectations) => Math.abs(_expectation - find) <= Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0);
         // A remaining infection chain requires at least one expected infection.
         if (this.chain.length > 0)
             closestCycle = Math.max(1, closestCycle);

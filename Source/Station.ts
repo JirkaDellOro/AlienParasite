@@ -210,7 +210,7 @@ class Station {
 
     let closestCycle = expectedInfectionsByCycle.reduce(
       (_iClosest, _expectation, _iCurrent, _expectations) =>
-        Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0
+        Math.abs(_expectation - find) <= Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0
     );
 
     // A remaining infection chain requires at least one expected infection.
