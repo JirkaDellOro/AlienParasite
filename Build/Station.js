@@ -109,7 +109,7 @@ class Station {
         const iInfected = Number(_target.infected) + Number(victim.infected);
         if (iInfected > 0)
             this.adjustExpectations(iInfected);
-        this.adjustProbabilities();
+        this.adjustProbabilities(iInfected);
         this.ammo--;
         if (this.chain.length == 0)
             return true; // Parasite eliminated
@@ -158,7 +158,7 @@ class Station {
                 previousProbability + (1 - previousProbability) * probNewInfection;
         }
     }
-    adjustProbabilities() {
+    adjustProbabilities(_burnedInfections = null) {
         let certainInfections = 0;
         let uncertainProbability = 0;
         const uncertainMembers = [];
@@ -173,8 +173,19 @@ class Station {
         }
         const expectedUncertainInfections = this.expectedInfections - certainInfections;
         // The remaining expectation must fit the uncertain members.
-        if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length)
+        if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length) {
+            console.error("Public infection expectation conflict", {
+                cycle: this.cycle,
+                burnedInfections: _burnedInfections,
+                expectedInfections: this.expectedInfections,
+                certainInfections,
+                expectedUncertainInfections,
+                uncertainMemberIds: uncertainMembers.map(member => member.id),
+                uncertainProbability,
+                crewProbabilities: Object.fromEntries(this.crew.map(member => [member.id, this.probInfection[member.id]]))
+            });
             throw new Error("Public infection expectation conflicts with certain infection estimates.");
+        }
         if (uncertainMembers.length == 0) {
             if (expectedUncertainInfections != 0)
                 throw new Error("Public infection expectation cannot be distributed.");
