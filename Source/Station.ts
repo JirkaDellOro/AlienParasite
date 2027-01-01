@@ -142,25 +142,9 @@ class Station {
     this.remove(victim);
     this.remove(_target);
 
-    console.log(`Infection chain after burn removal: cycle=${this.cycle}, length=${this.chain.length}, members=[${this.chain.map(member => member.id).join(", ")}]`);
-
     const iInfected = Number(_target.infected) + Number(victim.infected);
     if (iInfected > 0)
       this.adjustExpectations(iInfected);
-
-    console.log("Burn diagnostics before probability adjustment", {
-      cycle: this.cycle,
-      target: { id: _target.id, infected: _target.infected },
-      victim: { id: victim.id, infected: victim.infected },
-      neighborTarget: { id: neighborTarget.id, infected: neighborTarget.infected },
-      neighborVictim: { id: neighborVictim.id, infected: neighborVictim.infected },
-      burnedInfections: iInfected,
-      expectedInfections: this.expectedInfections,
-      chainMemberIds: this.chain.map(member => member.id),
-      crewProbabilities: Object.fromEntries(
-        this.crew.map(member => [member.id, this.probInfection[member.id]])
-      )
-    });
 
     // Make the remaining infection source common knowledge before adjusting probabilities.
     if (iInfected == 1 && this.chain.length > 0) {
@@ -169,7 +153,7 @@ class Station {
       this.probInfection[knownInfected.id] = 1;
     }
 
-    this.adjustProbabilities(iInfected);
+    this.adjustProbabilities();
 
     this.ammo--;
 
@@ -217,8 +201,6 @@ class Station {
     if (this.chain.length > 0)
       closestCycle = Math.max(1, closestCycle);
 
-    console.log(`Expectation adjustment: cycle=${this.cycle}, offset=${this.offsetEstimateCycle}, estimateCycle=${estimateCycle}, difference=${_difference}, find=${find}, closestCycle=${closestCycle}, expectation=${expectedInfectionsByCycle[closestCycle]}, chainLength=${this.chain.length}, chain=[${this.chain.map(member => member.id).join(", ")}]`);
-
     this.expectedInfections = expectedInfectionsByCycle[closestCycle];
     this.offsetEstimateCycle = this.cycle - closestCycle;
 
@@ -238,7 +220,7 @@ class Station {
   }
 
 
-  private adjustProbabilities(_burnedInfections: number | null = null): void {
+  private adjustProbabilities(): void {
     let certainInfections: number = 0;
     let uncertainProbability: number = 0;
     const uncertainMembers: Member[] = [];
@@ -260,7 +242,6 @@ class Station {
     if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length) {
       console.error("Public infection expectation conflict", {
         cycle: this.cycle,
-        burnedInfections: _burnedInfections,
         expectedInfections: this.expectedInfections,
         certainInfections,
         expectedUncertainInfections,
