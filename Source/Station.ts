@@ -138,8 +138,14 @@ class Station {
     const neighborTarget: Member = _target.get(-_direction);
     const neighborVictim: Member = victim.get(_direction);
 
+    const removedInfections = Number(_target.infected) + Number(victim.infected);
+
     this.remove(victim);
     this.remove(_target);
+
+    if (removedInfections > 0)
+      this.adjustExpectations(removedInfections);
+    this.adjustProbabilities();
 
     this.ammo--;
 
@@ -262,10 +268,6 @@ class Station {
 
     for (const member of this.crew) 
       delete member.probInfection[_member.id];
-
-    if (_member.infected)
-      this.adjustExpectations(1);
-    this.adjustProbabilities();
 
     this.chain = this.chain.filter(_element => _element != _member);
   }
