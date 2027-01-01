@@ -106,12 +106,16 @@ class Station {
         const neighborVictim = victim.get(_direction);
         this.remove(victim);
         this.remove(_target);
+        const iInfected = Number(_target.infected) + Number(victim.infected);
+        if (iInfected > 0)
+            this.adjustExpectations(iInfected);
+        this.adjustProbabilities();
         this.ammo--;
         if (this.chain.length == 0)
             return true; // Parasite eliminated
         this.carrier = this.chain[this.chain.length - 1];
-        // One is infected, the other is not -> we found the edge of the infection block
-        if (_target.infected != victim.infected) {
+        // only one was infected -> we found the edge of the infection block
+        if (iInfected == 1) {
             // test proband in next round, if it was the victim being infected
             this.block = { candidate: _target.get(-_direction), direction: _direction };
             if (_target.infected) { // more likely!
@@ -125,7 +129,7 @@ class Station {
             this.adjustProbabilities();
             console.log(`%cBlock edge found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
         }
-        if (!this.block && _target.infected && victim.infected) {
+        if (!this.block && iInfected == 2) {
             // if both are infected and there is no block found yet, we also found it, but don't know the direction
             let risks = this.calculateRisks();
             if (risks[neighborTarget.id] < risks[neighborVictim.id])
@@ -197,9 +201,6 @@ class Station {
         delete this.probInfection[_member.id];
         for (const member of this.crew)
             delete member.probInfection[_member.id];
-        if (_member.infected)
-            this.adjustExpectations(1);
-        this.adjustProbabilities();
         this.chain = this.chain.filter(_element => _element != _member);
     }
     calculateRisks() {

@@ -138,13 +138,13 @@ class Station {
     const neighborTarget: Member = _target.get(-_direction);
     const neighborVictim: Member = victim.get(_direction);
 
-    const removedInfections = Number(_target.infected) + Number(victim.infected);
-
+    
     this.remove(victim);
     this.remove(_target);
-
-    if (removedInfections > 0)
-      this.adjustExpectations(removedInfections);
+    
+    const iInfected = Number(_target.infected) + Number(victim.infected);
+    if (iInfected > 0)
+      this.adjustExpectations(iInfected);
     this.adjustProbabilities();
 
     this.ammo--;
@@ -154,8 +154,8 @@ class Station {
 
     this.carrier = this.chain[this.chain.length - 1];
 
-    // One is infected, the other is not -> we found the edge of the infection block
-    if (_target.infected != victim.infected) {
+    // only one was infected -> we found the edge of the infection block
+    if (iInfected == 1) {
       // test proband in next round, if it was the victim being infected
       this.block = { candidate: _target.get(-_direction), direction: _direction };
 
@@ -172,7 +172,7 @@ class Station {
       console.log(`%cBlock edge found! Candidate: ${this.block.candidate.id} Direction ${this.block.direction}`, "color:cyan");
     }
 
-    if (!this.block && _target.infected && victim.infected) {
+    if (!this.block && iInfected == 2) {
       // if both are infected and there is no block found yet, we also found it, but don't know the direction
       let risks: Probabilities = this.calculateRisks();
       if (risks[neighborTarget.id] < risks[neighborVictim.id])
