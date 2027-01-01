@@ -195,7 +195,8 @@ class Station {
         Math.abs(_expectation - find) < Math.abs(_expectations[_iClosest] - find) ? _iCurrent : _iClosest, 0
     );
 
-    this.expectedInfections = expectedInfectionsByCycle[closestCycle];
+    const minimumExpectation = this.chain.length > 0 ? 1 : 0;
+    this.expectedInfections = Math.max(minimumExpectation, expectedInfectionsByCycle[closestCycle]);
     this.offsetEstimateCycle = this.cycle - closestCycle;
 
     // The initial public distribution is set in initializeMemory.
