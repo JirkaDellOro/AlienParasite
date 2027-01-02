@@ -219,7 +219,6 @@ class Station {
                     (1 - probability + factor * probability);
         }
     }
-
     remove(_member) {
         _member.remove();
         this.crew.splice(this.crew.indexOf(_member), 1);

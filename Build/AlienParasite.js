@@ -8,7 +8,7 @@ let crewSize;
 do
     crewSize = Math.floor(Number(prompt("Enter the size of the crew between 6 and 20", "10")));
 while (isNaN(crewSize) || crewSize < 6 || crewSize > 20);
-let ammo = 3;
+let ammo = 2;
 let wins = 0;
 let losses = 0;
 // let nSimulations: number = 1;
