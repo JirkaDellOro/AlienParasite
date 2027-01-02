@@ -175,7 +175,7 @@ class Station {
                 uncertainProbability += probability;
             }
         }
-        const expectedUncertainInfections = Math.min(this.expectedInfections - certainInfections, uncertainMembers.length);
+        const expectedUncertainInfections = this.expectedInfections - certainInfections;
         // The remaining expectation must fit the uncertain members.
         if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length) {
             console.error("Public infection expectation conflict", {
@@ -194,19 +194,15 @@ class Station {
                 throw new Error("Public infection expectation cannot be distributed.");
             return;
         }
-        if (expectedUncertainInfections > uncertainProbability) {
-            const increase = (expectedUncertainInfections - uncertainProbability) /
-                (uncertainMembers.length - uncertainProbability);
-            for (const member of uncertainMembers) {
-                const probability = this.probInfection[member.id];
-                this.probInfection[member.id] =
-                    probability + (1 - probability) * increase;
-            }
-        }
-        else if (expectedUncertainInfections < uncertainProbability) {
-            const factor = Math.max(0.01, expectedUncertainInfections / uncertainProbability);
-            for (const member of uncertainMembers)
-                this.probInfection[member.id] *= factor;
+        // Statistical expectations must not create individual certainties.
+        if (expectedUncertainInfections <= 0 || expectedUncertainInfections >= uncertainMembers.length)
+            return;
+        const factor = expectedUncertainInfections / uncertainProbability;
+        for (const member of uncertainMembers) {
+            const probability = this.probInfection[member.id];
+            this.probInfection[member.id] =
+                factor * probability /
+                    (1 - probability + factor * probability);
         }
     }
     remove(_member) {
