@@ -97,12 +97,13 @@ class Member {
         // }
     }
     update(_cycle) {
-        if (!this.#infected || this.lastPassedCycle == 0 || this.lastPassedCycle != _cycle - 1)
-            return;
-        // I passed infection in last cycle but it didn't get back to me -> next neighbor is infected too
-        // const direction: DIRECTION = (this.passedTo == "left" ? DIRECTION.LEFT : DIRECTION.RIGHT);
-        const nextNeighbor = this.get(this.passedTo).get(this.passedTo);
-        this.probInfection[nextNeighbor.id] = 1;
+        for (const member of this.station.crew) {
+            if (member.#infected && member.lastPassedCycle == _cycle - 1 && member != this) {
+                // Member passed infection in the last cycle, but it did not return to this member.
+                const nextNeighbor = member.get(member.passedTo).get(member.passedTo);
+                member.probInfection[nextNeighbor.id] = 1;
+            }
+        }
     }
     setProbs(_self, _others) {
         for (const othermember of this.station.crew)
