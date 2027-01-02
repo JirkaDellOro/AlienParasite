@@ -197,7 +197,7 @@ class Station {
         //   warn(this, "Public infection estimate exceeds the available members. Limiting estimate.");
         // }
         let addition = suspectedInfections / suspects.length;
-        let fNormalization = suspectedInfections / (suspicionTotal + suspectedInfections);
+        let fNormalization = 1 / (suspicionTotal + suspectedInfections);
         for (const member of suspects)
             this.suspicion[member.id] = (this.suspicion[member.id] + addition) * fNormalization;
         // // A zero expectation does not prove that any individual member is healthy.

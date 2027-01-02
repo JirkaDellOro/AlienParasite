@@ -13,13 +13,13 @@ do
   crewSize = Math.floor(Number(prompt("Enter the size of the crew between 6 and 20", "10")));
 while (isNaN(crewSize) || crewSize < 6 || crewSize > 20);
 
-let ammo: number = 2;
+let ammo: number = 3;
 let wins: number = 0;
 let losses: number = 0;
-// let nSimulations: number = 1;
-// let collapsed: boolean = false;
-let nSimulations: number = 1000;
-let collapsed: boolean = true;
+let nSimulations: number = 1;
+let collapsed: boolean = false;
+// let nSimulations: number = 1000;
+// let collapsed: boolean = true;
 
 for (let i = 0; i < nSimulations; i++) {
   const station: Station = new Station(crewSize, ammo);

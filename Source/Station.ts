@@ -265,7 +265,7 @@ class Station {
     // }
     
     let addition: number = suspectedInfections / suspects.length;
-    let fNormalization:number = suspectedInfections/(suspicionTotal +suspectedInfections);
+    let fNormalization:number = 1/(suspicionTotal +suspectedInfections);
     for (const member of suspects)
       this.suspicion[member.id] = (this.suspicion[member.id] + addition) * fNormalization;   
     
