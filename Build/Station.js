@@ -176,9 +176,8 @@ class Station {
             }
         }
         const expectedUncertainInfections = this.expectedInfections - certainInfections;
-        // The remaining expectation must fit the uncertain members.
-        if (expectedUncertainInfections < 0 ||
-            expectedUncertainInfections > uncertainMembers.length) {
+        // Certain infections cannot exceed the public expectation.
+        if (expectedUncertainInfections < 0) {
             console.error("Public infection expectation conflict", {
                 cycle: this.cycle,
                 expectedInfections: this.expectedInfections,
@@ -196,10 +195,42 @@ class Station {
             return;
         }
         // Statistical expectations must not create individual certainties.
-        if (expectedUncertainInfections <= 0 ||
-            expectedUncertainInfections >= uncertainMembers.length)
+        const maxExpectedInfections = uncertainMembers.length - 0.01;
+        const adjustedExpectedInfections = Math.min(expectedUncertainInfections, maxExpectedInfections);
+        if (adjustedExpectedInfections < expectedUncertainInfections) {
+            console.warn("Public infection expectation exceeds the possible distribution. Limiting estimate.", {
+                cycle: this.cycle,
+                expectedUncertainInfections,
+                adjustedExpectedInfections,
+                uncertainMemberIds: uncertainMembers.map(member => member.id)
+            });
+        }
+        if (adjustedExpectedInfections <= 0)
             return;
-        const factor = expectedUncertainInfections / uncertainProbability;
+        // Find the odds factor that produces the desired probability sum.
+        const calculateProbabilitySum = (factor) => {
+            let sum = 0;
+            for (const member of uncertainMembers) {
+                const probability = this.probInfection[member.id];
+                sum += factor * probability /
+                    (1 - probability + factor * probability);
+            }
+            return sum;
+        };
+        let lowerFactor = 0;
+        let upperFactor = 1;
+        // Find a sufficient upper bound.
+        while (calculateProbabilitySum(upperFactor) < adjustedExpectedInfections)
+            upperFactor *= 2;
+        // Binary search for the required factor.
+        for (let iteration = 0; iteration < 50; iteration++) {
+            const factor = (lowerFactor + upperFactor) / 2;
+            if (calculateProbabilitySum(factor) < adjustedExpectedInfections)
+                lowerFactor = factor;
+            else
+                upperFactor = factor;
+        }
+        const factor = (lowerFactor + upperFactor) / 2;
         for (const member of uncertainMembers) {
             const probability = this.probInfection[member.id];
             this.probInfection[member.id] =
