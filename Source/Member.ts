@@ -11,16 +11,16 @@ class Member {
     public iTest: number = 0;
     #infected: boolean = false;
     private passedTo: DIRECTION = DIRECTION.SELF;
-    private lastPassedCycle: number = 0;
+    private lastPassedCycle: number = -1;
 
-    public probInfection: PrivateProbabilities = {};
+    public suspicion: PrivateProbabilities = {};
 
     public constructor(_station: Station, _id: number, _right: Member | null, _left: Member | null) {
         this.station = _station;
         this.id = _id;
         this.right = _right!;
         this.left = _left!;
-        this.probInfection[this.id] = 0;
+        this.suspicion[this.id] = 0;
     }
 
     public get(_direction: DIRECTION): Member {
@@ -58,23 +58,23 @@ class Member {
 
         for (const member of this.station.crew) {
             if (member == this)
-                this.probInfection[member.id] = 1;
+                this.suspicion[member.id] = 1;
             else
-                this.probInfection[member.id] ??= 0;
+                this.suspicion[member.id] ??= 0;
         }
 
         if (_patientZero)
             return; // no need to think about the source of the infection
 
-        if (this.probInfection[this.left.id] != 1 && this.probInfection[this.right.id] != 1) {
+        if (this.suspicion[this.left.id] != 1 && this.suspicion[this.right.id] != 1) {
             // I don't know where it came from, so probably from right or left with p=0.5
-            this.probInfection[this.left.id] = 0.5;
-            this.probInfection[this.right.id] = 0.5;
+            this.suspicion[this.left.id] = 0.5;
+            this.suspicion[this.right.id] = 0.5;
         }
     }
 
     public passParasite(_cycle: number): Member {
-        let direction: number = this.probInfection[this.left.id]! - this.probInfection[this.right.id]!;
+        let direction: number = this.suspicion[this.left.id]! - this.suspicion[this.right.id]!;
 
         direction = (direction == 0 ? Math.random() - 0.5 : direction); // infect the person less likely to be infected already
         this.passedTo = -Math.sign(direction);
@@ -82,7 +82,7 @@ class Member {
         this.lastPassedCycle = _cycle; // remember to see if it comes back in the next cycle
         const target: Member = this.get(this.passedTo);
 
-        this.probInfection[target.id] = 1;
+        this.suspicion[target.id] = 1;
         console.log("Passing parasite", this.id, ">", target.id);
         target.catchParasite(_cycle);
 
@@ -98,7 +98,7 @@ class Member {
         if (this.#infected)
             return 0;
 
-        const probability = this.station.probInfection[_member.id]
+        const probability = this.station.suspicion[_member.id]
         return probability;
     }
 
@@ -116,16 +116,16 @@ class Member {
     }
 
     public update(_cycle: number): void {
-        if (!this.#infected || this.lastPassedCycle == 0 || this.lastPassedCycle != _cycle - 1 || this.station.carrier == this)
+        if (!this.#infected || this.lastPassedCycle != _cycle - 1)
             return;
 
         // I passed infection in the last cycle and it did not return to me -> next neighbor is infected too
         const nextNeighbor: Member = this.get(this.passedTo).get(this.passedTo);
-        this.probInfection[nextNeighbor.id] = 1;
+        this.suspicion[nextNeighbor.id] = 1;
     }
 
-    public setProbs(_self: number, _others: number): void {
+    public setSuspicions(_self: number, _others: number): void {
         for (const othermember of this.station.crew)
-            this.probInfection[othermember.id] = (this == othermember) ? _self : _others;
+            this.suspicion[othermember.id] = (this == othermember) ? _self : _others;
     }
 }

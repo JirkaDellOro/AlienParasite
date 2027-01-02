@@ -13,7 +13,7 @@ class Station {
 
   public crew: Member[] = [];
   public offsetEstimateCycle: number = 0;
-  public probInfection: Probabilities = {};
+  public suspicion: Probabilities = {};
   public expectedInfections: number = 1;
 
 
@@ -42,21 +42,21 @@ class Station {
       this.chain.push(this.carrier);
 
       this.adjustExpectations(0);
-      this.adjustProbabilities();
+      this.adjustSuspicion();
       this.log();
       
       // The chain strategy needs a candidate and two distinct neighbors in its direction.
       if (this.block && (!this.crew.includes(this.block.candidate) || this.crew.length < 4))
         this.block = null;
       
-      let risks: Probabilities = this.calculateRisks();
+      let votes: Probabilities = this.getVotes();
       const sensitivity: number = Math.min(1, this.cycle / 6);
       
       // if the infected block was already found, choose its candidate. Otherwise, vote for a new candidate
-      const proband: Member = this.block ? this.block.candidate : this.selectTestCandidate(risks);
+      const proband: Member = this.block ? this.block.candidate : this.selectTestCandidate(votes);
       const result: boolean = this.test(proband, sensitivity);
       
-      this.adjustProbabilities();
+      this.adjustSuspicion();
       this.log();
 
       // risks = this.calculateRisks();
@@ -101,19 +101,19 @@ class Station {
     console.log(`%cTested member: ${_proband.id} sensitivity: ${_sensitivity} result: ${positive}`, color);
     _proband.updateTest(positive, _sensitivity);
 
-    const probability = this.probInfection[_proband.id];
+    const suspicion = this.suspicion[_proband.id];
     if (positive)
-      this.probInfection[_proband.id] = 1;
-    else if (probability < 1)
-      this.probInfection[_proband.id] =
-        probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
+      this.suspicion[_proband.id] = 1;
+    else if (suspicion < 1)
+      this.suspicion[_proband.id] =
+        suspicion * (1 - _sensitivity) / (1 - suspicion * _sensitivity);
 
     return positive;
   }
 
   private execute(_proband: Member): boolean {
-    const risks: Probabilities = this.calculateRisks();
-    let direction: DIRECTION = (risks[_proband.right.id] > risks[_proband.left.id]) ?
+    const votes: Probabilities = this.getVotes();
+    let direction: DIRECTION = (votes[_proband.right.id] > votes[_proband.left.id]) ?
       DIRECTION.RIGHT : DIRECTION.LEFT;;
     return this.burn(_proband, direction);
   }
@@ -146,14 +146,14 @@ class Station {
     if (iInfected > 0)
       this.adjustExpectations(iInfected);
 
-    // Make the remaining infection source common knowledge before adjusting probabilities.
+    // Make the remaining infection source common knowledge before adjusting suspicions.
     if (iInfected == 1 && this.chain.length > 0) {
       const knownInfected: Member = _target.infected ? neighborTarget : neighborVictim;
       knownInfected.updateTest(true, 1);
-      this.probInfection[knownInfected.id] = 1;
+      this.suspicion[knownInfected.id] = 1;
     }
 
-    this.adjustProbabilities();
+    this.adjustSuspicion();
 
     this.ammo--;
 
@@ -176,8 +176,8 @@ class Station {
 
     if (!this.block && iInfected == 2) {
       // if both are infected and there is no block found yet, we also found it, but don't know the direction
-      let risks: Probabilities = this.calculateRisks();
-      if (risks[neighborTarget.id] < risks[neighborVictim.id])
+      let votes: Probabilities = this.getVotes();
+      if (votes[neighborTarget.id] < votes[neighborVictim.id])
         this.block = { candidate: neighborTarget, direction: _direction };
       else
         this.block = { candidate: neighborVictim, direction: -_direction };
@@ -213,35 +213,35 @@ class Station {
     const probNewInfection = increase / (this.crew.length - previousExpectation);
 
     for (const member of this.crew) {
-      const previousProbability = this.probInfection[member.id];
-      this.probInfection[member.id] =
-        previousProbability + (1 - previousProbability) * probNewInfection;
+      const prevSuspicion = this.suspicion[member.id];
+      this.suspicion[member.id] =
+        prevSuspicion + (1 - prevSuspicion) * probNewInfection;
     }
   }
 
 
-  private adjustProbabilities(): void {
-    let certainInfections: number = 0;
-    let uncertainProbability: number = 0;
-    const uncertainMembers: Member[] = [];
+  private adjustSuspicion(): void {
+    let iInfected: number = 0;
+    let iUncertain: number = 0;
+    const suspects: Member[] = [];
 
     // Keep certain knowledge separate from statistical estimates.
     for (const member of this.crew) {
-      const probability = this.probInfection[member.id];
+      const suspicion = this.suspicion[member.id];
 
-      if (probability == 1) {
-        certainInfections++;
-      } else if (probability > 0 && probability < 1) {
-        uncertainMembers.push(member);
-        uncertainProbability += probability;
+      if (suspicion == 1) {
+        iInfected++;
+      } else if (suspicion > 0 && suspicion < 1) {
+        suspects.push(member);
+        iUncertain += suspicion;
       }
     }
 
     const expectedUncertainInfections =
-      this.expectedInfections - certainInfections;
+      this.expectedInfections - iInfected;
 
     // There is nothing to distribute. Keep all existing certainties unchanged.
-    if (uncertainMembers.length == 0) {
+    if (suspects.length == 0) {
       if (expectedUncertainInfections > 0)
         console.warn("No uncertain members available for the public infection estimate.", {
           cycle: this.cycle,
@@ -255,14 +255,14 @@ class Station {
       console.warn("Certain infections exceed the public infection estimate.", {
         cycle: this.cycle,
         expectedInfections: this.expectedInfections,
-        certainInfections
+        certainInfections: iInfected
       });
       return;
     }
 
     // The expectation may exceed the number of members who can still be infected.
     // Keep a small margin so statistical adjustment never creates certainty.
-    const maxExpectedInfections = uncertainMembers.length - 0.01;
+    const maxExpectedInfections = suspects.length - 0.01;
     const adjustedExpectedInfections = Math.min(
       expectedUncertainInfections,
       maxExpectedInfections
@@ -277,34 +277,34 @@ class Station {
     }
 
     // A zero expectation does not prove that any individual member is healthy.
-    if (adjustedExpectedInfections == 0 || uncertainProbability == 0)
+    if (adjustedExpectedInfections == 0 || iUncertain == 0)
       return;
 
     // Adjust the odds proportionally. This is a heuristic, not an exact distribution.
-    const factor = adjustedExpectedInfections / uncertainProbability;
+    const factor = adjustedExpectedInfections / iUncertain;
 
-    for (const member of uncertainMembers) {
-      const probability = this.probInfection[member.id];
+    for (const member of suspects) {
+      const suspicion = this.suspicion[member.id];
 
-      this.probInfection[member.id] =
-        factor * probability /
-        (1 - probability + factor * probability);
+      this.suspicion[member.id] =
+        factor * suspicion /
+        (1 - suspicion + factor * suspicion);
     }
   }
 
   private remove(_member: Member): void {
     _member.remove();
     this.crew.splice(this.crew.indexOf(_member), 1);
-    delete this.probInfection[_member.id];
+    delete this.suspicion[_member.id];
 
     for (const member of this.crew) 
-      delete member.probInfection[_member.id];
+      delete member.suspicion[_member.id];
 
     this.chain = this.chain.filter(_element => _element != _member);
   }
 
-  private calculateRisks(): Probabilities {
-    const risks: Probabilities = {};
+  private getVotes(): Probabilities {
+    const votes: Probabilities = {};
 
     for (const candidate of this.crew) {
       let total: number = 0;
@@ -312,11 +312,11 @@ class Station {
       for (const voter of this.crew)
         total += voter.getVote(candidate);
 
-      risks[candidate.id] = total / this.crew.length;
+      votes[candidate.id] = total / this.crew.length;
     }
 
-    console.table({ "Risks": risks });
-    return risks;
+    console.table({ "Vote": votes });
+    return votes;
   }
 
   // private selectExecutor(_risks: Probabilities): Member {
@@ -327,7 +327,7 @@ class Station {
   //   return candidates[Math.floor(Math.random() * candidates.length)]
   // }
 
-  private selectTestCandidate(_risks: Probabilities): Member {
+  private selectTestCandidate(_votes: Probabilities): Member {
     const selectionScores: Probabilities = {};
 
     for (const candidate of this.crew) {
@@ -336,7 +336,7 @@ class Station {
       const spatialCoverageFactor: number = 1 + spatialCoverage;
 
       selectionScores[candidate.id] =
-        _risks[candidate.id] / (testStatusFactor * spatialCoverageFactor);
+        _votes[candidate.id] / (testStatusFactor * spatialCoverageFactor);
     }
 
     console.table({ "Test": selectionScores });
@@ -369,10 +369,10 @@ class Station {
 
   private log(): void {
     const table: { [member: number]: PrivateProbabilities } = {};
-    table[-1] = { ...this.probInfection };
+    table[-1] = { ...this.suspicion };
     for (const member of this.crew)
-      table[member.id] = { ...member.probInfection };
-    console.group("Infection probabilities")
+      table[member.id] = { ...member.suspicion };
+    console.group("Suspicions")
     console.table(table);
     console.groupEnd();
   }
@@ -390,9 +390,9 @@ class Station {
 
   private initializeMemory(_patientZero: Member): void {
     _patientZero.catchParasite(1, true);
-    _patientZero.setProbs(1, 0);
+    _patientZero.setSuspicions(1, 0);
 
     for (const member of this.crew)
-      this.probInfection[member.id] = this.expectedInfections / this.crew.length;
+      this.suspicion[member.id] = this.expectedInfections / this.crew.length;
   }
 }
