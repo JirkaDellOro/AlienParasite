@@ -1,0 +1,119 @@
+Station.ts:26 Station simulation starts with members = 7 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 1, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 0 losses 1
+Station.ts:26 Station simulation starts with members = 7 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 5, Tests used: 3, Ammo left: 2}
+AlienParasite.ts:40 Statistic wins 1 losses 1
+Station.ts:26 Station simulation starts with members = 7 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 1, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 2 losses 1
+Station.ts:26 Station simulation starts with members = 7 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 1, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 3 losses 1
+Station.ts:26 Station simulation starts with members = 7 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 3, Tests used: 4, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 4 losses 1
+Station.ts:26 Station simulation starts with members = 7 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+Station.ts:32 Cycle 1
+Member.ts:56 New infection 6
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)0123456(index)012345600102030405060000001-10.142857142857142880.142857142857142880.142857142857142880.142857142857142880.142857142857142880.142857142857142880.14285714285714288Object
+Station.ts:319 (index)0123456(index)0123456Risks0.122448979591836760.122448979591836760.122448979591836760.122448979591836760.122448979591836760.122448979591836760.12244897959183676Object
+Station.ts:343 (index)0123456(index)0123456Test0.122448979591836760.122448979591836760.122448979591836760.122448979591836760.122448979591836760.122448979591836760.12244897959183676Object
+Station.ts:101 Tested member: 2 sensitivity: 0.16666666666666666 result: false
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)0123456(index)012345600102030405060000001-10.145463760770400380.145463760770400380.124231668253830820.145463760770400380.145463760770400380.145463760770400380.14546376077040038Object
+Station.ts:32 Cycle 2
+Member.ts:86 Passing parasite 6 > 0
+Member.ts:56 New infection 0
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)0123456(index)0123456010.500000.5102030405061000001-10.28814173749749990.28814173749749990.270438596370748960.28814173749749990.28814173749749990.28814173749749990.2881417374974999Object
+Station.ts:319 (index)0123456(index)0123456Risks0.20581552678392850.20581552678392850.19317042597910640.20581552678392850.20581552678392850.20581552678392850.2058155267839285Object
+Station.ts:343 (index)0123456(index)0123456Test0.164652421427142810.137210351189285680.09658521298955320.137210351189285680.164652421427142810.182947134919047570.18294713491904757Object
+Station.ts:101 Tested member: 5 sensitivity: 0.3333333333333333 result: false
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)0123456(index)0123456010.500000.5102030405061000001-10.296190529026053140.296190529026053140.278186126958427040.296190529026053140.296190529026053140.21909127266971330.29619052902605314Object
+Station.ts:32 Cycle 3
+Member.ts:86 Passing parasite 0 > 6
+Member.ts:56 Reinfection 6
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)0123456(index)0123456010.500001102030405061100001-10.368400324313848060.368400324313848060.35216046505246690.368400324313848060.368400324313848060.29882812440950050.36840032431384806Object
+Station.ts:319 (index)0123456(index)0123456Risks0.26314308879560580.26314308879560580.251543189323190640.26314308879560580.26314308879560580.213448660292500370.2631430887956058Object
+Station.ts:343 (index)0123456(index)0123456Test0.175428725863737170.161934208489603550.111796973032529170.150367479311774720.150367479311774720.094866071241111280.16193420848960355Object
+Station.ts:101 Tested member: 0 sensitivity: 0.5 result: true
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)0123456(index)0123456010.500001102030405061100001-110.29168813870947330.277344986778634060.29168813870947330.29168813870947330.231297698569184580.2916881387094733Object
+Station.ts:319 (index)0123456(index)0123456Risks0.71428571428571430.208348670506766670.198103561984738640.208348670506766670.208348670506766670.165212641835131850.20834867050676667Object
+Station.ts:136 Eliminating: 0 + 1
+Station.ts:174 Block edge found! Candidate: 2 Direction -1
+Station.ts:32 Cycle 4
+Member.ts:86 Passing parasite 6 > 2
+Member.ts:56 New infection 2
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)23456(index)23456210.5000.5304050610001-10.380282827190885740.39173877874545620.39173877874545620.34371855279404811Object
+Station.ts:319 (index)23456(index)23456Risks0.228169696314531430.23504326724727370.23504326724727370.206231131676428870.6Object
+Station.ts:101 Tested member: 2 sensitivity: 0.6666666666666666 result: false
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)23456(index)23456210.5000.5304050610001-10.19130461964298680.426877047411371340.426877047411371340.377220736126381631Object
+Station.ts:136 Eliminating: 6 + 5
+Station.ts:174 Block edge found! Candidate: 4 Direction 1
+Station.ts:32 Cycle 5
+Member.ts:86 Passing parasite 2 > 4
+Member.ts:56 New infection 4
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)234(index)234210.513040.50.51-110.73743768806469330.7374376880646933Object
+Station.ts:319 (index)234(index)234Risks0.33333333333333330.245812562688231120.24581256268823112Object
+Station.ts:343 (index)234(index)234Test0.11111111111111110.122906281344115560.12290628134411556Object
+Station.ts:101 Tested member: 3 sensitivity: 0.8333333333333334 result: false
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)234(index)234210.513040.50.51-110.399305224195621760.7995362791603823Object
+Station.ts:32 Cycle 6
+Member.ts:86 Passing parasite 4 > 2
+Member.ts:56 Reinfection 2
+Station.ts:272 Public infection expectation exceeds the possible distribution. Limiting estimate. {cycle: 6, expectedUncertainInfections: 2.25, adjustedExpectedInfections: 1.99, uncertainMemberIds: Array(2)}
+adjustProbabilities @ Station.ts:272
+simulate @ Station.ts:45
+(anonymous) @ AlienParasite.ts:28
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)234(index)234211130410.51-111.38625062572168251.123465074064826Object
+Station.ts:319 (index)234(index)234Risks0.33333333333333330.46208354190722750.3744883580216087Object
+Station.ts:343 (index)234(index)234Test0.074074074074074070.115520885476806880.14979534320864346Object
+Station.ts:101 Tested member: 4 sensitivity: 1 result: true
+Station.ts:272 Public infection expectation exceeds the possible distribution. Limiting estimate. {cycle: 6, expectedUncertainInfections: 1.25, adjustedExpectedInfections: 0.99, uncertainMemberIds: Array(1)}
+adjustProbabilities @ Station.ts:272
+simulate @ Station.ts:59
+(anonymous) @ AlienParasite.ts:28
+Station.ts:376 Infection probabilities
+Station.ts:377 (index)234(index)234211130410.51-111.63975325222221741Object
+Station.ts:319 (index)234(index)234Risks0.33333333333333330.54658441740740580.3333333333333333Object
+Station.ts:136 Eliminating: 4 + 3
+Station.ts:260 Uncaught Error: Public infection expectation cannot be distributed.
+    at Station.adjustProbabilities (Station.ts:260:15)
+    at Station.burn (Station.ts:156:10)
+    at Station.execute (Station.ts:118:17)
+    at Station.simulate (Station.ts:69:26)
+    at AlienParasite.ts:28:51
+adjustProbabilities @ Station.ts:260
+burn @ Station.ts:156
+execute @ Station.ts:118
+simulate @ Station.ts:69
+(anonymous) @ AlienParasite.ts:28
