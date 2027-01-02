@@ -164,52 +164,57 @@ class Station {
     }
     adjustSuspicion() {
         let iInfected = 0;
-        let iUncertain = 0;
         const suspects = [];
+        let suspicionTotal = 0;
         // Keep certain knowledge separate from statistical estimates.
         for (const member of this.crew) {
             const suspicion = this.suspicion[member.id];
             if (suspicion == 1) {
                 iInfected++;
             }
-            else if (suspicion > 0 && suspicion < 1) {
+            else //if (suspicion > 0 && suspicion < 1) {
                 suspects.push(member);
-                iUncertain += suspicion;
-            }
+            suspicionTotal += suspicion;
+            // }
         }
-        const expectedUncertainInfections = this.expectedInfections - iInfected;
+        const suspectedInfections = this.expectedInfections - iInfected;
         // There is nothing to distribute. Keep all existing certainties unchanged.
         if (suspects.length == 0) {
-            if (expectedUncertainInfections > 0)
-                warn(this, "No uncertain members available for the public infection estimate.");
+            if (suspectedInfections > 0)
+                warn(this, "No suspects available for the public infection estimate.");
             return;
         }
         // Certain infections take precedence over a conflicting statistical estimate.
-        if (expectedUncertainInfections < 0) {
+        if (suspectedInfections < 0) {
             warn(this, "Certain infections exceed the public infection estimate.");
             return;
         }
         // The expectation may exceed the number of members who can still be infected.
         // Keep a small margin so statistical adjustment never creates certainty.
         const maxExpectedInfections = suspects.length - 0.01;
-        const adjustedExpectedInfections = Math.min(expectedUncertainInfections, maxExpectedInfections);
-        if (adjustedExpectedInfections < expectedUncertainInfections) {
+        const adjustedExpectedInfections = Math.min(suspectedInfections, maxExpectedInfections);
+        if (adjustedExpectedInfections < suspectedInfections) {
             warn(this, "Public infection estimate exceeds the available members. Limiting estimate.");
         }
-        // A zero expectation does not prove that any individual member is healthy.
-        if (adjustedExpectedInfections == 0 || iUncertain == 0)
-            return;
-        // Adjust the odds proportionally. This is a heuristic, not an exact distribution.
-        const factor = adjustedExpectedInfections / iUncertain;
-        for (const member of suspects) {
-            const suspicion = this.suspicion[member.id];
-            this.suspicion[member.id] =
-                factor * suspicion /
-                    (1 - suspicion + factor * suspicion);
-        }
+        let addition = suspectedInfections / suspects.length;
+        let fNormalization = suspectedInfections / (suspicionTotal + suspectedInfections);
+        for (const member of suspects)
+            this.suspicion[member.id] = (this.suspicion[member.id] + addition) * fNormalization;
+        // // A zero expectation does not prove that any individual member is healthy.
+        // if (adjustedExpectedInfections == 0 || suspects.length == 0)
+        //   return;
+        // // Adjust the odds proportionally. This is a heuristic, not an exact distribution.
+        // const factor = adjustedExpectedInfections / suspects.length;
+        // for (const member of suspects) {
+        //   const suspicion = this.suspicion[member.id];
+        //   this.suspicion[member.id] =
+        //     factor * suspicion /
+        //     (1 - suspicion + factor * suspicion);
+        // }
         function warn(_this, _warning) {
             console.warn(_warning, {
-                cycle: _this.cycle, expectedInfections: _this.expectedInfections, certainInfections: iInfected
+                cycle: _this.cycle, expectedInfections: _this.expectedInfections, certainInfections: iInfected,
+                expectedUncertainInfections: suspectedInfections, adjustedExpectedInfections: adjustedExpectedInfections
             });
         }
     }
