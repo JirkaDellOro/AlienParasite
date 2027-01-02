@@ -172,10 +172,10 @@ class Station {
             if (suspicion == 1) {
                 iInfected++;
             }
-            else //if (suspicion > 0 && suspicion < 1) {
+            else { //if (suspicion > 0 && suspicion < 1) {
                 suspects.push(member);
-            suspicionTotal += suspicion;
-            // }
+                suspicionTotal += suspicion;
+            }
         }
         const suspectedInfections = this.expectedInfections - iInfected;
         // There is nothing to distribute. Keep all existing certainties unchanged.
@@ -185,7 +185,7 @@ class Station {
             return;
         }
         // Certain infections take precedence over a conflicting statistical estimate.
-        if (suspectedInfections < 0) {
+        if (suspectedInfections <= 0) {
             warn(this, "Certain infections exceed the public infection estimate.");
             return;
         }
