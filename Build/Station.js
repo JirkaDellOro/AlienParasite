@@ -25,7 +25,7 @@ class Station {
             else
                 this.carrier = this.carrier.passParasite(this.cycle);
             for (const member of this.crew)
-                member.update(this.cycle);
+                member.update(this.cycle, this.carrier);
             this.chain.push(this.carrier);
             this.adjustExpectations(0);
             this.adjustSuspicion();
@@ -181,19 +181,12 @@ class Station {
         // There is nothing to distribute. Keep all existing certainties unchanged.
         if (suspects.length == 0) {
             if (expectedUncertainInfections > 0)
-                console.warn("No uncertain members available for the public infection estimate.", {
-                    cycle: this.cycle,
-                    expectedUncertainInfections
-                });
+                warn(this, "No uncertain members available for the public infection estimate.");
             return;
         }
         // Certain infections take precedence over a conflicting statistical estimate.
         if (expectedUncertainInfections < 0) {
-            console.warn("Certain infections exceed the public infection estimate.", {
-                cycle: this.cycle,
-                expectedInfections: this.expectedInfections,
-                certainInfections: iInfected
-            });
+            warn(this, "Certain infections exceed the public infection estimate.");
             return;
         }
         // The expectation may exceed the number of members who can still be infected.
@@ -201,11 +194,7 @@ class Station {
         const maxExpectedInfections = suspects.length - 0.01;
         const adjustedExpectedInfections = Math.min(expectedUncertainInfections, maxExpectedInfections);
         if (adjustedExpectedInfections < expectedUncertainInfections) {
-            console.warn("Public infection estimate exceeds the available members. Limiting estimate.", {
-                cycle: this.cycle,
-                expectedUncertainInfections,
-                adjustedExpectedInfections
-            });
+            warn(this, "Public infection estimate exceeds the available members. Limiting estimate.");
         }
         // A zero expectation does not prove that any individual member is healthy.
         if (adjustedExpectedInfections == 0 || iUncertain == 0)
@@ -217,6 +206,11 @@ class Station {
             this.suspicion[member.id] =
                 factor * suspicion /
                     (1 - suspicion + factor * suspicion);
+        }
+        function warn(_this, _warning) {
+            console.warn(_warning, {
+                cycle: _this.cycle, expectedInfections: _this.expectedInfections, certainInfections: iInfected
+            });
         }
     }
     remove(_member) {

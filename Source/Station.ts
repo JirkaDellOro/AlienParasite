@@ -37,25 +37,25 @@ class Station {
         this.carrier = this.carrier.passParasite(this.cycle);
 
       for (const member of this.crew)
-        member.update(this.cycle);
+        member.update(this.cycle, this.carrier);
 
       this.chain.push(this.carrier);
 
       this.adjustExpectations(0);
       this.adjustSuspicion();
       this.log();
-      
+
       // The chain strategy needs a candidate and two distinct neighbors in its direction.
       if (this.block && (!this.crew.includes(this.block.candidate) || this.crew.length < 4))
         this.block = null;
-      
+
       let votes: Probabilities = this.getVotes();
       const sensitivity: number = Math.min(1, this.cycle / 6);
-      
+
       // if the infected block was already found, choose its candidate. Otherwise, vote for a new candidate
       const proband: Member = this.block ? this.block.candidate : this.selectTestCandidate(votes);
       const result: boolean = this.test(proband, sensitivity);
-      
+
       this.adjustSuspicion();
       this.log();
 
@@ -138,7 +138,7 @@ class Station {
     const neighborTarget: Member = _target.get(-_direction);
     const neighborVictim: Member = victim.get(_direction);
 
-    
+
     this.remove(victim);
     this.remove(_target);
 
@@ -237,43 +237,28 @@ class Station {
       }
     }
 
-    const expectedUncertainInfections =
-      this.expectedInfections - iInfected;
+    const expectedUncertainInfections = this.expectedInfections - iInfected;
 
     // There is nothing to distribute. Keep all existing certainties unchanged.
     if (suspects.length == 0) {
       if (expectedUncertainInfections > 0)
-        console.warn("No uncertain members available for the public infection estimate.", {
-          cycle: this.cycle,
-          expectedUncertainInfections
-        });
+        warn(this, "No uncertain members available for the public infection estimate.");
       return;
     }
 
     // Certain infections take precedence over a conflicting statistical estimate.
     if (expectedUncertainInfections < 0) {
-      console.warn("Certain infections exceed the public infection estimate.", {
-        cycle: this.cycle,
-        expectedInfections: this.expectedInfections,
-        certainInfections: iInfected
-      });
+      warn(this, "Certain infections exceed the public infection estimate.");
       return;
     }
 
     // The expectation may exceed the number of members who can still be infected.
     // Keep a small margin so statistical adjustment never creates certainty.
     const maxExpectedInfections = suspects.length - 0.01;
-    const adjustedExpectedInfections = Math.min(
-      expectedUncertainInfections,
-      maxExpectedInfections
-    );
+    const adjustedExpectedInfections = Math.min(expectedUncertainInfections, maxExpectedInfections);
 
     if (adjustedExpectedInfections < expectedUncertainInfections) {
-      console.warn("Public infection estimate exceeds the available members. Limiting estimate.", {
-        cycle: this.cycle,
-        expectedUncertainInfections,
-        adjustedExpectedInfections
-      });
+      warn(this, "Public infection estimate exceeds the available members. Limiting estimate.");
     }
 
     // A zero expectation does not prove that any individual member is healthy.
@@ -290,6 +275,12 @@ class Station {
         factor * suspicion /
         (1 - suspicion + factor * suspicion);
     }
+
+    function warn(_this: Station, _warning: string): void {
+      console.warn(_warning, {
+        cycle: _this.cycle, expectedInfections: _this.expectedInfections, certainInfections: iInfected
+      });
+    }
   }
 
   private remove(_member: Member): void {
@@ -297,7 +288,7 @@ class Station {
     this.crew.splice(this.crew.indexOf(_member), 1);
     delete this.suspicion[_member.id];
 
-    for (const member of this.crew) 
+    for (const member of this.crew)
       delete member.suspicion[_member.id];
 
     this.chain = this.chain.filter(_element => _element != _member);

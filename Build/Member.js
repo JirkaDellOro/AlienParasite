@@ -96,8 +96,8 @@ class Member {
         //             probability * (1 - _sensitivity) / (1 - probability * _sensitivity);
         // }
     }
-    update(_cycle) {
-        if (!this.#infected || this.lastPassedCycle != _cycle - 1)
+    update(_cycle, _carrier) {
+        if (!this.#infected || this.lastPassedCycle != _cycle - 1 || _carrier == this)
             return;
         // I passed infection in the last cycle and it did not return to me -> next neighbor is infected too
         const nextNeighbor = this.get(this.passedTo).get(this.passedTo);

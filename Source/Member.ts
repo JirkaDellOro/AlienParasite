@@ -115,8 +115,8 @@ class Member {
         // }
     }
 
-    public update(_cycle: number): void {
-        if (!this.#infected || this.lastPassedCycle != _cycle - 1)
+    public update(_cycle: number, _carrier: Member): void {
+        if (!this.#infected || this.lastPassedCycle != _cycle - 1 || _carrier == this)
             return;
 
         // I passed infection in the last cycle and it did not return to me -> next neighbor is infected too
