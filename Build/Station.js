@@ -166,48 +166,51 @@ class Station {
         let certainInfections = 0;
         let uncertainProbability = 0;
         const uncertainMembers = [];
+        // Keep certain knowledge separate from statistical estimates.
         for (const member of this.crew) {
             const probability = this.probInfection[member.id];
-            if (probability == 1)
+            if (probability == 1) {
                 certainInfections++;
-            else if (probability > 0) {
+            }
+            else if (probability > 0 && probability < 1) {
                 uncertainMembers.push(member);
                 uncertainProbability += probability;
             }
         }
         const expectedUncertainInfections = this.expectedInfections - certainInfections;
-        // Certain infections cannot exceed the public expectation.
-        if (expectedUncertainInfections < 0) {
-            console.error("Public infection expectation conflict", {
-                cycle: this.cycle,
-                expectedInfections: this.expectedInfections,
-                certainInfections,
-                expectedUncertainInfections,
-                uncertainMemberIds: uncertainMembers.map(member => member.id),
-                uncertainProbability,
-                crewProbabilities: Object.fromEntries(this.crew.map(member => [member.id, this.probInfection[member.id]]))
-            });
-            throw new Error("Public infection expectation conflicts with certain infection estimates.");
-        }
+        // There is nothing to distribute. Keep all existing certainties unchanged.
         if (uncertainMembers.length == 0) {
-            if (expectedUncertainInfections != 0)
-                throw new Error("Public infection expectation cannot be distributed.");
+            if (expectedUncertainInfections > 0)
+                console.warn("No uncertain members available for the public infection estimate.", {
+                    cycle: this.cycle,
+                    expectedUncertainInfections
+                });
             return;
         }
-        // Statistical expectations must not create individual certainties.
+        // Certain infections take precedence over a conflicting statistical estimate.
+        if (expectedUncertainInfections < 0) {
+            console.warn("Certain infections exceed the public infection estimate.", {
+                cycle: this.cycle,
+                expectedInfections: this.expectedInfections,
+                certainInfections
+            });
+            return;
+        }
+        // The expectation may exceed the number of members who can still be infected.
+        // Keep a small margin so statistical adjustment never creates certainty.
         const maxExpectedInfections = uncertainMembers.length - 0.01;
         const adjustedExpectedInfections = Math.min(expectedUncertainInfections, maxExpectedInfections);
         if (adjustedExpectedInfections < expectedUncertainInfections) {
-            console.warn("Public infection expectation exceeds the possible distribution. Limiting estimate.", {
+            console.warn("Public infection estimate exceeds the available members. Limiting estimate.", {
                 cycle: this.cycle,
                 expectedUncertainInfections,
-                adjustedExpectedInfections,
-                uncertainMemberIds: uncertainMembers.map(member => member.id)
+                adjustedExpectedInfections
             });
         }
-        if (adjustedExpectedInfections <= 0)
+        // A zero expectation does not prove that any individual member is healthy.
+        if (adjustedExpectedInfections == 0 || uncertainProbability == 0)
             return;
-        // Scale the odds to approach the expected infection count.
+        // Adjust the odds proportionally. This is a heuristic, not an exact distribution.
         const factor = adjustedExpectedInfections / uncertainProbability;
         for (const member of uncertainMembers) {
             const probability = this.probInfection[member.id];
@@ -216,6 +219,7 @@ class Station {
                     (1 - probability + factor * probability);
         }
     }
+
     remove(_member) {
         _member.remove();
         this.crew.splice(this.crew.indexOf(_member), 1);
