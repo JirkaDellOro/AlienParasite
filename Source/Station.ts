@@ -271,7 +271,10 @@ class Station {
       }
     }
     else if (expectedUncertainInfections < uncertainProbability) {
-      const factor = expectedUncertainInfections / uncertainProbability;
+      const factor = Math.max(
+        0.01,
+        expectedUncertainInfections / uncertainProbability
+      );
 
       for (const member of uncertainMembers)
         this.probInfection[member.id] *= factor;
