@@ -177,7 +177,8 @@ class Station {
         }
         const expectedUncertainInfections = this.expectedInfections - certainInfections;
         // The remaining expectation must fit the uncertain members.
-        if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length) {
+        if (expectedUncertainInfections < 0 ||
+            expectedUncertainInfections > uncertainMembers.length) {
             console.error("Public infection expectation conflict", {
                 cycle: this.cycle,
                 expectedInfections: this.expectedInfections,
@@ -195,7 +196,8 @@ class Station {
             return;
         }
         // Statistical expectations must not create individual certainties.
-        if (expectedUncertainInfections <= 0 || expectedUncertainInfections >= uncertainMembers.length)
+        if (expectedUncertainInfections <= 0 ||
+            expectedUncertainInfections >= uncertainMembers.length)
             return;
         const factor = expectedUncertainInfections / uncertainProbability;
         for (const member of uncertainMembers) {

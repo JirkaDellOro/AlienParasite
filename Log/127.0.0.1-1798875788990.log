@@ -1,0 +1,304 @@
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 0 losses 1
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+AlienParasite.ts:40 Statistic wins 1 losses 1
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 1 losses 2
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 1 losses 3
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 1 losses 4
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 1 losses 5
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 2}
+AlienParasite.ts:40 Statistic wins 2 losses 5
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 3 losses 5
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 3 losses 6
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 4 losses 6
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 5 losses 6
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 5 losses 7
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 6 losses 7
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 6 losses 8
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 7 losses 8
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 7 losses 9
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 8 losses 9
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 9 losses 9
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 10 losses 9
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 10 losses 10
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 11 losses 10
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 11 losses 11
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 11 losses 12
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 11 losses 13
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 12 losses 13
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 13 losses 13
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 13 losses 14
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 13 losses 15
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 14 losses 15
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 1}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 14 losses 16
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 15 losses 16
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 16 losses 16
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 2}
+AlienParasite.ts:40 Statistic wins 17 losses 16
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 18 losses 16
+Station.ts:26 Station simulation starts with members = 6 ammo = 3
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+Station.ts:32 Cycle 1
+Member.ts:56 New infection 2
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)01234500102001000304050-10.166666666666666690.166666666666666690.166666666666666690.166666666666666690.166666666666666690.16666666666666669Object
+Station.ts:305 (index)012345(index)012345Risks0.138888888888888920.138888888888888920.138888888888888920.138888888888888920.138888888888888920.13888888888888892Object
+Station.ts:329 (index)012345(index)012345Test0.138888888888888920.138888888888888920.138888888888888920.138888888888888920.138888888888888920.13888888888888892Object
+Station.ts:101 Tested member: 5 sensitivity: 0.16666666666666666 result: false
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)01234500102001000304050-10.170040485829959540.170040485829959540.170040485829959540.170040485829959540.170040485829959540.14583333333333334Object
+Station.ts:32 Cycle 2
+Member.ts:86 Passing parasite 2 > 3
+Member.ts:56 New infection 3
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)012345001020011003000.510.504050-10.33638655328896170.33638655328896170.33638655328896170.33638655328896170.33638655328896170.3170101656484506Object
+Station.ts:305 (index)012345(index)012345Risks0.224257702192641160.224257702192641160.224257702192641160.224257702192641160.224257702192641160.2113401104323004Object
+Station.ts:329 (index)012345(index)012345Test0.14950513479509410.179406161754112920.199340179726792130.179406161754112920.14950513479509410.1056700552161502Object
+Station.ts:101 Tested member: 2 sensitivity: 0.3333333333333333 result: false
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)012345001020011003000.510.504050-10.3461331848232030.3461331848232030.260851963515090050.3461331848232030.3461331848232030.3264715730593287Object
+Station.ts:32 Cycle 3
+Member.ts:86 Passing parasite 3 > 4
+Member.ts:56 New infection 4
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)012345001020011103000.511040000.510.550-10.43029152560454880.43029152560454880.355510327815776350.43029152560454880.43029152560454880.4130605054304536Object
+Station.ts:305 (index)012345(index)012345Risks0.21514576280227440.21514576280227440.177755163907888180.21514576280227440.21514576280227440.20653025271522676Object
+Station.ts:329 (index)012345(index)012345Test0.122940435887013950.122940435887013950.079002295070172520.122940435887013950.122940435887013950.09179122342898967Object
+Station.ts:101 Tested member: 3 sensitivity: 0.5 result: false
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)012345001020011103000.511040000.510.550-10.4472546592427770.4472546592427770.371447525598516070.288041218030424540.4472546592427770.42985688785658Object
+Station.ts:32 Cycle 4
+Member.ts:86 Passing parasite 4 > 3
+Member.ts:56 Reinfection 3
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)012345001020011103000.51114000110.550-10.56982171628091940.56982171628091940.51033494524581290.44474736644688260.56982171628091940.5561799888833763Object
+Station.ts:305 (index)012345(index)012345Risks0.28491085814045970.28491085814045970.255167472622906450.22237368322344130.28491085814045970.27808999444168814Object
+Station.ts:329 (index)012345(index)012345Test0.151952457674911830.142455429070229840.078513068499355830.063535338063840370.126627048062426530.10112363434243204Object
+Station.ts:101 Tested member: 0 sensitivity: 0.6666666666666666 result: false
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)012345001020011103000.51114000110.550-10.3267156988944160.5927957446520120.53388718428498250.468166711794002270.5927957446520120.5793447346017889Object
+Station.ts:32 Cycle 5
+Member.ts:86 Passing parasite 3 > 2
+Member.ts:56 Reinfection 2
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)0123450010200111030011114001110.550-10.42778963398665320.6569261133225110.60653976177716230.55009775172782780.6569261133225110.6454380890745137Object
+Station.ts:305 (index)012345(index)012345Risks0.21389481699332660.32846305666125550.303269880888581140.27504887586391390.32846305666125550.32271904453725686Object
+Station.ts:329 (index)012345(index)012345Test0.057038617864887090.13138522266450220.080871968236954970.073346366897043710.13138522266450220.08605841187660183Object
+Station.ts:101 Tested member: 1 sensitivity: 0.8333333333333334 result: false
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)0123450010200111030011114001110.550-10.464150403932024450.269944634298166340.64107213009920430.58620428296801770.68930154217331290.6783668439747266Object
+Station.ts:32 Cycle 6
+Member.ts:86 Passing parasite 2 > 1
+Member.ts:56 New infection 1
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)0123450010.510.5000201111030111114001110.550-10.57797863375598340.41941838000828010.71978377632022380.67607185521194210.75801214163910680.7493608167731705Object
+Station.ts:305 (index)012345(index)012345Risks0.192659544585327770.139806126669426680.23992792544007460.225357285070647370.252670713879702250.24978693892439016Object
+Station.ts:329 (index)012345(index)012345Test0.04055990412322690.0279612253338853350.050511142197910440.0530252435460346750.096255510049410380.05877339739397416Object
+Station.ts:101 Tested member: 4 sensitivity: 1 result: true
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)012345(index)0123450010.510.5000201111030111114001110.550-10.57170747460321690.413183250139722350.71457922643077410.670427169023469910.744510619793673Object
+Station.ts:305 (index)012345(index)012345Risks0.190569158201072310.137727750046574120.23819307547692470.223475723007823280.33333333333333330.248170206597891Object
+Station.ts:136 Eliminating: 4 + 5
+Station.ts:174 Block edge found! Candidate: 0 Direction -1
+Station.ts:32 Cycle 7
+Member.ts:86 Passing parasite 1 > 2
+Member.ts:56 Reinfection 2
+Station.ts:362 Infection probabilities
+Station.ts:363 (index)0123(index)01230010.51102111130111-10.82961455387883610.75464371566880860.89121029047044851Object
+Station.ts:305 (index)0123(index)0123Risks0.207403638469709020.188660928917202150.222802572617612130.25Object
+Station.ts:101 Tested member: 0 sensitivity: 1 result: false
+Station.ts:245 Public infection expectation conflict {cycle: 7, expectedInfections: 3.625, certainInfections: 1, expectedUncertainInfections: 2.625, uncertainMemberIds: Array(2), …}
+adjustProbabilities @ Station.ts:245
+simulate @ Station.ts:59
+(anonymous) @ AlienParasite.ts:28
+Station.ts:256 Uncaught Error: Public infection expectation conflicts with certain infection estimates.
+    at Station.adjustProbabilities (Station.ts:256:13)
+    at Station.simulate (Station.ts:59:12)
+    at AlienParasite.ts:28:51
+adjustProbabilities @ Station.ts:256
+simulate @ Station.ts:59
+(anonymous) @ AlienParasite.ts:28
