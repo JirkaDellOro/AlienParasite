@@ -255,14 +255,14 @@ class Station {
 
     
     
-    // The expectation may exceed the number of members who can still be infected.
-    // Keep a small margin so statistical adjustment never creates certainty.
-    const maxExpectedInfections = suspects.length - 0.01;
-    const adjustedExpectedInfections = Math.min(suspectedInfections, maxExpectedInfections);
+    // // The expectation may exceed the number of members who can still be infected.
+    // // Keep a small margin so statistical adjustment never creates certainty.
+    // const maxExpectedInfections = suspects.length - 0.01;
+    // const adjustedExpectedInfections = Math.min(suspectedInfections, maxExpectedInfections);
     
-    if (adjustedExpectedInfections < suspectedInfections) {
-      warn(this, "Public infection estimate exceeds the available members. Limiting estimate.");
-    }
+    // if (adjustedExpectedInfections < suspectedInfections) {
+    //   warn(this, "Public infection estimate exceeds the available members. Limiting estimate.");
+    // }
     
     let addition: number = suspectedInfections / suspects.length;
     let fNormalization:number = suspectedInfections/(suspicionTotal +suspectedInfections);
@@ -288,7 +288,7 @@ class Station {
     function warn(_this: Station, _warning: string): void {
       console.warn(_warning, {
         cycle: _this.cycle, expectedInfections: _this.expectedInfections, certainInfections: iInfected,
-        expectedUncertainInfections: suspectedInfections, adjustedExpectedInfections: adjustedExpectedInfections
+        expectedUncertainInfections: suspectedInfections
       });
     }
   }

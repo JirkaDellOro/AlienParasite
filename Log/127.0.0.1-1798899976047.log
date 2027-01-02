@@ -1,0 +1,3978 @@
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 0 losses 1
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 0 losses 2
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 1 losses 2
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 2 losses 2
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 2 losses 3
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 2 losses 4
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 3 losses 4
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 4 losses 4
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 4 losses 5
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 4 losses 6
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 5 losses 6
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 5 losses 7
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 6 losses 7
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 7 losses 7
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 8 losses 7
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 9 losses 7
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 10 losses 7
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 11 losses 7
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 11 losses 8
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 11 losses 9
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 12 losses 9
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 1, Crew size: 4, Tests used: 1, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 13 losses 9
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 13 losses 10
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 14 losses 10
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 14 losses 11
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 14 losses 12
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 14 losses 13
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 14 losses 14
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 15 losses 14
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 15 losses 15
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 15 losses 16
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 15 losses 17
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 16 losses 17
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 16 losses 18
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 16 losses 19
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 17 losses 19
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 18 losses 19
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 18 losses 20
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 19 losses 20
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 20 losses 20
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 20 losses 21
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 20 losses 22
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 21 losses 22
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 22 losses 22
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 22 losses 23
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 22 losses 24
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 23 losses 24
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 24 losses 24
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 24 losses 25
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 25 losses 25
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 26 losses 25
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 27 losses 25
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 28 losses 25
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 28 losses 26
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 29 losses 26
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 30 losses 26
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 31 losses 26
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 32 losses 26
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 32 losses 27
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 33 losses 27
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 33 losses 28
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 34 losses 28
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 34 losses 29
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 35 losses 29
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 35 losses 30
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 36 losses 30
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 37 losses 30
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 38 losses 30
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 38 losses 31
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 38 losses 32
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 38 losses 33
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 39 losses 33
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 40 losses 33
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 40 losses 34
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 41 losses 34
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 42 losses 34
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 42 losses 35
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 42 losses 36
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 43 losses 36
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 43 losses 37
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 44 losses 37
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 45 losses 37
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 46 losses 37
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 46 losses 38
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 46 losses 39
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 47 losses 39
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 47 losses 40
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 47 losses 41
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 47 losses 42
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 48 losses 42
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 49 losses 42
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 49 losses 43
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 49 losses 44
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 49 losses 45
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 49 losses 46
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 49 losses 47
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 50 losses 47
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 50 losses 48
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 50 losses 49
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 51 losses 49
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 52 losses 49
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 52 losses 50
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 52 losses 51
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 53 losses 51
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 54 losses 51
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 55 losses 51
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 56 losses 51
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 57 losses 51
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 57 losses 52
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 58 losses 52
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 59 losses 52
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 59 losses 53
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 59 losses 54
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 1, Crew size: 4, Tests used: 1, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 60 losses 54
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 8, Crew size: 2, Tests used: 8, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 60 losses 55
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 61 losses 55
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 61 losses 56
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 61 losses 57
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 61 losses 58
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 61 losses 59
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 61 losses 60
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 61 losses 61
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 62 losses 61
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 63 losses 61
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 64 losses 61
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 65 losses 61
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 65 losses 62
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 65 losses 63
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 66 losses 63
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 67 losses 63
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 68 losses 63
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 69 losses 63
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 69 losses 64
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 70 losses 64
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 71 losses 64
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 71 losses 65
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 72 losses 65
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 73 losses 65
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 74 losses 65
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 74 losses 66
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 74 losses 67
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 75 losses 67
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 75 losses 68
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 76 losses 68
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 77 losses 68
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 77 losses 69
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 78 losses 69
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 79 losses 69
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 79 losses 70
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 80 losses 70
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 81 losses 70
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 82 losses 70
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 83 losses 70
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 84 losses 70
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 85 losses 70
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 86 losses 70
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 8, Crew size: 2, Tests used: 8, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 86 losses 71
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 87 losses 71
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 88 losses 71
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 89 losses 71
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 89 losses 72
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 89 losses 73
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 90 losses 73
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 91 losses 73
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 92 losses 73
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 93 losses 73
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 94 losses 73
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 94 losses 74
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 94 losses 75
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 95 losses 75
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 96 losses 75
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 96 losses 76
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 97 losses 76
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 98 losses 76
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 98 losses 77
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 98 losses 78
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 98 losses 79
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 99 losses 79
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 99 losses 80
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 100 losses 80
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 101 losses 80
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 102 losses 80
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 103 losses 80
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 104 losses 80
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 104 losses 81
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 105 losses 81
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 105 losses 82
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 106 losses 82
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 107 losses 82
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 107 losses 83
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 107 losses 84
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 107 losses 85
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 107 losses 86
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 107 losses 87
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 107 losses 88
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 108 losses 88
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 109 losses 88
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 109 losses 89
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 109 losses 90
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 109 losses 91
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 110 losses 91
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 110 losses 92
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 111 losses 92
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 112 losses 92
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 113 losses 92
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 114 losses 92
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 115 losses 92
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 115 losses 93
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+ Statistic wins 116 losses 93
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 117 losses 93
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 118 losses 93
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 119 losses 93
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 120 losses 93
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 120 losses 94
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 121 losses 94
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 121 losses 95
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 122 losses 95
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 122 losses 96
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 123 losses 96
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 123 losses 97
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 124 losses 97
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 125 losses 97
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 125 losses 98
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 126 losses 98
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 126 losses 99
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 127 losses 99
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 127 losses 100
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 127 losses 101
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 128 losses 101
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 129 losses 101
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 129 losses 102
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 130 losses 102
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 130 losses 103
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 130 losses 104
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 131 losses 104
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 132 losses 104
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 132 losses 105
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 132 losses 106
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 133 losses 106
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 133 losses 107
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 134 losses 107
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 135 losses 107
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 136 losses 107
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 136 losses 108
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 136 losses 109
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 136 losses 110
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 136 losses 111
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 137 losses 111
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 138 losses 111
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 139 losses 111
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 140 losses 111
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 141 losses 111
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 142 losses 111
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 142 losses 112
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 143 losses 112
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 144 losses 112
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 145 losses 112
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 145 losses 113
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 145 losses 114
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 146 losses 114
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 147 losses 114
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 148 losses 114
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 148 losses 115
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 149 losses 115
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 150 losses 115
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 150 losses 116
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 150 losses 117
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 151 losses 117
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 151 losses 118
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 151 losses 119
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 152 losses 119
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 153 losses 119
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 154 losses 119
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 154 losses 120
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 155 losses 120
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 155 losses 121
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 155 losses 122
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 155 losses 123
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 156 losses 123
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 156 losses 124
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 157 losses 124
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 157 losses 125
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 158 losses 125
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 1, Crew size: 4, Tests used: 1, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 159 losses 125
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 159 losses 126
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 159 losses 127
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 159 losses 128
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 159 losses 129
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 159 losses 130
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 160 losses 130
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 160 losses 131
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 161 losses 131
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 161 losses 132
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 161 losses 133
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 161 losses 134
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 162 losses 134
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 163 losses 134
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 164 losses 134
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 165 losses 134
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 166 losses 134
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 167 losses 134
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 167 losses 135
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 168 losses 135
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 169 losses 135
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 169 losses 136
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 169 losses 137
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 170 losses 137
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 170 losses 138
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 170 losses 139
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 171 losses 139
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 172 losses 139
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 172 losses 140
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 172 losses 141
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 172 losses 142
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 173 losses 142
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 174 losses 142
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 175 losses 142
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 176 losses 142
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 176 losses 143
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 177 losses 143
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 178 losses 143
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 178 losses 144
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 179 losses 144
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 179 losses 145
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 179 losses 146
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 180 losses 146
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 180 losses 147
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 181 losses 147
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 182 losses 147
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 183 losses 147
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 184 losses 147
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 184 losses 148
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 185 losses 148
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 185 losses 149
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 186 losses 149
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 186 losses 150
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 186 losses 151
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 187 losses 151
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 188 losses 151
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 189 losses 151
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 189 losses 152
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 189 losses 153
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 1, Crew size: 4, Tests used: 1, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 190 losses 153
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 191 losses 153
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 192 losses 153
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 193 losses 153
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 193 losses 154
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 194 losses 154
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 195 losses 154
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 196 losses 154
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 197 losses 154
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 198 losses 154
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 199 losses 154
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 199 losses 155
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 200 losses 155
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 200 losses 156
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 201 losses 156
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 202 losses 156
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 203 losses 156
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 204 losses 156
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 205 losses 156
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 206 losses 156
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 206 losses 157
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 207 losses 157
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 207 losses 158
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 208 losses 158
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 208 losses 159
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 209 losses 159
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 209 losses 160
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 209 losses 161
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 210 losses 161
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 211 losses 161
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 212 losses 161
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 212 losses 162
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 213 losses 162
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 213 losses 163
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 214 losses 163
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 214 losses 164
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 215 losses 164
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 216 losses 164
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 216 losses 165
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 217 losses 165
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 217 losses 166
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 217 losses 167
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 218 losses 167
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 218 losses 168
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 218 losses 169
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 219 losses 169
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 220 losses 169
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 221 losses 169
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 221 losses 170
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 222 losses 170
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 223 losses 170
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 224 losses 170
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 225 losses 170
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 226 losses 170
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 226 losses 171
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 226 losses 172
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 227 losses 172
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 228 losses 172
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 229 losses 172
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 229 losses 173
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 229 losses 174
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 230 losses 174
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 230 losses 175
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 230 losses 176
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 231 losses 176
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 232 losses 176
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 232 losses 177
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 232 losses 178
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 232 losses 179
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 233 losses 179
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 233 losses 180
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 234 losses 180
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 234 losses 181
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 234 losses 182
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 235 losses 182
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 235 losses 183
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 236 losses 183
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 236 losses 184
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 237 losses 184
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 238 losses 184
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 238 losses 185
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 239 losses 185
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 240 losses 185
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 241 losses 185
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 241 losses 186
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 242 losses 186
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 243 losses 186
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 243 losses 187
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 243 losses 188
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 244 losses 188
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 244 losses 189
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 244 losses 190
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 244 losses 191
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 244 losses 192
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 244 losses 193
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 244 losses 194
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 245 losses 194
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 246 losses 194
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 247 losses 194
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 248 losses 194
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 249 losses 194
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 250 losses 194
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 251 losses 194
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 251 losses 195
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 252 losses 195
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 253 losses 195
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 254 losses 195
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 255 losses 195
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 255 losses 196
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 256 losses 196
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 257 losses 196
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 258 losses 196
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 258 losses 197
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 258 losses 198
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 259 losses 198
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 259 losses 199
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 260 losses 199
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 260 losses 200
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 260 losses 201
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 261 losses 201
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 262 losses 201
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 263 losses 201
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 263 losses 202
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 263 losses 203
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 263 losses 204
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 264 losses 204
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 265 losses 204
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 266 losses 204
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 267 losses 204
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 267 losses 205
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 267 losses 206
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 268 losses 206
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 268 losses 207
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 269 losses 207
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 270 losses 207
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 270 losses 208
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 271 losses 208
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 272 losses 208
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 272 losses 209
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 273 losses 209
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 273 losses 210
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 274 losses 210
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 275 losses 210
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 276 losses 210
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 277 losses 210
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 277 losses 211
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 277 losses 212
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 278 losses 212
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 278 losses 213
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 279 losses 213
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 279 losses 214
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 279 losses 215
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 279 losses 216
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 280 losses 216
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 281 losses 216
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 282 losses 216
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 282 losses 217
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 283 losses 217
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 283 losses 218
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 283 losses 219
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 284 losses 219
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 284 losses 220
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 284 losses 221
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 285 losses 221
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 286 losses 221
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 286 losses 222
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 286 losses 223
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 287 losses 223
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 288 losses 223
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 288 losses 224
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 289 losses 224
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 289 losses 225
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 290 losses 225
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 290 losses 226
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 290 losses 227
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 290 losses 228
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 290 losses 229
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 291 losses 229
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 291 losses 230
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 291 losses 231
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 292 losses 231
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 292 losses 232
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 292 losses 233
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 293 losses 233
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 293 losses 234
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 294 losses 234
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 294 losses 235
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 295 losses 235
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 295 losses 236
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 295 losses 237
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 296 losses 237
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 297 losses 237
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 297 losses 238
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 298 losses 238
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 298 losses 239
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 298 losses 240
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 298 losses 241
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 299 losses 241
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 300 losses 241
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 301 losses 241
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 302 losses 241
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 1, Crew size: 4, Tests used: 1, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 303 losses 241
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 304 losses 241
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 304 losses 242
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 304 losses 243
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 304 losses 244
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 305 losses 244
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 305 losses 245
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 306 losses 245
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 306 losses 246
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 306 losses 247
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 306 losses 248
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 307 losses 248
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 307 losses 249
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 308 losses 249
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 308 losses 250
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 308 losses 251
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 308 losses 252
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 9, Crew size: 2, Tests used: 9, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 308 losses 253
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 309 losses 253
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 309 losses 254
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 310 losses 254
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 311 losses 254
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 312 losses 254
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 313 losses 254
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 313 losses 255
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 313 losses 256
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 314 losses 256
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 314 losses 257
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 314 losses 258
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 314 losses 259
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 314 losses 260
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 315 losses 260
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 316 losses 260
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 316 losses 261
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 316 losses 262
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 316 losses 263
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 317 losses 263
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 318 losses 263
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 318 losses 264
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 319 losses 264
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 319 losses 265
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 319 losses 266
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 320 losses 266
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 321 losses 266
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 321 losses 267
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 322 losses 267
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 323 losses 267
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 324 losses 267
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 325 losses 267
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 325 losses 268
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 325 losses 269
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 8, Crew size: 2, Tests used: 8, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 325 losses 270
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 326 losses 270
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 327 losses 270
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 328 losses 270
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 329 losses 270
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 330 losses 270
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 330 losses 271
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 331 losses 271
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 331 losses 272
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 331 losses 273
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 331 losses 274
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 332 losses 274
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 333 losses 274
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 333 losses 275
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 334 losses 275
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 334 losses 276
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 335 losses 276
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 336 losses 276
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 336 losses 277
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 337 losses 277
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 338 losses 277
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 338 losses 278
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 339 losses 278
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 340 losses 278
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 341 losses 278
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 341 losses 279
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 341 losses 280
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 342 losses 280
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 342 losses 281
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 342 losses 282
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 343 losses 282
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 344 losses 282
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 344 losses 283
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 344 losses 284
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 345 losses 284
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 345 losses 285
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 1, Crew size: 4, Tests used: 1, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 346 losses 285
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 347 losses 285
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 347 losses 286
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 348 losses 286
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 349 losses 286
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 349 losses 287
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 350 losses 287
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 351 losses 287
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 351 losses 288
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 351 losses 289
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 351 losses 290
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 351 losses 291
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 352 losses 291
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 353 losses 291
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 354 losses 291
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 354 losses 292
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 355 losses 292
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 356 losses 292
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 356 losses 293
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 356 losses 294
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 357 losses 294
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 358 losses 294
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 359 losses 294
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 359 losses 295
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 359 losses 296
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 360 losses 296
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 360 losses 297
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 360 losses 298
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 361 losses 298
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 361 losses 299
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 362 losses 299
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 363 losses 299
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 364 losses 299
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 364 losses 300
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 365 losses 300
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 365 losses 301
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 366 losses 301
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 366 losses 302
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 366 losses 303
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 367 losses 303
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 367 losses 304
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 368 losses 304
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 368 losses 305
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 369 losses 305
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 370 losses 305
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 1, Crew size: 4, Tests used: 1, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 371 losses 305
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 371 losses 306
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 371 losses 307
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 371 losses 308
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 372 losses 308
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 373 losses 308
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 374 losses 308
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 375 losses 308
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 375 losses 309
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 375 losses 310
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 376 losses 310
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 377 losses 310
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 377 losses 311
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 377 losses 312
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 378 losses 312
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 379 losses 312
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 380 losses 312
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 380 losses 313
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 381 losses 313
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 381 losses 314
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 382 losses 314
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 382 losses 315
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 382 losses 316
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 383 losses 316
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 383 losses 317
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 383 losses 318
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 384 losses 318
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 384 losses 319
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 385 losses 319
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 386 losses 319
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 387 losses 319
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 388 losses 319
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 389 losses 319
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 390 losses 319
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 390 losses 320
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 391 losses 320
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 391 losses 321
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 392 losses 321
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 393 losses 321
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 394 losses 321
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 395 losses 321
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 395 losses 322
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 395 losses 323
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 395 losses 324
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 396 losses 324
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 396 losses 325
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 396 losses 326
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 397 losses 326
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 398 losses 326
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 399 losses 326
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 4, Tests used: 3, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 400 losses 326
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 401 losses 326
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 402 losses 326
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 402 losses 327
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 402 losses 328
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 403 losses 328
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 404 losses 328
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 404 losses 329
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 405 losses 329
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 405 losses 330
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 405 losses 331
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 406 losses 331
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 407 losses 331
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 408 losses 331
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 409 losses 331
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 410 losses 331
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 410 losses 332
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 410 losses 333
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 410 losses 334
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 410 losses 335
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 410 losses 336
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 411 losses 336
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 412 losses 336
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 412 losses 337
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 413 losses 337
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 413 losses 338
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 414 losses 338
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 415 losses 338
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 415 losses 339
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 415 losses 340
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+AlienParasite.ts:40 Statistic wins 416 losses 340
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 417 losses 340
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 417 losses 341
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 417 losses 342
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 2, Crew size: 4, Tests used: 2, Ammo left: 1}
+AlienParasite.ts:40 Statistic wins 418 losses 342
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 418 losses 343
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 419 losses 343
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 420 losses 343
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 421 losses 343
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 421 losses 344
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 421 losses 345
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 422 losses 345
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 4, Crew size: 2, Tests used: 4, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 422 losses 346
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 422 losses 347
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 7, Crew size: 2, Tests used: 7, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 423 losses 347
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 6, Crew size: 2, Tests used: 6, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 424 losses 347
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 425 losses 347
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:33 {Result: 1, Cycles: 3, Crew size: 2, Tests used: 3, Ammo left: 0}
+AlienParasite.ts:40 Statistic wins 426 losses 347
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+AlienParasite.ts:36 {Result: -1, Cycles: 5, Crew size: 2, Tests used: 5, Ammo left: 0}
+(anonymous) @ AlienParasite.ts:36
+AlienParasite.ts:40 Statistic wins 426 losses 348
+Station.ts:26 Station simulation starts with members = 6 ammo = 2
+constructor @ Station.ts:26
+(anonymous) @ AlienParasite.ts:25
+AlienParasite.ts:27 Details
+ 
+ Statistic wins 426 losses 349
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 427 losses 349
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 428 losses 349
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 428 losses 350
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 429 losses 350
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 430 losses 350
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 431 losses 350
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 432 losses 350
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 433 losses 350
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 433 losses 351
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 434 losses 351
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 435 losses 351
+ Station simulation starts with members = 6 ammo = 2
+ Details
+ 
+ Statistic wins 436 losses 351
+ Station simulation starts with members = 6 ammo = 2
+ Details
