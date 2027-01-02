@@ -236,7 +236,10 @@ class Station {
       }
     }
 
-    const expectedUncertainInfections = this.expectedInfections - certainInfections;
+    const expectedUncertainInfections = Math.min(
+      this.expectedInfections - certainInfections,
+      uncertainMembers.length
+    );
 
     // The remaining expectation must fit the uncertain members.
     if (expectedUncertainInfections < 0 || expectedUncertainInfections > uncertainMembers.length) {
