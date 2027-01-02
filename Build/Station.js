@@ -207,30 +207,8 @@ class Station {
         }
         if (adjustedExpectedInfections <= 0)
             return;
-        // Find the odds factor that produces the desired probability sum.
-        const calculateProbabilitySum = (factor) => {
-            let sum = 0;
-            for (const member of uncertainMembers) {
-                const probability = this.probInfection[member.id];
-                sum += factor * probability /
-                    (1 - probability + factor * probability);
-            }
-            return sum;
-        };
-        let lowerFactor = 0;
-        let upperFactor = 1;
-        // Find a sufficient upper bound.
-        while (calculateProbabilitySum(upperFactor) < adjustedExpectedInfections)
-            upperFactor *= 2;
-        // Binary search for the required factor.
-        for (let iteration = 0; iteration < 50; iteration++) {
-            const factor = (lowerFactor + upperFactor) / 2;
-            if (calculateProbabilitySum(factor) < adjustedExpectedInfections)
-                lowerFactor = factor;
-            else
-                upperFactor = factor;
-        }
-        const factor = (lowerFactor + upperFactor) / 2;
+        // Scale the odds to approach the expected infection count.
+        const factor = adjustedExpectedInfections / uncertainProbability;
         for (const member of uncertainMembers) {
             const probability = this.probInfection[member.id];
             this.probInfection[member.id] =
